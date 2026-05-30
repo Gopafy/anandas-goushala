@@ -85,30 +85,30 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-charcoal text-cream mt-auto py-10 lg:py-12">
+    <footer class="bg-charcoal text-cream mt-auto py-16 lg:py-20">
         <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:justify-between gap-8 lg:gap-12">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px;">
                 <!-- Brand Info -->
-                <div class="w-full md:max-w-xs">
-                    <div class="flex items-center gap-3 mb-4">
+                <div style="flex: 1 1 280px; max-width: 320px;">
+                    <div class="flex items-center gap-3 mb-6">
                         <img src="{{ asset('assets/images/logo.png') }}" alt="ANANDA’S SEVA SADANA TRUST GOUSHALA" class="h-16 w-auto bg-white/10 rounded-xl p-1 shrink-0">
                         <span class="font-heading font-extrabold text-white text-sm md:text-base leading-tight tracking-tight uppercase">
                             ANANDA’S SEVA SADANA<br>TRUST GOUSHALA
                         </span>
                     </div>
-                    <p class="text-cream/80 text-sm leading-relaxed mb-4">
+                    <p class="text-cream/80 text-sm leading-relaxed mb-6">
                         "Serve Cow – Serve Humanity"<br>
                         "Service to Life… Service to Divine"
                     </p>
-                    <a href="{{ url('/donate') }}" class="inline-block bg-saffron hover:bg-white text-white hover:text-saffron px-6 py-2 rounded-full font-medium transition-colors text-sm shadow">
+                    <a href="{{ url('/donate') }}" class="inline-block bg-saffron hover:bg-white text-white hover:text-saffron px-6 py-2.5 rounded-full font-medium transition-colors text-sm shadow">
                         Donate Now
                     </a>
                 </div>
 
                 <!-- Quick Links -->
-                <div class="w-full md:w-auto">
-                    <h4 class="font-heading font-semibold text-base text-white mb-3">Quick Links</h4>
-                    <ul class="space-y-1.5">
+                <div style="flex: 1 1 140px; max-width: 180px;">
+                    <h4 class="font-heading font-semibold text-base text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-3">
                         <li><a href="{{ url('/') }}" class="text-cream/80 hover:text-white transition-colors text-sm">Home</a></li>
                         <li><a href="{{ url('/about') }}" class="text-cream/80 hover:text-white transition-colors text-sm">About Us</a></li>
                         <li><a href="{{ route('poojas.index') }}" class="text-cream/80 hover:text-white transition-colors text-sm">Poojas & Sevas</a></li>
@@ -118,9 +118,9 @@
                 </div>
 
                 <!-- Legal -->
-                <div class="w-full md:w-auto">
-                    <h4 class="font-heading font-semibold text-base text-white mb-3">Legal</h4>
-                    <ul class="space-y-1.5">
+                <div style="flex: 1 1 140px; max-width: 180px;">
+                    <h4 class="font-heading font-semibold text-base text-white mb-4">Legal</h4>
+                    <ul class="space-y-3">
                         <li><a href="{{ url('/privacy-policy') }}" class="text-cream/80 hover:text-white transition-colors text-sm">Privacy Policy</a></li>
                         <li><a href="{{ url('/terms-and-conditions') }}" class="text-cream/80 hover:text-white transition-colors text-sm">Terms & Conditions</a></li>
                         <li><a href="{{ url('/refund-policy') }}" class="text-cream/80 hover:text-white transition-colors text-sm">Refund Policy</a></li>
@@ -128,9 +128,9 @@
                 </div>
 
                 <!-- Contact -->
-                <div class="w-full md:max-w-sm">
-                    <h4 class="font-heading font-semibold text-base text-white mb-3">Contact Us</h4>
-                    <ul class="space-y-3 text-sm text-cream/80">
+                <div style="flex: 1 1 280px; max-width: 380px;">
+                    <h4 class="font-heading font-semibold text-base text-white mb-4">Contact Us</h4>
+                    <ul class="space-y-4 text-sm text-cream/80">
                         <li class="flex items-start">
                             <svg class="h-5 w-5 text-saffron mr-2 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -148,11 +148,11 @@
                 </div>
             </div>
             
-            <div class="border-t border-white/10 mt-8 pt-5 text-center md:flex md:justify-between md:items-center">
+            <div class="border-t border-white/10 mt-12 pt-8 text-center md:flex md:justify-between md:items-center">
                 <p class="text-xs text-cream/50">
                     &copy; {{ date('Y') }} Anandas Goushala. All rights reserved.
                 </p>
-                <div class="mt-3 md:mt-0 flex items-center justify-center gap-1.5 text-xs text-cream/50">
+                <div class="mt-4 md:mt-0 flex items-center justify-center gap-1.5 text-xs text-cream/50">
                     <span>Designed & Developed by</span>
                     <a href="https://gopafy.com" target="_blank" rel="noopener" class="flex items-center gap-1 hover:text-white transition-colors">
                         <img src="{{ asset('assets/images/gopafy-Icon.png') }}" alt="Gopafy" class="h-4 w-auto object-contain rounded shadow-sm">
