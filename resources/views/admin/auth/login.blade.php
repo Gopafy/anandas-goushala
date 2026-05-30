@@ -51,12 +51,6 @@
                     Sign In to Admin Panel
                 </button>
             </form>
-
-            <div class="mt-6 text-center">
-                <a href="{{ route('admin.forgot-password') }}" class="text-sm text-cream/50 hover:text-saffron transition-colors">
-                    Forgot your password?
-                </a>
-            </div>
         </div>
 
         <p class="text-center text-xs text-cream/30 mt-6">
