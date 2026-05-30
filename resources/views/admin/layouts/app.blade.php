@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@yield('title', 'Admin Panel') — Anandas Goushala</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="bg-cream font-sans text-charcoal min-h-screen" x-data="{ sidebarOpen: true }">
+
+
+    <!-- Sidebar -->
+    <aside class="fixed inset-y-0 left-0 z-50 bg-charcoal text-cream flex flex-col transition-all duration-300"
+           :class="sidebarOpen ? 'w-64' : 'w-16'">
+        
+        <!-- Brand -->
+        <div class="flex items-center h-20 px-4 border-b border-white/10 shrink-0">
+            <div class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center shrink-0 p-1">
+                <img src="{{ asset('assets/images/logo.png') }}" alt="Logo" class="w-full h-full object-contain">
+            </div>
+            <span x-show="sidebarOpen" class="ml-3 font-heading font-bold text-white text-sm leading-tight">
+                Anandas Goushala<br><span class="text-saffron text-xs font-normal">Admin Panel</span>
+            </span>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 py-6 space-y-1 overflow-y-auto">
+            <a href="{{ route('admin.dashboard') }}" class="flex items-center px-4 py-3 rounded-lg mx-2 transition-colors {{ request()->routeIs('admin.dashboard') ? 'bg-saffron text-white' : 'hover:bg-white/10 text-cream/80' }}">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v0"/><rect x="3" y="3" width="7" height="7" rx="1"/></svg>
+                <span x-show="sidebarOpen" class="ml-3 text-sm font-medium">Dashboard</span>
+            </a>
+            <a href="{{ route('admin.donations.index') }}" class="flex items-center px-4 py-3 rounded-lg mx-2 transition-colors {{ request()->routeIs('admin.donations.*') ? 'bg-saffron text-white' : 'hover:bg-white/10 text-cream/80' }}">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                <span x-show="sidebarOpen" class="ml-3 text-sm font-medium">Donations</span>
+            </a>
+            @if(session('admin_user.role') === 'super_admin')
+            <a href="{{ route('admin.poojas.index') }}" class="flex items-center px-4 py-3 rounded-lg mx-2 transition-colors {{ (request()->routeIs('admin.poojas.index') || request()->routeIs('admin.poojas.create') || request()->routeIs('admin.poojas.edit')) ? 'bg-saffron text-white' : 'hover:bg-white/10 text-cream/80' }}">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                <span x-show="sidebarOpen" class="ml-3 text-sm font-medium">Poojas</span>
+            </a>
+            @endif
+            <a href="{{ route('admin.poojas.registrations') }}" class="flex items-center px-4 py-3 rounded-lg mx-2 transition-colors {{ request()->routeIs('admin.poojas.registrations') ? 'bg-saffron text-white' : 'hover:bg-white/10 text-cream/80' }}">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+                <span x-show="sidebarOpen" class="ml-3 text-sm font-medium">Pooja Bookings</span>
+            </a>
+            <a href="{{ route('admin.articles.index') }}" class="flex items-center px-4 py-3 rounded-lg mx-2 transition-colors {{ request()->routeIs('admin.articles.*') ? 'bg-saffron text-white' : 'hover:bg-white/10 text-cream/80' }}">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <span x-show="sidebarOpen" class="ml-3 text-sm font-medium">Articles</span>
+            </a>
+            <a href="{{ route('admin.gallery.index') }}" class="flex items-center px-4 py-3 rounded-lg mx-2 transition-colors {{ request()->routeIs('admin.gallery.*') ? 'bg-saffron text-white' : 'hover:bg-white/10 text-cream/80' }}">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                <span x-show="sidebarOpen" class="ml-3 text-sm font-medium">Gallery</span>
+            </a>
+            <a href="{{ route('admin.contact.index') }}" class="flex items-center px-4 py-3 rounded-lg mx-2 transition-colors {{ request()->routeIs('admin.contact.*') ? 'bg-saffron text-white' : 'hover:bg-white/10 text-cream/80' }}">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                <span x-show="sidebarOpen" class="ml-3 text-sm font-medium">Enquiries</span>
+            </a>
+        </nav>
+
+        <!-- Footer -->
+        <div class="p-4 border-t border-white/10">
+            <form action="{{ route('admin.logout') }}" method="POST">
+                @csrf
+                <button type="submit" class="flex items-center w-full px-2 py-2 rounded-lg hover:bg-white/10 text-cream/70 hover:text-red-400 transition-colors">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                    <span x-show="sidebarOpen" class="ml-3 text-sm">Logout</span>
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- Main content -->
+    <div class="transition-all duration-300" :class="sidebarOpen ? 'ml-64' : 'ml-16'">
+        
+        <!-- Topbar -->
+        <header class="sticky top-0 z-40 bg-white border-b border-gray-100 shadow-sm">
+            <div class="flex items-center justify-between h-16 px-6">
+                <button @click="sidebarOpen = !sidebarOpen" class="text-charcoal/70 hover:text-saffron transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+                <div class="flex items-center gap-4">
+                    <a href="{{ url('/') }}" target="_blank" class="text-sm text-charcoal/60 hover:text-saffron flex items-center gap-1 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                        View Site
+                    </a>
+                    <div class="w-8 h-8 bg-saffron/10 rounded-full flex items-center justify-center text-saffron font-bold text-sm">
+                        {{ substr(session('admin_user.name', 'A'), 0, 1) }}
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <main class="p-6 min-h-screen relative">
+            <!-- Admin Loading Spinner Screen (2 seconds delay) -->
+            <div id="admin-preloader" class="absolute inset-0 bg-cream flex items-center justify-center flex-col transition-all duration-500 rounded-2xl" style="z-index: 30;">
+                <div class="w-10 h-10 border-4 border-saffron border-t-transparent rounded-full animate-spin mb-3"></div>
+                <p class="text-charcoal/50 text-xs font-semibold tracking-wider font-heading uppercase">Loading Content...</p>
+            </div>
+            {{-- Flash Messages --}}
+            @if(session('success'))
+                <div class="mb-6 bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-xl flex items-center gap-3">
+                    <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    {{ session('success') }}
+                </div>
+            @endif
+            @if(session('error'))
+                <div class="mb-6 bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-xl flex items-center gap-3">
+                    <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    {{ session('error') }}
+                </div>
+            @endif
+            @yield('content')
+        </main>
+    </div>
+    <!-- Loader Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var loader = document.getElementById('admin-preloader');
+            if (loader) {
+                setTimeout(function() {
+                    loader.style.opacity = '0';
+                    setTimeout(function() {
+                        loader.remove();
+                    }, 500);
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>

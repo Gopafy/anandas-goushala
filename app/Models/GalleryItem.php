@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class GalleryItem extends Model
+{
+    use SoftDeletes;
+
+    protected $fillable = [
+        'title', 'description', 'type', 'file_path', 'thumbnail',
+        'youtube_url', 'youtube_id', 'album', 'category',
+        'is_visible', 'sort_order',
+    ];
+
+    protected $casts = [
+        'is_visible' => 'boolean',
+        'sort_order' => 'integer',
+    ];
+
+    public function scopeVisible($query)
+    {
+        return $query->where('is_visible', true)->orderBy('sort_order');
+    }
+
+    public function scopeImages($query)
+    {
+        return $query->where('type', 'image');
+    }
+
+    public function scopeVideos($query)
+    {
+        return $query->whereIn('type', ['video', 'youtube']);
+    }
+
+    // Extract YouTube video ID from URL
+    public static function extractYouTubeId(string $url): ?string
+    {
+        preg_match('/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/', $url, $matches);
+        return $matches[1] ?? null;
+    }
+
+    // Get thumbnail URL (YouTube or local)
+    public function getThumbnailUrlAttribute(): string
+    {
+        if ($this->type === 'youtube' && $this->youtube_id) {
+            return "https://img.youtube.com/vi/{$this->youtube_id}/hqdefault.jpg";
+        }
+        return $this->thumbnail ? asset('storage/' . $this->thumbnail) : asset('images/placeholder.jpg');
+    }
+}
