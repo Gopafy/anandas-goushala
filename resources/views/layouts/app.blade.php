@@ -65,7 +65,7 @@
                         </svg>
                     </button>
                     <!-- Mobile Menu (Alpine.js) -->
-                    <div x-show="open" @click.away="open = false" x-transition class="absolute top-20 left-0 w-full bg-white shadow-lg py-2 border-t border-gray-100">
+                    <div x-show="open" @click.away="open = false" x-transition class="absolute top-full left-0 w-full bg-white shadow-lg py-2 border-t border-gray-100">
                         <a href="{{ url('/') }}" class="block px-4 py-2 text-base font-medium text-charcoal hover:text-ochre hover:bg-cream/50">Home</a>
                         <a href="{{ url('/about') }}" class="block px-4 py-2 text-base font-medium text-charcoal hover:text-ochre hover:bg-cream/50">About</a>
                         <a href="{{ route('poojas.index') }}" class="block px-4 py-2 text-base font-medium text-charcoal hover:text-ochre hover:bg-cream/50">Poojas</a>
@@ -156,7 +156,7 @@
                     <span>Designed & Developed by</span>
                     <a href="https://gopafy.com" target="_blank" rel="noopener" class="flex items-center gap-1 hover:text-white transition-colors">
                         <img src="{{ asset('assets/images/gopafy-Icon.png') }}" alt="Gopafy" class="h-4 w-auto object-contain rounded shadow-sm">
-                        <span class="font-bold text-cream">Gopafy.com</span>
+                        <span class="font-bold text-cream">gopafy.com</span>
                     </a>
                 </div>
             </div>

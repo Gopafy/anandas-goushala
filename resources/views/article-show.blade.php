@@ -21,7 +21,7 @@
 
 @section('content')
 {{-- Hero --}}
-<section class="pt-32 pb-12 bg-cream">
+<section class="pt-12 pb-8 md:pt-16 md:pb-10 bg-cream">
     <div class="max-w-[800px] mx-auto px-4 sm:px-6">
         <a href="{{ route('articles.index') }}" class="inline-flex items-center text-sm text-saffron hover:text-ochre mb-8 transition-colors font-medium">
             <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>

@@ -3,14 +3,14 @@
 @section('title', $pooja->name . ' - Anandas Goushala')
 
 @section('content')
-<section class="pt-32 pb-16 bg-charcoal text-cream relative overflow-hidden">
+<section class="pt-12 pb-8 md:pt-16 md:pb-12 bg-charcoal text-cream relative overflow-hidden">
     <!-- Glowing Orbs -->
     <div class="absolute top-0 left-1/4 w-96 h-96 bg-saffron rounded-full opacity-20 blur-3xl animate-pulse"></div>
     <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-ochre rounded-full opacity-20 blur-3xl"></div>
 
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 slide-up">
-        <h1 class="text-4xl md:text-5xl font-heading font-bold text-white mb-4">{{ $pooja->name }}</h1>
-        <p class="text-xl text-cream/70 max-w-2xl mx-auto">Perform this sacred ritual at Anandas Goushala to invite prosperity and peace.</p>
+        <h1 class="text-3xl md:text-4xl font-heading font-bold text-white mb-4">{{ $pooja->name }}</h1>
+        <p class="text-base md:text-lg text-cream/70 max-w-2xl mx-auto">Perform this sacred ritual at Anandas Goushala to invite prosperity and peace.</p>
     </div>
 </section>
 

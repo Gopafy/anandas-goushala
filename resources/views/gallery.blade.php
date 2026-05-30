@@ -4,29 +4,29 @@
 
 @section('content')
 {{-- Hero --}}
-<section class="pt-32 pb-16 bg-charcoal text-cream relative overflow-hidden">
+<section class="pt-12 pb-8 md:pt-16 md:pb-12 bg-charcoal text-cream relative overflow-hidden">
     <div class="absolute top-0 left-1/4 w-96 h-96 bg-saffron rounded-full opacity-10 blur-3xl animate-pulse"></div>
     <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-ochre rounded-full opacity-10 blur-3xl"></div>
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 slide-up">
-        <h1 class="text-5xl md:text-6xl font-heading font-bold text-white mb-4">Moments of Seva</h1>
-        <p class="text-xl text-cream/70 max-w-2xl mx-auto">A visual journey into the lives of our rescued cows and the daily dedication of our volunteers.</p>
+        <h1 class="text-4xl md:text-5xl font-heading font-bold text-white mb-4">Moments of Seva</h1>
+        <p class="text-base md:text-lg text-cream/70 max-w-2xl mx-auto">A visual journey into the lives of our rescued cows and the daily dedication of our volunteers.</p>
     </div>
 </section>
 
 {{-- Gallery --}}
-<section class="py-24 bg-cream min-h-screen relative overflow-hidden">
+<section class="py-16 md:py-24 bg-cream min-h-screen relative overflow-hidden">
     <div class="absolute top-20 left-0 w-96 h-96 bg-saffron/5 rounded-full blur-3xl"></div>
     <div class="absolute bottom-20 right-0 w-96 h-96 bg-ochre/5 rounded-full blur-3xl"></div>
 
     <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {{-- Filter Tabs --}}
-        <div class="flex flex-wrap justify-center gap-3 mb-16 slide-up" id="filter-tabs">
-            <button data-filter="all" class="filter-btn active-filter bg-charcoal text-white px-8 py-3 rounded-full font-bold text-sm tracking-wide transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10 sm:mb-16 slide-up" id="filter-tabs">
+            <button data-filter="all" class="filter-btn active-filter bg-charcoal text-white px-4 py-2 sm:px-8 sm:py-3 rounded-full font-bold text-xs sm:text-sm tracking-wide transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
                 All Highlights
             </button>
             @foreach($albums->unique() as $album)
-            <button data-filter="{{ Str::slug($album) }}" class="filter-btn bg-white text-charcoal hover:bg-saffron hover:text-white px-8 py-3 rounded-full font-bold text-sm tracking-wide transition-all border border-gray-100 hover:border-saffron shadow-sm hover:shadow-lg transform hover:-translate-y-0.5">
+            <button data-filter="{{ Str::slug($album) }}" class="filter-btn bg-white text-charcoal hover:bg-saffron hover:text-white px-4 py-2 sm:px-8 sm:py-3 rounded-full font-bold text-xs sm:text-sm tracking-wide transition-all border border-gray-100 hover:border-saffron shadow-sm hover:shadow-lg transform hover:-translate-y-0.5">
                 {{ $album }}
             </button>
             @endforeach
@@ -34,7 +34,7 @@
 
         @if($items->count() > 0)
         {{-- Masonry Grid --}}
-        <div class="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-6 space-y-6" id="gallery-grid">
+        <div class="columns-2 lg:columns-3 xl:columns-4 gap-3 sm:gap-6 space-y-3 sm:space-y-6" id="gallery-grid">
 
             @foreach($items as $item)
             <div class="gallery-card break-inside-avoid relative rounded-3xl overflow-hidden group slide-up shadow-sm hover:shadow-2xl transition-all duration-500 cursor-pointer"

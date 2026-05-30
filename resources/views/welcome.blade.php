@@ -3,6 +3,25 @@
 @section('title', 'Anandas Goushala - Protecting Gau Mata')
 
 @section('content')
+<style>
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+.float-anim {
+    animation: float 6s ease-in-out infinite;
+    will-change: transform;
+}
+.float-anim-delayed {
+    animation: float 6s ease-in-out infinite;
+    animation-delay: 3s;
+    will-change: transform;
+}
+.donations-swiper .swiper-wrapper,
+.gallery-swiper .swiper-wrapper {
+    transition-timing-function: linear !important;
+}
+</style>
 <!-- Hero Section (GSAP Parallax & Reveal) -->
 <section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-charcoal clip-path-slant" id="hero">
     <!-- Parallax Image Background -->
@@ -20,13 +39,13 @@
                     Ananda’s Seva Sadana Trust
                 </div>
                 
-                <h1 class="text-5xl md:text-7xl lg:text-7xl font-heading font-bold text-cream tracking-tight leading-[1.1] text-balance">
+                <h1 class="text-3xl sm:text-5xl md:text-7xl lg:text-7xl font-heading font-bold text-cream tracking-tight leading-[1.1] text-balance">
                     <span class="block reveal-text">Serving Humanity</span>
                     <span class="block reveal-text">Through <span class="text-saffron">Gau Seva</span>,</span>
                     <span class="block reveal-text">Compassion & Sustainability.</span>
                 </h1>
                 
-                <p class="mt-8 text-lg md:text-xl text-cream/80 max-w-xl leading-relaxed reveal-item font-light text-balance">
+                <p class="mt-6 sm:mt-8 text-sm sm:text-lg md:text-xl text-cream/80 max-w-xl leading-relaxed reveal-item font-light text-balance">
                     Join our mission to create a peaceful and self-sustaining ecosystem where cows are treated with dignity, nature is nurtured responsibly, and society is inspired.
                 </p>
                 
@@ -47,20 +66,26 @@
             
             <!-- Hero Floating Elements -->
             <div class="hidden lg:block lg:col-span-4 relative h-full">
-                <div class="absolute top-1/2 -translate-y-1/2 right-0 w-64 glass-dark p-6 rounded-3xl border border-white/10 shadow-2xl reveal-card float-anim">
-                    <div class="w-12 h-12 bg-leaf/20 rounded-full flex items-center justify-center mb-4 text-leaf">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <!-- Wrapper for card 1 to separate GSAP entrance from CSS float -->
+                <div class="absolute top-1/2 -translate-y-1/2 right-0 w-64 reveal-card">
+                    <div class="glass-dark p-6 rounded-3xl border border-white/10 shadow-2xl float-anim">
+                        <div class="w-12 h-12 bg-leaf/20 rounded-full flex items-center justify-center mb-4 text-leaf">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="text-white font-bold text-xl mb-1">Daily Feeding</h3>
+                        <p class="text-cream/70 text-sm">Providing nutritious fodder every single day to all our cows.</p>
                     </div>
-                    <h3 class="text-white font-bold text-xl mb-1">Daily Feeding</h3>
-                    <p class="text-cream/70 text-sm">Providing nutritious fodder every single day to all our cows.</p>
                 </div>
                 
-                <div class="absolute top-1/4 -translate-y-full -left-12 w-48 glass-dark p-5 rounded-3xl border border-white/10 shadow-2xl reveal-card float-anim-delayed">
-                    <div class="w-10 h-10 bg-saffron/20 rounded-full flex items-center justify-center mb-3 text-saffron">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                <!-- Wrapper for card 2 to separate GSAP entrance from CSS float -->
+                <div class="absolute top-1/4 -translate-y-full -left-12 w-48 reveal-card">
+                    <div class="glass-dark p-5 rounded-3xl border border-white/10 shadow-2xl float-anim-delayed">
+                        <div class="w-10 h-10 bg-saffron/20 rounded-full flex items-center justify-center mb-3 text-saffron">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                        </div>
+                        <div class="text-3xl font-heading font-bold text-white mb-1">24/7</div>
+                        <p class="text-cream/70 text-xs">Medical & Vet Care</p>
                     </div>
-                    <div class="text-3xl font-heading font-bold text-white mb-1">24/7</div>
-                    <p class="text-cream/70 text-xs">Medical & Vet Care</p>
                 </div>
             </div>
         </div>
@@ -68,10 +93,10 @@
 </section>
 
 <!-- About / Bento Box Grid -->
-<section class="py-24 bg-cream relative z-20">
+<section class="py-16 md:py-24 bg-cream relative z-20">
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-16 md:mb-20 max-w-2xl slide-up">
-            <h2 class="text-saffron font-bold tracking-widest uppercase text-sm mb-3 flex items-center">
+        <div class="mb-8 md:mb-12 max-w-2xl slide-up">
+            <h2 class="text-saffron font-bold tracking-widest uppercase text-sm mb-2 flex items-center">
                 <span class="w-8 h-px bg-saffron mr-4"></span>
                 Our Initiatives
             </h2>
@@ -148,9 +173,9 @@
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
             <div class="impact-text">
-                <h2 class="text-saffron font-bold tracking-widest uppercase text-sm mb-3">Our Impact</h2>
-                <h3 class="text-4xl md:text-5xl lg:text-6xl font-heading font-bold mb-8 text-balance">Every single life saved is a blessing earned.</h3>
-                <p class="text-cream/70 text-lg leading-relaxed mb-10 max-w-lg">
+                <h2 class="text-saffron font-bold tracking-widest uppercase text-sm mb-2">Our Impact</h2>
+                <h3 class="text-4xl md:text-5xl lg:text-6xl font-heading font-bold mb-4 md:mb-6 text-balance">Every single life saved is a blessing earned.</h3>
+                <p class="text-cream/70 text-base md:text-lg leading-relaxed mb-6 md:mb-8 max-w-lg">
                     Through the generous support of our community, we have been able to provide life-saving treatments, constant nourishment, and a peaceful environment to thousands of cows.
                 </p>
                 <a href="{{ url('/donate') }}" class="inline-flex items-center text-saffron font-semibold hover:text-white transition-colors group text-lg">
@@ -160,22 +185,22 @@
             </div>
 
             <!-- Animated Counters -->
-            <div class="grid grid-cols-2 gap-x-8 gap-y-12">
-                <div class="counter-box border-l border-white/10 pl-6">
-                    <div class="text-5xl lg:text-7xl font-heading font-bold text-white mb-2" data-target="500">0</div>
-                    <div class="text-saffron font-medium text-sm tracking-wider uppercase">Cows Protected</div>
+            <div class="grid grid-cols-2 gap-x-4 sm:gap-x-8 gap-y-8 sm:gap-y-12">
+                <div class="counter-box border-l border-white/10 pl-4 sm:pl-6">
+                    <div class="text-3xl sm:text-5xl lg:text-7xl font-heading font-bold text-white mb-2" data-target="500">0</div>
+                    <div class="text-saffron font-medium text-xs sm:text-sm tracking-wider uppercase">Cows Protected</div>
                 </div>
-                <div class="counter-box border-l border-white/10 pl-6">
-                    <div class="text-5xl lg:text-7xl font-heading font-bold text-white mb-2" data-target="1200">0</div>
-                    <div class="text-saffron font-medium text-sm tracking-wider uppercase">Happy Donors</div>
+                <div class="counter-box border-l border-white/10 pl-4 sm:pl-6">
+                    <div class="text-3xl sm:text-5xl lg:text-7xl font-heading font-bold text-white mb-2" data-target="1200">0</div>
+                    <div class="text-saffron font-medium text-xs sm:text-sm tracking-wider uppercase">Happy Donors</div>
                 </div>
-                <div class="counter-box border-l border-white/10 pl-6">
-                    <div class="text-5xl lg:text-7xl font-heading font-bold text-white mb-2" data-target="300">0</div>
-                    <div class="text-saffron font-medium text-sm tracking-wider uppercase">Rescued Animals</div>
+                <div class="counter-box border-l border-white/10 pl-4 sm:pl-6">
+                    <div class="text-3xl sm:text-5xl lg:text-7xl font-heading font-bold text-white mb-2" data-target="300">0</div>
+                    <div class="text-saffron font-medium text-xs sm:text-sm tracking-wider uppercase">Rescued Animals</div>
                 </div>
-                <div class="counter-box border-l border-white/10 pl-6">
-                    <div class="text-5xl lg:text-7xl font-heading font-bold text-white mb-2" data-target="2000">0</div>
-                    <div class="text-saffron font-medium text-sm tracking-wider uppercase">Daily Feedings</div>
+                <div class="counter-box border-l border-white/10 pl-4 sm:pl-6">
+                    <div class="text-3xl sm:text-5xl lg:text-7xl font-heading font-bold text-white mb-2" data-target="2000">0</div>
+                    <div class="text-saffron font-medium text-xs sm:text-sm tracking-wider uppercase">Daily Feedings</div>
                 </div>
             </div>
         </div>
@@ -183,19 +208,11 @@
 </section>
 
 <!-- Recent Donations Carousel -->
-<section class="py-24 bg-cream/30 overflow-hidden">
-    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mb-16 flex justify-between items-end">
+<section class="py-16 md:py-24 bg-cream/30 overflow-hidden">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mb-8 md:mb-12">
         <div>
-            <h2 class="text-saffron font-bold tracking-widest uppercase text-sm mb-3">Our Supporters</h2>
+            <h2 class="text-saffron font-bold tracking-widest uppercase text-sm mb-2">Our Supporters</h2>
             <h3 class="text-4xl md:text-5xl font-heading font-bold text-charcoal">Recent Seva Contributions</h3>
-        </div>
-        <div class="hidden md:flex gap-4">
-            <button class="swiper-donations-prev w-12 h-12 rounded-full border border-gray-200 bg-white flex items-center justify-center text-charcoal hover:bg-saffron hover:text-white hover:border-saffron transition-colors">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
-            </button>
-            <button class="swiper-donations-next w-12 h-12 rounded-full border border-gray-200 bg-white flex items-center justify-center text-charcoal hover:bg-saffron hover:text-white hover:border-saffron transition-colors">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-            </button>
         </div>
     </div>
 
@@ -203,28 +220,28 @@
         <div class="swiper-wrapper">
             @forelse($recentDonations as $donation)
             <div class="swiper-slide">
-                <div class="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm hover:shadow-lg transition-all h-full flex flex-col justify-between min-h-[220px]">
+                <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-gray-100 shadow-sm hover:shadow-lg transition-all h-full flex flex-col justify-between min-h-[160px] sm:min-h-[220px]">
                     <div>
-                        <div class="flex items-center justify-between mb-6">
-                            <div class="w-12 h-12 bg-saffron/10 rounded-2xl flex items-center justify-center text-saffron">
-                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path></svg>
+                        <div class="flex items-center justify-between mb-3 sm:mb-6">
+                            <div class="w-8 h-8 sm:w-12 sm:h-12 bg-saffron/10 rounded-xl sm:rounded-2xl flex items-center justify-center text-saffron">
+                                <svg class="w-4 h-4 sm:w-6 sm:h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path></svg>
                             </div>
-                            <span class="text-xs text-charcoal/50">{{ $donation->created_at->format('d M Y') }}</span>
+                            <span class="text-[10px] sm:text-xs text-charcoal/50">{{ $donation->created_at->format('d M Y') }}</span>
                         </div>
-                        <h4 class="text-xl font-heading font-bold text-charcoal mb-2 truncate max-w-[200px]">
+                        <h4 class="text-sm sm:text-xl font-heading font-bold text-charcoal mb-1 sm:mb-2 text-wrap">
                             {{ $donation->is_anonymous ? 'Anonymous Devotee' : $donation->donor_name }}
                         </h4>
-                        <p class="text-sm text-charcoal/60">Gau Seva Sponsorship</p>
+                        <p class="text-[10px] sm:text-sm text-charcoal/60">Gau Seva Sponsorship</p>
                     </div>
-                    <div class="text-2xl font-bold text-saffron mt-6">
+                    <div class="text-base sm:text-2xl font-bold text-saffron mt-3 sm:mt-6">
                         ₹{{ number_format($donation->amount) }}
                     </div>
                 </div>
             </div>
             @empty
             <div class="swiper-slide">
-                <div class="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm text-center min-h-[220px] flex flex-col items-center justify-center">
-                    <p class="text-charcoal/40 font-heading font-bold">No contributions recorded yet</p>
+                <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-gray-100 shadow-sm text-center min-h-[160px] sm:min-h-[220px] flex flex-col items-center justify-center">
+                    <p class="text-charcoal/40 font-heading font-bold text-sm">No contributions recorded yet</p>
                 </div>
             </div>
             @endforelse
@@ -233,19 +250,11 @@
 </section>
 
 <!-- Interactive Swiper Gallery -->
-<section class="py-24 bg-white overflow-hidden">
-    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mb-16 flex justify-between items-end">
+<section class="py-16 md:py-24 bg-white overflow-hidden">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mb-8 md:mb-12">
         <div>
-            <h2 class="text-saffron font-bold tracking-widest uppercase text-sm mb-3">Gallery</h2>
+            <h2 class="text-saffron font-bold tracking-widest uppercase text-sm mb-2">Gallery</h2>
             <h3 class="text-4xl md:text-5xl font-heading font-bold text-charcoal">Moments of Seva</h3>
-        </div>
-        <div class="hidden md:flex gap-4">
-            <button class="swiper-button-prev-custom w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center text-charcoal hover:bg-saffron hover:text-white hover:border-saffron transition-colors">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
-            </button>
-            <button class="swiper-button-next-custom w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center text-charcoal hover:bg-saffron hover:text-white hover:border-saffron transition-colors">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-            </button>
         </div>
     </div>
 
@@ -253,22 +262,22 @@
     <div class="swiper gallery-swiper px-4 sm:px-6 lg:px-8 max-w-[1400px] mx-auto pb-12 cursor-grab">
         <div class="swiper-wrapper">
             @forelse($galleryItems as $index => $item)
-            <div class="swiper-slide {{ $index % 2 === 1 ? 'mt-12' : '' }}">
-                <div class="relative rounded-3xl overflow-hidden aspect-[4/5] group shadow-sm hover:shadow-2xl transition-all duration-500 cursor-grab active:cursor-grabbing">
+            <div class="swiper-slide {{ $index % 2 === 1 ? 'mt-6 sm:mt-12' : '' }}">
+                <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden aspect-[4/5] group shadow-sm hover:shadow-2xl transition-all duration-500 cursor-grab active:cursor-grabbing">
                     @if($item->file_path)
                         <img src="{{ asset('storage/' . $item->file_path) }}" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" alt="{{ $item->title }}" loading="lazy" />
                     @else
                         {{-- Placeholder when no image uploaded yet (seeded demo records) --}}
-                        <div class="w-full h-full bg-gradient-to-br from-saffron/20 via-ochre/10 to-cream flex items-center justify-center min-h-[300px]">
-                            <svg class="w-20 h-20 text-saffron/30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        <div class="w-full h-full bg-gradient-to-br from-saffron/20 via-ochre/10 to-cream flex items-center justify-center min-h-[180px] sm:min-h-[300px]">
+                            <svg class="w-16 h-16 text-saffron/30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                         </div>
                     @endif
                     <div class="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                    <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
-                        <div class="glass-dark p-4 rounded-2xl border border-white/10">
-                            <h4 class="text-white font-heading font-bold text-lg mb-1">{{ $item->title }}</h4>
+                    <div class="absolute bottom-0 left-0 right-0 p-3 sm:p-6 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
+                        <div class="glass-dark p-2 sm:p-4 rounded-xl sm:rounded-2xl border border-white/10">
+                            <h4 class="text-white font-heading font-bold text-sm sm:text-lg mb-0.5 sm:mb-1">{{ $item->title }}</h4>
                             @if($item->album)
-                            <span class="text-cream/70 text-xs">{{ $item->album }}</span>
+                            <span class="text-cream/70 text-[10px] sm:text-xs">{{ $item->album }}</span>
                             @endif
                         </div>
                     </div>
@@ -277,11 +286,11 @@
             @empty
             {{-- Fallback if no gallery items exist yet --}}
             @foreach(['Morning Prayers','Daily Feeding','Gau Aarti','Medical Care'] as $idx => $label)
-            <div class="swiper-slide {{ $idx % 2 === 1 ? 'mt-12' : '' }}">
-                <div class="relative rounded-3xl overflow-hidden min-h-[300px] bg-gradient-to-br from-saffron/20 via-ochre/10 to-cream flex items-center justify-center group shadow-sm">
-                    <div class="text-center p-8">
-                        <svg class="w-16 h-16 text-saffron/30 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                        <p class="text-charcoal/40 font-heading font-bold">{{ $label }}</p>
+            <div class="swiper-slide {{ $idx % 2 === 1 ? 'mt-6 sm:mt-12' : '' }}">
+                <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden min-h-[180px] sm:min-h-[300px] bg-gradient-to-br from-saffron/20 via-ochre/10 to-cream flex items-center justify-center group shadow-sm">
+                    <div class="text-center p-4 sm:p-8">
+                        <svg class="w-10 h-10 sm:w-16 sm:h-16 text-saffron/30 mx-auto mb-2 sm:mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        <p class="text-charcoal/40 font-heading font-bold text-xs sm:text-sm">{{ $label }}</p>
                     </div>
                 </div>
             </div>
@@ -334,23 +343,6 @@ document.addEventListener("DOMContentLoaded", (event) => {
             ease: "power3.out"
         }, "-=1");
 
-        // Floating Animations
-        gsap.to(".float-anim", {
-            y: "-=15",
-            duration: 2.5,
-            yoyo: true,
-            repeat: -1,
-            ease: "sine.inOut"
-        });
-        
-        gsap.to(".float-anim-delayed", {
-            y: "-=15",
-            duration: 3,
-            yoyo: true,
-            repeat: -1,
-            ease: "sine.inOut",
-            delay: 1
-        });
 
         // Slide Up Elements (Bento Box)
         gsap.utils.toArray('.slide-up, .bento-item').forEach(element => {
@@ -415,30 +407,38 @@ document.addEventListener("DOMContentLoaded", (event) => {
     // Initialize Swiper Carousels
     if(window.Swiper) {
         new Swiper('.gallery-swiper', {
-            slidesPerView: 1.2,
-            spaceBetween: 20,
-            breakpoints: {
-                640: { slidesPerView: 2.2, spaceBetween: 30 },
-                1024: { slidesPerView: 3.2, spaceBetween: 40 },
+            slidesPerView: 2.2,
+            spaceBetween: 10,
+            loop: true,
+            freeMode: true,
+            speed: 8000,
+            autoplay: {
+                delay: 0,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
             },
-            navigation: {
-                nextEl: '.swiper-button-next-custom',
-                prevEl: '.swiper-button-prev-custom',
+            breakpoints: {
+                640: { slidesPerView: 2.8, spaceBetween: 16 },
+                1024: { slidesPerView: 3.8, spaceBetween: 24 },
             },
             grabCursor: true,
         });
 
         new Swiper('.donations-swiper', {
-            slidesPerView: 1.2,
-            spaceBetween: 20,
-            breakpoints: {
-                640: { slidesPerView: 2.2, spaceBetween: 24 },
-                768: { slidesPerView: 3.2, spaceBetween: 24 },
-                1024: { slidesPerView: 4.2, spaceBetween: 32 },
+            slidesPerView: 1.6,
+            spaceBetween: 10,
+            loop: true,
+            freeMode: true,
+            speed: 8000,
+            autoplay: {
+                delay: 0,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
             },
-            navigation: {
-                nextEl: '.swiper-donations-next',
-                prevEl: '.swiper-donations-prev',
+            breakpoints: {
+                640: { slidesPerView: 2.2, spaceBetween: 16 },
+                768: { slidesPerView: 2.8, spaceBetween: 20 },
+                1024: { slidesPerView: 3.2, spaceBetween: 24 },
             },
             grabCursor: true,
         });

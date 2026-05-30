@@ -3,14 +3,14 @@
 @section('title', 'Contact Us - Anandas Goushala')
 
 @section('content')
-<section class="pt-32 pb-16 bg-cream border-b border-gray-100">
+<section class="pt-12 pb-8 md:pt-16 md:pb-12 bg-cream border-b border-gray-100">
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 text-center slide-up">
-        <h1 class="text-5xl md:text-6xl font-heading font-bold text-charcoal mb-6">Get in Touch</h1>
-        <p class="text-xl text-charcoal/70 max-w-2xl mx-auto">Have questions about donations, volunteering, or reporting a cow in need? We're here to help.</p>
+        <h1 class="text-4xl md:text-5xl font-heading font-bold text-charcoal mb-4">Get in Touch</h1>
+        <p class="text-base md:text-lg text-charcoal/70 max-w-2xl mx-auto">Have questions about donations, volunteering, or reporting a cow in need? We're here to help.</p>
     </div>
 </section>
 
-<section class="py-24 bg-white relative">
+<section class="py-16 md:py-24 bg-white relative">
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
             
