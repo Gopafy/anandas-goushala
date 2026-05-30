@@ -102,3 +102,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::delete('/contact/{contactEnquiry}', [AdminContactController::class, 'destroy'])->name('contact.destroy');
     });
 });
+
+Route::get('/link-storage', function () {
+    if (is_link(public_path('storage'))) {
+        unlink(public_path('storage'));
+    }
+    Illuminate\Support\Facades\Artisan::call('storage:link');
+    return 'Storage symlink created successfully!';
+});
