@@ -87,9 +87,9 @@
     <!-- Footer -->
     <footer class="bg-charcoal text-cream mt-auto py-10 lg:py-12">
         <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-8 lg:gap-12">
+            <div class="flex flex-col md:flex-row md:justify-between gap-8 lg:gap-12">
                 <!-- Brand Info -->
-                <div class="col-span-1 md:col-span-4">
+                <div class="w-full md:max-w-xs">
                     <div class="flex items-center gap-3 mb-4">
                         <img src="{{ asset('assets/images/logo.png') }}" alt="ANANDA’S SEVA SADANA TRUST GOUSHALA" class="h-16 w-auto bg-white/10 rounded-xl p-1 shrink-0">
                         <span class="font-heading font-extrabold text-white text-sm md:text-base leading-tight tracking-tight uppercase">
@@ -106,7 +106,7 @@
                 </div>
 
                 <!-- Quick Links -->
-                <div class="col-span-1 md:col-span-2">
+                <div class="w-full md:w-auto">
                     <h4 class="font-heading font-semibold text-base text-white mb-3">Quick Links</h4>
                     <ul class="space-y-1.5">
                         <li><a href="{{ url('/') }}" class="text-cream/80 hover:text-white transition-colors text-sm">Home</a></li>
@@ -118,7 +118,7 @@
                 </div>
 
                 <!-- Legal -->
-                <div class="col-span-1 md:col-span-2">
+                <div class="w-full md:w-auto">
                     <h4 class="font-heading font-semibold text-base text-white mb-3">Legal</h4>
                     <ul class="space-y-1.5">
                         <li><a href="{{ url('/privacy-policy') }}" class="text-cream/80 hover:text-white transition-colors text-sm">Privacy Policy</a></li>
@@ -128,7 +128,7 @@
                 </div>
 
                 <!-- Contact -->
-                <div class="col-span-1 md:col-span-4">
+                <div class="w-full md:max-w-sm">
                     <h4 class="font-heading font-semibold text-base text-white mb-3">Contact Us</h4>
                     <ul class="space-y-3 text-sm text-cream/80">
                         <li class="flex items-start">
@@ -155,7 +155,7 @@
                 <div class="mt-3 md:mt-0 flex items-center justify-center gap-1.5 text-xs text-cream/50">
                     <span>Designed & Developed by</span>
                     <a href="https://gopafy.com" target="_blank" rel="noopener" class="flex items-center gap-1 hover:text-white transition-colors">
-                        <img src="{{ asset('assets/images/gopafy-Icon.png') }}" alt="Gopafy" class="h-4 w-auto object-contain">
+                        <img src="{{ asset('assets/images/gopafy-Icon.png') }}" alt="Gopafy" class="h-4 w-auto object-contain rounded shadow-sm">
                         <span class="font-bold text-cream">Gopafy.com</span>
                     </a>
                 </div>
