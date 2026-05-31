@@ -10,9 +10,20 @@ use Illuminate\Support\Facades\Storage;
 
 class AdminPoojaController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $poojas = Pooja::latest()->paginate(15);
+        $query = Pooja::query();
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('name', 'like', "%$search%")
+                  ->orWhere('description', 'like', "%$search%");
+            });
+        }
+        $poojas = $query->latest()->paginate(15);
         return view('admin.poojas.index', compact('poojas'));
     }
 
@@ -89,6 +100,15 @@ class AdminPoojaController extends Controller
         }
         if ($request->filled('payment_status')) {
             $query->where('payment_status', $request->payment_status);
+        }
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('name', 'like', "%$search%")
+                  ->orWhere('email', 'like', "%$search%")
+                  ->orWhere('phone', 'like', "%$search%")
+                  ->orWhere('gotra', 'like', "%$search%");
+            });
         }
         $registrations = $query->latest()->paginate(15);
         $poojas = Pooja::all();

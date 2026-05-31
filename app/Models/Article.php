@@ -22,19 +22,24 @@ class Article extends Model
         'published_at' => 'datetime',
     ];
 
-    // Auto-generate slug from title
+    // Auto-generate slug and meta from title/description
     protected static function boot()
     {
         parent::boot();
-        static::creating(function ($article) {
+        static::saving(function ($article) {
             if (empty($article->slug)) {
                 $article->slug = Str::slug($article->title);
+                // Ensure unique slug
+                $original = $article->slug;
+                $i = 1;
+                while (static::where('slug', $article->slug)->where('id', '!=', $article->id)->exists()) {
+                    $article->slug = $original . '-' . $i++;
+                }
             }
-            // Auto-generate meta if not set
-            if (empty($article->meta_title)) {
+            if (empty($article->meta_title) || $article->isDirty('title')) {
                 $article->meta_title = $article->title . ' | Anandas Goushala';
             }
-            if (empty($article->meta_description)) {
+            if (empty($article->meta_description) || $article->isDirty('short_description')) {
                 $article->meta_description = Str::limit(strip_tags($article->short_description), 160);
             }
         });

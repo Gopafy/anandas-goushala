@@ -84,6 +84,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Articles
         Route::resource('articles', AdminArticleController::class)->except(['show']);
 
+        // Categories
+        Route::get('/categories', [\App\Http\Controllers\Admin\CategoryController::class, 'index'])->name('categories.index');
+        Route::post('/categories', [\App\Http\Controllers\Admin\CategoryController::class, 'store'])->name('categories.store');
+        Route::delete('/categories/{category}', [\App\Http\Controllers\Admin\CategoryController::class, 'destroy'])->name('categories.destroy');
+
         // Gallery
         Route::get('/gallery', [AdminGalleryController::class, 'index'])->name('gallery.index');
         Route::get('/gallery/create', [AdminGalleryController::class, 'create'])->name('gallery.create');

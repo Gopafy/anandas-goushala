@@ -20,13 +20,22 @@ class ArticleController extends Controller
         if ($request->filled('category')) {
             $query->where('category', $request->category);
         }
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('title', 'like', "%$search%")
+                  ->orWhere('short_description', 'like', "%$search%");
+            });
+        }
         $articles = $query->latest()->paginate(15);
-        return view('admin.articles.index', compact('articles'));
+        $categories = \App\Models\Category::orderBy('name')->get();
+        return view('admin.articles.index', compact('articles', 'categories'));
     }
 
     public function create()
     {
-        return view('admin.articles.create');
+        $categories = \App\Models\Category::orderBy('name')->get();
+        return view('admin.articles.create', compact('categories'));
     }
 
     public function store(Request $request)
@@ -46,7 +55,8 @@ class ArticleController extends Controller
 
     public function edit(Article $article)
     {
-        return view('admin.articles.edit', compact('article'));
+        $categories = \App\Models\Category::orderBy('name')->get();
+        return view('admin.articles.edit', compact('article', 'categories'));
     }
 
     public function update(Request $request, Article $article)

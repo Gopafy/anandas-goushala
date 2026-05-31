@@ -47,20 +47,18 @@ class GalleryController extends Controller
     public function storeImage(Request $request)
     {
         $request->validate([
-            'title'        => 'required|string|max:255',
+            'title'        => 'nullable|string|max:255',
             'image'        => 'required|image|max:5120',
             'album_select' => 'nullable|string',
             'new_album'    => 'nullable|required_if:album_select,new|string|max:100',
-            'category'     => 'nullable|string|max:100',
         ]);
 
         $album = $request->album_select === 'new' ? $request->new_album : $request->album_select;
 
         $data = [
-            'title'       => $request->title,
+            'title'       => $request->title ?? ($request->hasFile('image') ? pathinfo($request->file('image')->getClientOriginalName(), PATHINFO_FILENAME) : 'Image Upload'),
             'description' => $request->description,
             'album'       => $album,
-            'category'    => $request->category,
         ];
 
         $this->galleryService->uploadImage($data, $request->file('image'));
@@ -71,7 +69,7 @@ class GalleryController extends Controller
     public function storeVideo(Request $request)
     {
         $request->validate([
-            'title'        => 'required|string|max:255',
+            'title'        => 'nullable|string|max:255',
             'video'        => 'required|file|mimes:mp4,mov,avi|max:51200',
             'album_select' => 'nullable|string',
             'new_album'    => 'nullable|required_if:album_select,new|string|max:100',
@@ -80,7 +78,7 @@ class GalleryController extends Controller
         $album = $request->album_select === 'new' ? $request->new_album : $request->album_select;
 
         $data = [
-            'title'       => $request->title,
+            'title'       => $request->title ?? ($request->hasFile('video') ? pathinfo($request->file('video')->getClientOriginalName(), PATHINFO_FILENAME) : 'Video Upload'),
             'description' => $request->description,
             'album'       => $album,
         ];
@@ -93,7 +91,7 @@ class GalleryController extends Controller
     public function storeYoutube(Request $request)
     {
         $request->validate([
-            'title'        => 'required|string|max:255',
+            'title'        => 'nullable|string|max:255',
             'youtube_url'  => 'required|url',
             'album_select' => 'nullable|string',
             'new_album'    => 'nullable|required_if:album_select,new|string|max:100',
@@ -102,7 +100,7 @@ class GalleryController extends Controller
         $album = $request->album_select === 'new' ? $request->new_album : $request->album_select;
 
         $data = [
-            'title'       => $request->title,
+            'title'       => $request->title ?? 'YouTube Embed',
             'description' => $request->description,
             'youtube_url' => $request->youtube_url,
             'album'       => $album,
@@ -129,7 +127,7 @@ class GalleryController extends Controller
     public function update(Request $request, GalleryItem $galleryItem)
     {
         $rules = [
-            'title'        => 'required|string|max:255',
+            'title'        => 'nullable|string|max:255',
             'description'  => 'nullable|string',
             'album_select' => 'nullable|string',
             'new_album'    => 'nullable|required_if:album_select,new|string|max:100',
@@ -144,7 +142,7 @@ class GalleryController extends Controller
         $album = $request->album_select === 'new' ? $request->new_album : $request->album_select;
 
         $data = [
-            'title'       => $request->title,
+            'title'       => $request->title ?? 'Untitled Media',
             'description' => $request->description,
             'album'       => $album,
         ];

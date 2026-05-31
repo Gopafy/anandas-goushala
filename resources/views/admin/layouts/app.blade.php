@@ -5,13 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Admin Panel') — Anandas Goushala</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <style>
+        .sidebar-expanded {
+            width: 16rem !important; /* w-64 */
+        }
+        .sidebar-collapsed {
+            width: 16rem !important;
+        }
+        @media (min-width: 1024px) {
+            .sidebar-collapsed {
+                width: 4rem !important; /* w-16 */
+            }
+        }
+    </style>
 </head>
-<body class="bg-cream font-sans text-charcoal min-h-screen" x-data="{ sidebarOpen: true }">
+<body class="bg-cream font-sans text-charcoal min-h-screen" x-data="{ sidebarOpen: false }" x-init="sidebarOpen = window.innerWidth > 1024; window.addEventListener('resize', () => { if (window.innerWidth > 1024) sidebarOpen = true })">
 
+
+    <!-- Mobile Sidebar Overlay/Backdrop -->
+    <div x-show="sidebarOpen" @click="sidebarOpen = false" class="fixed inset-0 z-40 bg-black/40 lg:hidden" x-transition style="display: none;"></div>
 
     <!-- Sidebar -->
-    <aside class="fixed inset-y-0 left-0 z-50 bg-charcoal text-cream flex flex-col transition-all duration-300"
-           :class="sidebarOpen ? 'w-64' : 'w-16'">
+    <aside class="fixed inset-y-0 left-0 z-50 bg-charcoal text-cream flex flex-col transition-all duration-300 transform -translate-x-full lg:translate-x-0 sidebar-expanded"
+           :class="sidebarOpen ? 'sidebar-expanded translate-x-0' : 'sidebar-collapsed -translate-x-full lg:translate-x-0'">
         
         <!-- Brand -->
         <div class="flex items-center h-20 px-4 border-b border-white/10 shrink-0">
@@ -70,7 +86,7 @@
     </aside>
 
     <!-- Main content -->
-    <div class="transition-all duration-300" :class="sidebarOpen ? 'ml-64' : 'ml-16'">
+    <div class="transition-all duration-300 min-h-screen flex flex-col" :class="sidebarOpen ? 'lg:ml-64 ml-0' : 'lg:ml-16 ml-0'">
         
         <!-- Topbar -->
         <header class="sticky top-0 z-40 bg-white border-b border-gray-100 shadow-sm">
@@ -126,6 +142,85 @@
                 }, 2000);
             }
         });
+
+        // Global AJAX Filtering Helper
+        window.initializeAjaxFilter = function(config) {
+            const form = document.querySelector(config.formSelector);
+            const container = document.querySelector(config.containerSelector);
+            if (!form || !container) return;
+
+            let debounceTimer;
+            
+            function fetchResults(url) {
+                form.querySelectorAll('input, select, button').forEach(el => el.disabled = true);
+                
+                fetch(url, {
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                })
+                .then(response => response.text())
+                .then(html => {
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(html, 'text/html');
+                    const newContainer = doc.querySelector(config.containerSelector);
+                    if (newContainer) {
+                        container.innerHTML = newContainer.innerHTML;
+                    }
+                    window.history.pushState({}, '', url);
+                    bindPagination();
+                    if (config.afterUpdate) {
+                        config.afterUpdate();
+                    }
+                })
+                .catch(err => console.error('Error filtering:', err))
+                .finally(() => {
+                    form.querySelectorAll('input, select, button').forEach(el => el.disabled = false);
+                });
+            }
+
+            function triggerFilter() {
+                const formData = new FormData(form);
+                const params = new URLSearchParams();
+                for (const [key, value] of formData.entries()) {
+                    if (value !== '') {
+                        params.append(key, value);
+                    }
+                }
+                const baseUrl = form.getAttribute('action') || window.location.pathname;
+                const url = baseUrl.split('?')[0] + '?' + params.toString();
+                fetchResults(url);
+            }
+
+            function bindPagination() {
+                container.querySelectorAll('a').forEach(link => {
+                    if (link.href && (link.href.includes('page=') || link.href.includes('?'))) {
+                        link.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            fetchResults(link.href);
+                        });
+                    }
+                });
+            }
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                triggerFilter();
+            });
+
+            form.querySelectorAll('select').forEach(select => {
+                select.addEventListener('change', triggerFilter);
+            });
+
+            form.querySelectorAll('input[type="text"], input[type="search"]').forEach(input => {
+                input.addEventListener('input', function() {
+                    clearTimeout(debounceTimer);
+                    debounceTimer = setTimeout(triggerFilter, 300);
+                });
+            });
+
+            bindPagination();
+        };
     </script>
 </body>
 </html>

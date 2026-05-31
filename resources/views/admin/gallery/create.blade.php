@@ -24,31 +24,21 @@
         <form action="{{ route('admin.gallery.store-image') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
             @csrf
             <div>
-                <label class="block text-sm font-medium text-charcoal/70 mb-1">Title *</label>
-                <input type="text" name="title" required class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron">
+                <label class="block text-sm font-medium text-charcoal/70 mb-1">Description <span class="text-charcoal/40 font-normal">(Optional)</span></label>
+                <textarea name="description" rows="3" class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron resize-none"></textarea>
             </div>
-            <div>
-                <label class="block text-sm font-medium text-charcoal/70 mb-1">Description</label>
-                <textarea name="description" rows="2" class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron resize-none"></textarea>
-            </div>
-            <div class="grid grid-cols-2 gap-4">
-                <div x-data="{ isNewAlbum: false }">
-                    <label class="block text-sm font-medium text-charcoal/70 mb-1">Album</label>
-                    <select name="album_select" @change="isNewAlbum = ($event.target.value === 'new')"
-                            class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron">
-                        <option value="">No Album</option>
-                        @foreach($albums as $album)
-                            <option value="{{ $album }}">{{ $album }}</option>
-                        @endforeach
-                        <option value="new">+ Create New Album</option>
-                    </select>
-                    <input type="text" name="new_album" x-show="isNewAlbum" placeholder="Enter new album name"
-                           class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron mt-2" />
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-charcoal/70 mb-1">Category</label>
-                    <input type="text" name="category" class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron">
-                </div>
+            <div x-data="{ isNewAlbum: false }">
+                <label class="block text-sm font-medium text-charcoal/70 mb-1">Album</label>
+                <select name="album_select" @change="isNewAlbum = ($event.target.value === 'new')"
+                        class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron">
+                    <option value="">No Album</option>
+                    @foreach($albums as $album)
+                        <option value="{{ $album }}">{{ $album }}</option>
+                    @endforeach
+                    <option value="new">+ Create New Album</option>
+                </select>
+                <input type="text" name="new_album" x-show="isNewAlbum" placeholder="Enter new album name"
+                       class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron mt-2" />
             </div>
             <div>
                 <label class="block text-sm font-medium text-charcoal/70 mb-1">Image File * <span class="text-charcoal/40 font-normal">(max 5MB)</span></label>
@@ -64,12 +54,8 @@
         <form action="{{ route('admin.gallery.store-video') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
             @csrf
             <div>
-                <label class="block text-sm font-medium text-charcoal/70 mb-1">Title *</label>
-                <input type="text" name="title" required class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron">
-            </div>
-            <div>
-                <label class="block text-sm font-medium text-charcoal/70 mb-1">Video File * <span class="text-charcoal/40 font-normal">(max 50MB — MP4, MOV, AVI)</span></label>
-                <input type="file" name="video" accept="video/*" required class="w-full bg-cream border border-dashed border-gray-300 rounded-xl px-4 py-4 text-sm text-charcoal/60">
+                <label class="block text-sm font-medium text-charcoal/70 mb-1">Description <span class="text-charcoal/40 font-normal">(Optional)</span></label>
+                <textarea name="description" rows="3" class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron resize-none"></textarea>
             </div>
             <div x-data="{ isNewAlbum: false }">
                 <label class="block text-sm font-medium text-charcoal/70 mb-1">Album</label>
@@ -83,6 +69,10 @@
                 </select>
                 <input type="text" name="new_album" x-show="isNewAlbum" placeholder="Enter new album name"
                        class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron mt-2" />
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-charcoal/70 mb-1">Video File * <span class="text-charcoal/40 font-normal">(max 50MB — MP4, MOV, AVI)</span></label>
+                <input type="file" name="video" accept="video/*" required class="w-full bg-cream border border-dashed border-gray-300 rounded-xl px-4 py-4 text-sm text-charcoal/60">
             </div>
             <button type="submit" class="bg-saffron hover:bg-ochre text-white px-6 py-3 rounded-xl font-bold transition-colors">Upload Video</button>
         </form>
@@ -94,13 +84,8 @@
         <form action="{{ route('admin.gallery.store-youtube') }}" method="POST" class="space-y-4">
             @csrf
             <div>
-                <label class="block text-sm font-medium text-charcoal/70 mb-1">Title *</label>
-                <input type="text" name="title" required class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron">
-            </div>
-            <div>
-                <label class="block text-sm font-medium text-charcoal/70 mb-1">YouTube URL *</label>
-                <input type="url" name="youtube_url" placeholder="https://youtube.com/watch?v=..." required
-                       class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron">
+                <label class="block text-sm font-medium text-charcoal/70 mb-1">Description <span class="text-charcoal/40 font-normal">(Optional)</span></label>
+                <textarea name="description" rows="3" class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron resize-none"></textarea>
             </div>
             <div x-data="{ isNewAlbum: false }">
                 <label class="block text-sm font-medium text-charcoal/70 mb-1">Album</label>
@@ -114,6 +99,11 @@
                 </select>
                 <input type="text" name="new_album" x-show="isNewAlbum" placeholder="Enter new album name"
                        class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron mt-2" />
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-charcoal/70 mb-1">YouTube URL *</label>
+                <input type="url" name="youtube_url" placeholder="https://youtube.com/watch?v=..." required
+                       class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron">
             </div>
             <button type="submit" class="bg-saffron hover:bg-ochre text-white px-6 py-3 rounded-xl font-bold transition-colors">Add YouTube Video</button>
         </form>

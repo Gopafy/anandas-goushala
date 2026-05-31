@@ -76,7 +76,9 @@
                     <div class="glass-dark p-4 rounded-2xl border border-white/10">
                         <div class="flex items-center justify-between">
                             <div>
+                                @if($item->title)
                                 <h4 class="text-white font-heading font-bold text-base mb-0.5">{{ $item->title }}</h4>
+                                @endif
                                 @if($item->description)
                                 <p class="text-cream/80 text-xs leading-relaxed line-clamp-2">{{ $item->description }}</p>
                                 @endif

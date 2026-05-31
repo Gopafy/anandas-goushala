@@ -33,14 +33,6 @@
                 </div>
             </div>
 
-            {{-- Title --}}
-            <div>
-                <label class="block text-sm font-medium text-charcoal/70 mb-1">Title *</label>
-                <input type="text" name="title" value="{{ old('title', $item->title) }}" required
-                       class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron">
-                @error('title') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-            </div>
-
             {{-- YouTube URL input (If applicable) --}}
             @if($item->type === 'youtube')
             <div>
@@ -71,7 +63,7 @@
 
             {{-- Description --}}
             <div>
-                <label class="block text-sm font-medium text-charcoal/70 mb-1">Description</label>
+                <label class="block text-sm font-medium text-charcoal/70 mb-1">Description <span class="text-charcoal/40 font-normal">(Optional)</span></label>
                 <textarea name="description" rows="4"
                           class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron">{{ old('description', $item->description) }}</textarea>
                 @error('description') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror

@@ -7,10 +7,25 @@ use App\Models\Article;
 
 class ArticleController extends Controller
 {
-    public function index()
+    public function index(\Illuminate\Http\Request $request)
     {
-        $articles = Article::published()->paginate(9);
-        return view('articles', compact('articles'));
+        $query = Article::published();
+        
+        if ($request->filled('category')) {
+            $query->where('category', $request->category);
+        }
+        
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('title', 'like', "%$search%")
+                  ->orWhere('short_description', 'like', "%$search%");
+            });
+        }
+        
+        $articles = $query->paginate(9);
+        $categories = \App\Models\Category::orderBy('name')->get();
+        return view('articles', compact('articles', 'categories'));
     }
 
     public function show(Article $article)

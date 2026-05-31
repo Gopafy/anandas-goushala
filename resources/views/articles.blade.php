@@ -12,6 +12,34 @@
 
 <section class="py-16 bg-cream/30">
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {{-- Search and Category Filters --}}
+        <form method="GET" action="{{ route('articles.index') }}" class="mb-12 flex flex-wrap items-center justify-between gap-6 bg-white p-6 rounded-3xl border border-gray-100 shadow-sm slide-up">
+            <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
+                <a href="{{ route('articles.index', request()->only('search')) }}" 
+                   class="px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all {{ !request('category') ? 'bg-saffron text-white shadow-md' : 'bg-cream text-charcoal/60 hover:bg-saffron/10' }}">
+                    All
+                </a>
+                @foreach($categories as $cat)
+                    <a href="{{ route('articles.index', array_merge(request()->only('search'), ['category' => $cat->name])) }}" 
+                       class="px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all {{ request('category') === $cat->name ? 'bg-saffron text-white shadow-md' : 'bg-cream text-charcoal/60 hover:bg-saffron/10' }}">
+                        {{ $cat->name }}
+                    </a>
+                @endforeach
+                @if(request('category'))
+                    <input type="hidden" name="category" value="{{ request('category') }}">
+                @endif
+            </div>
+            
+            <div class="relative w-full md:w-80">
+                <input type="text" name="search" value="{{ request('search') }}" placeholder="Search articles..." 
+                       class="w-full bg-cream border border-gray-100 rounded-full px-6 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron pr-12 shadow-inner text-charcoal placeholder-charcoal/40">
+                <button type="submit" class="absolute right-4 top-1/2 -translate-y-1/2 text-charcoal/40 hover:text-saffron transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </button>
+            </div>
+        </form>
+
         <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 md:gap-8">
 @foreach($articles as $article)
     <article class="bg-white rounded-2xl sm:rounded-3xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all group slide-up flex flex-col h-full">

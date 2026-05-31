@@ -12,7 +12,7 @@
     </div>
 
     {{-- Filters --}}
-    <form method="GET" class="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 mb-6 flex flex-wrap gap-4 items-end">
+    <form id="pooja-bookings-filter-form" method="GET" action="{{ route('admin.poojas.registrations') }}" class="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 mb-6 flex flex-wrap gap-4 items-end">
         <div>
             <label class="block text-xs font-medium text-charcoal/60 mb-1">Pooja</label>
             <select name="pooja_id" class="bg-cream border border-gray-200 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-saffron/50 focus:border-saffron focus:outline-none">
@@ -32,12 +32,17 @@
                 <option value="refunded" @selected(request('payment_status') === 'refunded')>Refunded</option>
             </select>
         </div>
+        <div>
+            <label class="block text-xs font-medium text-charcoal/60 mb-1">Search</label>
+            <input type="text" name="search" value="{{ request('search') }}" placeholder="Name, phone, Gotra..."
+                   class="bg-cream border border-gray-200 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-saffron/50 focus:border-saffron focus:outline-none w-64">
+        </div>
         <button type="submit" class="bg-saffron text-white px-4 py-2 rounded-xl text-sm font-medium hover:bg-ochre transition-colors">Filter</button>
         <a href="{{ route('admin.poojas.registrations') }}" class="text-sm text-charcoal/50 hover:text-charcoal py-2">Clear</a>
     </form>
 
-    {{-- Table --}}
-    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+    {{-- Table Container --}}
+    <div id="pooja-bookings-table-container" class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-sm">
                 <thead class="bg-cream border-b border-gray-100">
@@ -61,7 +66,7 @@
                             <div class="text-xs text-charcoal/50">{{ $reg->participant_phone }}</div>
                         </td>
                         <td class="px-6 py-4 font-medium text-charcoal/80">
-                            {{ $reg->pooja->name }}
+                            {{ $reg->pooja->name ?? '—' }}
                         </td>
                         <td class="px-6 py-4 text-charcoal/70">
                             @if($reg->gotra || $reg->nakshatra || $reg->rashi)
@@ -103,14 +108,14 @@
     </div>
 
     <!-- Booking details modal popup window -->
-    <div x-show="modalOpen" x-transition class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-charcoal/50 backdrop-blur-sm" style="display: none;">
-        <div @click.away="modalOpen = false" class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-gray-100 transform transition-all p-8 relative">
+    <div x-show="modalOpen" x-transition class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-charcoal/50 backdrop-blur-sm" style="display: none;" @click="modalOpen = false">
+        <div @click.stop class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-gray-100 transform transition-all p-8 relative">
             <!-- Close Button -->
-            <button @click="modalOpen = false" class="absolute top-4 right-4 text-charcoal/50 hover:text-charcoal cursor-pointer">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            <button @click="modalOpen = false" class="absolute top-4 right-4 text-charcoal/50 hover:text-charcoal cursor-pointer bg-cream/80 rounded-full p-2 border border-gray-100 hover:shadow-sm">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
 
-            <h3 class="text-2xl font-heading font-bold text-charcoal mb-6">Booking Details</h3>
+            <h3 class="text-2xl font-heading font-bold text-charcoal mb-6 border-b border-gray-100 pb-2">Booking Details</h3>
 
             <div class="space-y-6" x-show="selectedBooking">
                 <!-- Devotee Info -->
@@ -154,4 +159,13 @@
         </div>
     </div>
 </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        window.initializeAjaxFilter({
+            formSelector: '#pooja-bookings-filter-form',
+            containerSelector: '#pooja-bookings-table-container'
+        });
+    });
+</script>
 @endsection

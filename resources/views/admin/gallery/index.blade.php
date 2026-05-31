@@ -14,19 +14,19 @@
         </a>
     </div>
 
-    {{-- Filters Dropdowns --}}
-    <div class="flex flex-wrap gap-4 mb-6">
+    {{-- Filters Form --}}
+    <form id="gallery-filter-form" method="GET" action="{{ route('admin.gallery.index') }}" class="flex flex-wrap gap-4 mb-6">
         <div>
             <label class="block text-xs font-bold text-charcoal/40 uppercase tracking-wider mb-1.5">Media Type</label>
             <div class="relative min-w-[200px]">
-                <select onchange="window.location.href = this.value" class="w-full appearance-none bg-white border border-gray-200 rounded-xl pl-4 pr-10 py-2.5 text-sm font-semibold text-charcoal/80 hover:border-saffron/30 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-saffron/20 focus:border-saffron transition-all cursor-pointer shadow-sm">
-                    <option value="{{ route('admin.gallery.index', request()->except('type')) }}" {{ !request('type') ? 'selected' : '' }}>All Media Types</option>
-                    <option value="{{ route('admin.gallery.index', array_merge(request()->query(), ['type' => 'image'])) }}" {{ request('type') === 'image' ? 'selected' : '' }}>Images</option>
-                    <option value="{{ route('admin.gallery.index', array_merge(request()->query(), ['type' => 'video'])) }}" {{ request('type') === 'video' ? 'selected' : '' }}>Videos (Local)</option>
-                    <option value="{{ route('admin.gallery.index', array_merge(request()->query(), ['type' => 'youtube'])) }}" {{ request('type') === 'youtube' ? 'selected' : '' }}>YouTube Embeds</option>
+                <select name="type" class="w-full appearance-none bg-white border border-gray-200 rounded-xl pl-4 pr-10 py-2.5 text-sm font-semibold text-charcoal/80 hover:border-saffron/30 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-saffron/20 focus:border-saffron transition-all cursor-pointer shadow-sm">
+                    <option value="">All Media Types</option>
+                    <option value="image" @selected(request('type') === 'image')>Images</option>
+                    <option value="video" @selected(request('type') === 'video')>Videos (Local)</option>
+                    <option value="youtube" @selected(request('type') === 'youtube')>YouTube Embeds</option>
                 </select>
                 <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-charcoal/40">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2".5 d="M19 9l-7 7-7-7"/></svg>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
                 </div>
             </div>
         </div>
@@ -34,20 +34,21 @@
         <div>
             <label class="block text-xs font-bold text-charcoal/40 uppercase tracking-wider mb-1.5">Album</label>
             <div class="relative min-w-[200px]">
-                <select onchange="window.location.href = this.value" class="w-full appearance-none bg-white border border-gray-200 rounded-xl pl-4 pr-10 py-2.5 text-sm font-semibold text-charcoal/80 hover:border-saffron/30 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-saffron/20 focus:border-saffron transition-all cursor-pointer shadow-sm">
-                    <option value="{{ route('admin.gallery.index', request()->except('album')) }}" {{ !request('album') ? 'selected' : '' }}>All Albums</option>
+                <select name="album" class="w-full appearance-none bg-white border border-gray-200 rounded-xl pl-4 pr-10 py-2.5 text-sm font-semibold text-charcoal/80 hover:border-saffron/30 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-saffron/20 focus:border-saffron transition-all cursor-pointer shadow-sm">
+                    <option value="">All Albums</option>
                     @foreach($albums as $album)
-                        <option value="{{ route('admin.gallery.index', array_merge(request()->query(), ['album' => $album])) }}" {{ request('album') === $album ? 'selected' : '' }}>{{ $album }}</option>
+                        <option value="{{ $album }}" @selected(request('album') === $album)>{{ $album }}</option>
                     @endforeach
                 </select>
                 <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-charcoal/40">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2".5 d="M19 9l-7 7-7-7"/></svg>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
                 </div>
             </div>
         </div>
-    </div>
+    </form>
 
-    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+    {{-- Gallery Items Container --}}
+    <div id="gallery-items-container" class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-0 divide-x divide-y divide-gray-100">
             @forelse($items as $item)
             <div class="relative group p-4">
@@ -85,7 +86,7 @@
                         </div>
                     @endif
                 </div>
-                <p class="text-xs text-charcoal font-medium truncate">{{ $item->title }}</p>
+                <p class="text-xs text-charcoal font-medium truncate">{{ $item->title ?? 'Untitled Media' }}</p>
                 <p class="text-xs text-charcoal/40">{{ ucfirst($item->type) }}</p>
                 <div class="absolute top-2 right-2 hidden group-hover:flex gap-1">
                     <a href="{{ route('admin.gallery.edit', $item) }}" class="w-6 h-6 bg-white border border-gray-200 rounded-full flex items-center justify-center text-charcoal hover:text-saffron shadow-sm cursor-pointer" title="Edit Details">
@@ -141,4 +142,13 @@
         </div>
     </div>
 </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        window.initializeAjaxFilter({
+            formSelector: '#gallery-filter-form',
+            containerSelector: '#gallery-items-container'
+        });
+    });
+</script>
 @endsection

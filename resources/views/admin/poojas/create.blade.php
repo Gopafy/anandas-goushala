@@ -35,6 +35,16 @@
 
         {{-- Sidebar --}}
         <div class="space-y-4">
+            {{-- Image card (moved above submit card) --}}
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+                <h2 class="font-heading font-bold text-charcoal mb-4">Pooja Image</h2>
+                <input type="file" name="image" accept="image/*"
+                       class="w-full bg-cream border border-dashed border-gray-300 rounded-xl px-4 py-4 text-sm text-charcoal/60 focus:outline-none">
+                <p class="text-xs text-charcoal/40 mt-2">Max 5MB — JPG, PNG, WebP</p>
+                @error('image') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+            </div>
+
+            {{-- Save card --}}
             <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
                 <h2 class="font-heading font-bold text-charcoal mb-4">Publish Details</h2>
                 <div class="space-y-4">
@@ -56,14 +66,6 @@
                         Save Pooja
                     </button>
                 </div>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
-                <h2 class="font-heading font-bold text-charcoal mb-4">Pooja Image</h2>
-                <input type="file" name="image" accept="image/*"
-                       class="w-full bg-cream border border-dashed border-gray-300 rounded-xl px-4 py-4 text-sm text-charcoal/60 focus:outline-none">
-                <p class="text-xs text-charcoal/40 mt-2">Max 5MB — JPG, PNG, WebP</p>
-                @error('image') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
         </div>
     </div>
