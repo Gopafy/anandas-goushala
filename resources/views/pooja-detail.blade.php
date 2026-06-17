@@ -32,10 +32,12 @@
                                 <img src="{{ asset('assets/images/pooja_default.png') }}" alt="{{ $pooja->name }}" class="w-full h-full object-cover" />
                             @endif
                         </div>
-                        <h3 class="text-2xl font-heading font-bold mb-4 relative z-10">Pooja Description</h3>
-                        <p class="text-white/90 text-sm leading-relaxed mb-6">
-                            {{ $pooja->description }}
-                        </p>
+                        @if($pooja->description)
+                            <h3 class="text-2xl font-heading font-bold mb-4 relative z-10">Pooja Description</h3>
+                            <p class="text-white/90 text-sm leading-relaxed mb-6">
+                                {{ $pooja->description }}
+                            </p>
+                        @endif
                     </div>
 
                     <div class="relative z-10 p-4 bg-charcoal/20 rounded-xl backdrop-blur border border-white/10 mt-auto">

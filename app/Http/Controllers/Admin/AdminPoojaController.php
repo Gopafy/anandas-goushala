@@ -36,7 +36,7 @@ class AdminPoojaController extends Controller
     {
         $request->validate([
             'name'        => 'required|string|max:255',
-            'description' => 'required|string|max:300',
+            'description' => 'nullable|string|max:300',
             'price'       => 'required|numeric|min:0',
             'image'       => 'nullable|image|max:5120',
             'status'      => 'required|in:active,inactive',
@@ -62,7 +62,7 @@ class AdminPoojaController extends Controller
     {
         $request->validate([
             'name'        => 'required|string|max:255',
-            'description' => 'required|string|max:300',
+            'description' => 'nullable|string|max:300',
             'price'       => 'required|numeric|min:0',
             'image'       => 'nullable|image|max:5120',
             'status'      => 'required|in:active,inactive',

@@ -24,8 +24,8 @@
                         @error('name') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-charcoal/70 mb-1">Description * <span class="text-charcoal/40 font-normal">(max 300 characters)</span></label>
-                        <textarea name="description" rows="10" required maxlength="300"
+                        <label class="block text-sm font-medium text-charcoal/70 mb-1">Description <span class="text-charcoal/40 font-normal">(optional, max 300 characters)</span></label>
+                        <textarea name="description" rows="10" maxlength="300"
                                   class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron">{{ old('description') }}</textarea>
                         @error('description') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                     </div>
