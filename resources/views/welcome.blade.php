@@ -22,15 +22,24 @@
     transition-timing-function: linear !important;
 }
 </style>
+@php
+    $heroImages = [
+        'https://images.unsplash.com/photo-1570051008600-b34bc4d05900?auto=format&fit=crop&q=80&w=1600',
+        'https://images.unsplash.com/photo-1589923188900-85dae440097e?auto=format&fit=crop&q=80&w=1600',
+        'https://images.unsplash.com/photo-1596733430284-f7437764b1a9?auto=format&fit=crop&q=80&w=1600',
+        'https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&q=80&w=1600'
+    ];
+    $randomHeroImage = $heroImages[array_rand($heroImages)];
+@endphp
 <!-- Hero Section (GSAP Parallax & Reveal) -->
 <section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-charcoal clip-path-slant" id="hero">
     <!-- Parallax Image Background -->
     <div class="absolute inset-0 w-full h-full" id="hero-bg">
-        <img src="https://images.unsplash.com/photo-1570051008600-b34bc4d05900?auto=format&fit=crop&q=80&w=1200" alt="Indian Cow at Goushala" class="object-cover w-full h-full opacity-60 scale-110" />
+        <img src="{{ $randomHeroImage }}" alt="Indian Cow at Goushala" class="object-cover w-full h-full opacity-60 scale-110" />
         <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/40 to-transparent"></div>
     </div>
     
-    <div class="relative z-10 max-w-[1200px] w-full mx-auto px-4 sm:px-6 lg:px-8 mt-20">
+    <div class="relative z-10 max-w-[1200px] w-full mx-auto px-4 sm:px-6 lg:px-8 mt-12 sm:mt-16 lg:mt-20">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             
             <div class="lg:col-span-8">
@@ -39,17 +48,17 @@
                     Ananda’s Seva Sadana Trust
                 </div>
                 
-                <h1 class="text-3xl sm:text-5xl md:text-7xl lg:text-7xl font-heading font-bold text-cream tracking-tight leading-[1.1] text-balance">
+                <h1 class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-bold text-cream tracking-tight leading-[1.1] text-balance">
                     <span class="block reveal-text">Serving Humanity</span>
                     <span class="block reveal-text">Through <span class="text-saffron">Gau Seva</span>,</span>
                     <span class="block reveal-text">Compassion & Sustainability.</span>
                 </h1>
                 
-                <p class="mt-6 sm:mt-8 text-sm sm:text-lg md:text-xl text-cream/80 max-w-xl leading-relaxed reveal-item font-light text-balance">
+                <p class="mt-5 sm:mt-6 md:mt-8 text-sm sm:text-base md:text-lg lg:text-xl text-cream/80 max-w-xl leading-relaxed reveal-item font-light text-balance">
                     Join our mission to create a peaceful and self-sustaining ecosystem where cows are treated with dignity, nature is nurtured responsibly, and society is inspired.
                 </p>
                 
-                <div class="mt-10 flex flex-col sm:flex-row gap-4 reveal-item">
+                <div class="mt-6 sm:mt-8 md:mt-10 flex flex-col sm:flex-row gap-4 reveal-item">
                     <a href="{{ url('/donate') }}" class="group relative inline-flex items-center justify-center bg-saffron text-white px-8 py-4 rounded-full font-medium text-lg overflow-hidden transition-all hover:scale-105 hover:shadow-[0_0_40px_rgba(255,143,0,0.4)]">
                         <span class="relative z-10 flex items-center">
                             Donate Now

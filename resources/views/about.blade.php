@@ -3,14 +3,24 @@
 @section('title', 'About Us - Anandas Goushala')
 
 @section('content')
+@php
+    $heroImages = [
+        'https://images.unsplash.com/photo-1570051008600-b34bc4d05900?auto=format&fit=crop&q=80&w=1600',
+        'https://images.unsplash.com/photo-1589923188900-85dae440097e?auto=format&fit=crop&q=80&w=1600',
+        'https://images.unsplash.com/photo-1596733430284-f7437764b1a9?auto=format&fit=crop&q=80&w=1600',
+        'https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&q=80&w=1600'
+    ];
+    $randomHeroImage = $heroImages[array_rand($heroImages)];
+@endphp
+
 <!-- Hero Section -->
 <section class="relative min-h-[60vh] flex items-center justify-center overflow-hidden bg-charcoal clip-path-slant" id="about-hero">
     <div class="absolute inset-0 w-full h-full">
-        <img src="https://images.unsplash.com/photo-1570051008600-b34bc4d05900?auto=format&fit=crop&q=80&w=1200" alt="About Us Hero" class="object-cover w-full h-full opacity-40 scale-105" />
+        <img src="{{ $randomHeroImage }}" alt="About Us Hero" class="object-cover w-full h-full opacity-40 scale-105" />
         <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/50 to-transparent"></div>
     </div>
     <div class="relative z-10 max-w-[1200px] w-full mx-auto px-4 text-center mt-20">
-        <h1 class="text-5xl md:text-7xl font-heading font-bold text-cream tracking-tight reveal-text">
+        <h1 class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-bold text-cream tracking-tight reveal-text">
             Ananda’s Seva Sadana Trust
         </h1>
         <p class="mt-6 text-xl text-cream/80 max-w-2xl mx-auto reveal-item font-light">
