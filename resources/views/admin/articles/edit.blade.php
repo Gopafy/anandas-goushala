@@ -47,7 +47,7 @@
         });
     }
 }">
-    <form id="edit-article-form" action="{{ route('admin.articles.update', $article) }}" method="POST" enctype="multipart/form-data" onsubmit="syncQuillContent(event)">
+    <form id="edit-article-form" action="{{ route('admin.articles.update', $article) }}" method="POST" enctype="multipart/form-data" onsubmit="syncQuillContent(event)" data-confirm="Are you sure you want to save the changes to this article?">
         @csrf
         @method('PUT')
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">

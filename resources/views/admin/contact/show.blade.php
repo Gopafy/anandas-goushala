@@ -51,7 +51,7 @@
                 @endif
             @endif
         </div>
-        <form action="{{ route('admin.contact.destroy', $contactEnquiry) }}" method="POST" onsubmit="return confirm('Delete this enquiry?')">
+        <form action="{{ route('admin.contact.destroy', $contactEnquiry) }}" method="POST" data-confirm="Are you sure you want to delete this enquiry?">
             @csrf @method('DELETE')
             <button type="submit" class="w-full bg-red-50 hover:bg-red-100 text-red-600 py-2.5 rounded-xl text-sm font-medium transition-colors">Delete Enquiry</button>
         </form>

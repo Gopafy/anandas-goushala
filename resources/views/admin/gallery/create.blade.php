@@ -21,7 +21,7 @@
     {{-- Image Upload --}}
     <div class="md:col-span-2 bg-white rounded-2xl border border-gray-100 shadow-sm p-6" x-show="tab === 'image'">
         <h2 class="font-bold text-charcoal mb-4">Upload Image</h2>
-        <form action="{{ route('admin.gallery.store-image') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+        <form action="{{ route('admin.gallery.store-image') }}" method="POST" enctype="multipart/form-data" class="space-y-4" data-confirm="Are you sure you want to upload this image?">
             @csrf
             <div>
                 <label class="block text-sm font-medium text-charcoal/70 mb-1">Description <span class="text-charcoal/40 font-normal">(Optional)</span></label>
@@ -51,7 +51,7 @@
     {{-- Video Upload --}}
     <div class="md:col-span-2 bg-white rounded-2xl border border-gray-100 shadow-sm p-6" x-show="tab === 'video'" x-cloak>
         <h2 class="font-bold text-charcoal mb-4">Upload Video</h2>
-        <form action="{{ route('admin.gallery.store-video') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+        <form action="{{ route('admin.gallery.store-video') }}" method="POST" enctype="multipart/form-data" class="space-y-4" data-confirm="Are you sure you want to upload this video?">
             @csrf
             <div>
                 <label class="block text-sm font-medium text-charcoal/70 mb-1">Description <span class="text-charcoal/40 font-normal">(Optional)</span></label>
@@ -81,7 +81,7 @@
     {{-- YouTube --}}
     <div class="md:col-span-2 bg-white rounded-2xl border border-gray-100 shadow-sm p-6" x-show="tab === 'youtube'" x-cloak>
         <h2 class="font-bold text-charcoal mb-4">Add YouTube Video</h2>
-        <form action="{{ route('admin.gallery.store-youtube') }}" method="POST" class="space-y-4">
+        <form action="{{ route('admin.gallery.store-youtube') }}" method="POST" class="space-y-4" data-confirm="Are you sure you want to add this YouTube video?">
             @csrf
             <div>
                 <label class="block text-sm font-medium text-charcoal/70 mb-1">Description <span class="text-charcoal/40 font-normal">(Optional)</span></label>

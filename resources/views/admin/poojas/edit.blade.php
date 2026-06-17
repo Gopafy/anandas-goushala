@@ -10,7 +10,7 @@
     <h1 class="text-2xl font-heading font-bold text-charcoal">Edit Pooja</h1>
 </div>
 
-<form action="{{ route('admin.poojas.update', $pooja) }}" method="POST" enctype="multipart/form-data">
+<form action="{{ route('admin.poojas.update', $pooja) }}" method="POST" enctype="multipart/form-data" data-confirm="Are you sure you want to save the changes to this Pooja?">
     @csrf
     @method('PUT')
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">

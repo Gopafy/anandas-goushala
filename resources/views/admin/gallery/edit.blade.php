@@ -12,7 +12,7 @@
     </div>
 
     <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
-        <form action="{{ route('admin.gallery.update', $item) }}" method="POST" class="space-y-6">
+        <form action="{{ route('admin.gallery.update', $item) }}" method="POST" class="space-y-6" data-confirm="Are you sure you want to save the changes to this media item?">
             @csrf
             @method('PUT')
 

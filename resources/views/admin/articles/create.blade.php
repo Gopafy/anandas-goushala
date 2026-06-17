@@ -47,7 +47,7 @@
         });
     }
 }">
-    <form id="create-article-form" action="{{ route('admin.articles.store') }}" method="POST" enctype="multipart/form-data" onsubmit="syncQuillContent(event)">
+    <form id="create-article-form" action="{{ route('admin.articles.store') }}" method="POST" enctype="multipart/form-data" onsubmit="syncQuillContent(event)" data-confirm="Are you sure you want to create this article?">
         @csrf
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {{-- Main Content --}}

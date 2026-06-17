@@ -49,27 +49,34 @@
     },
     
     deleteCategory(id) {
-        if (!confirm('Are you sure you want to delete this category?')) return;
-        fetch(`{{ url('admin/categories') }}/${id}`, {
-            method: 'DELETE',
-            headers: {
-                'X-CSRF-TOKEN': '{{ csrf_token() }}'
-            }
-        })
-        .then(r => r.json())
-        .then(res => {
-            if (res.success) {
-                this.loadCategories();
-                // Optionally reload to update filter dropdown
-                const select = document.querySelector('select[name=\'category\']');
-                if (select) {
-                    window.location.reload();
-                }
-            } else {
-                alert(res.message || 'Error deleting category');
+        window.showCustomConfirm({
+            title: 'Confirm Deletion',
+            message: 'Are you sure you want to delete this category?',
+            confirmText: 'Delete',
+            isDelete: true,
+            onConfirm: () => {
+                fetch(`{{ url('admin/categories') }}/${id}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    }
+                })
+                .then(r => r.json())
+                .then(res => {
+                    if (res.success) {
+                        this.loadCategories();
+                        // Optionally reload to update filter dropdown
+                        const select = document.querySelector('select[name=\'category\']');
+                        if (select) {
+                            window.location.reload();
+                        }
+                    } else {
+                        alert(res.message || 'Error deleting category');
+                    }
+                });
             }
         });
-    }
+    },
 }" x-init="loadCategories()">
 
     <div class="flex items-center justify-between mb-6">
@@ -161,7 +168,7 @@
                                 @if(!$article->trashed())
                                     <a href="{{ route('admin.articles.edit', $article) }}" class="text-saffron hover:text-ochre text-xs font-medium">Edit</a>
                                     <a href="{{ route('articles.show', $article->slug) }}" target="_blank" class="text-charcoal/40 hover:text-charcoal text-xs font-medium">Preview</a>
-                                    <form action="{{ route('admin.articles.destroy', $article) }}" method="POST" onsubmit="return confirm('Delete this article?')">
+                                    <form action="{{ route('admin.articles.destroy', $article) }}" method="POST" data-confirm="Are you sure you want to delete this article?">
                                         @csrf @method('DELETE')
                                         <button type="submit" class="text-red-400 hover:text-red-600 text-xs font-medium">Delete</button>
                                     </form>

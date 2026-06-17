@@ -82,7 +82,7 @@
 
         <!-- Footer -->
         <div class="p-4 border-t border-white/10">
-            <form action="{{ route('admin.logout') }}" method="POST">
+            <form action="{{ route('admin.logout') }}" method="POST" data-confirm="Are you sure you want to log out?">
                 @csrf
                 <button type="submit" class="flex items-center w-full px-2 py-2 rounded-lg hover:bg-white/10 text-cream/70 hover:text-red-400 transition-colors">
                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
@@ -131,6 +131,31 @@
             @yield('content')
         </main>
     </div>
+
+    <!-- Beautiful Custom Confirmation Modal -->
+    <div id="custom-confirm-modal" class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-charcoal/60 backdrop-blur-sm transition-opacity duration-300 opacity-0 pointer-events-none" style="display: none;">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-gray-100 transform scale-95 transition-transform duration-300 text-center">
+            <!-- Alert Icon -->
+            <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-saffron/10 text-saffron mb-4">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+            </div>
+            
+            <h3 class="text-lg font-heading font-bold text-charcoal mb-2" id="confirm-modal-title">Confirm Action</h3>
+            <p class="text-sm text-charcoal/60 mb-6" id="confirm-modal-message">Are you sure you want to proceed?</p>
+            
+            <div class="flex gap-3 justify-center">
+                <button type="button" id="confirm-modal-cancel" class="px-5 py-2.5 rounded-xl border border-gray-200 text-charcoal/70 hover:bg-cream hover:text-charcoal text-sm font-semibold transition-colors cursor-pointer">
+                    Cancel
+                </button>
+                <button type="button" id="confirm-modal-submit" class="px-5 py-2.5 rounded-xl bg-saffron hover:bg-ochre text-white text-sm font-semibold transition-colors shadow-sm cursor-pointer">
+                    Confirm
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Loader Script -->
     <script>
         // Global AJAX Filtering Helper
@@ -286,6 +311,109 @@
                 }, 1000);
             }
         }, true);
+
+        // Reusable Custom Confirmation Modal Service
+        (function() {
+            const modal = document.getElementById('custom-confirm-modal');
+            const titleEl = document.getElementById('confirm-modal-title');
+            const messageEl = document.getElementById('confirm-modal-message');
+            const cancelBtn = document.getElementById('confirm-modal-cancel');
+            const submitBtn = document.getElementById('confirm-modal-submit');
+            
+            let currentConfig = null;
+
+            window.showCustomConfirm = function(config) {
+                currentConfig = config;
+                
+                titleEl.textContent = config.title || 'Confirm Action';
+                messageEl.textContent = config.message || 'Are you sure you want to proceed?';
+                submitBtn.textContent = config.confirmText || 'Confirm';
+                cancelBtn.textContent = config.cancelText || 'Cancel';
+                
+                // Color overrides (e.g. red for delete actions)
+                if (config.isDelete) {
+                    submitBtn.className = "px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition-colors shadow-sm cursor-pointer";
+                } else {
+                    submitBtn.className = "px-5 py-2.5 rounded-xl bg-saffron hover:bg-ochre text-white text-sm font-semibold transition-colors shadow-sm cursor-pointer";
+                }
+                
+                // Show modal with animation
+                modal.style.display = 'flex';
+                // Trigger reflow
+                modal.offsetHeight;
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                modal.classList.add('opacity-100');
+                modal.querySelector('div').classList.remove('scale-95');
+                modal.querySelector('div').classList.add('scale-100');
+            };
+
+            function hideModal() {
+                modal.classList.remove('opacity-100');
+                modal.classList.add('opacity-0', 'pointer-events-none');
+                modal.querySelector('div').classList.remove('scale-100');
+                modal.querySelector('div').classList.add('scale-95');
+                
+                setTimeout(() => {
+                    modal.style.display = 'none';
+                    currentConfig = null;
+                }, 300);
+            }
+
+            cancelBtn.addEventListener('click', function() {
+                if (currentConfig && typeof currentConfig.onCancel === 'function') {
+                    currentConfig.onCancel();
+                }
+                hideModal();
+            });
+
+            submitBtn.addEventListener('click', function() {
+                if (currentConfig && typeof currentConfig.onConfirm === 'function') {
+                    currentConfig.onConfirm();
+                }
+                hideModal();
+            });
+            
+            // Intercept form submissions containing `data-confirm` attribute
+            document.addEventListener('submit', function(e) {
+                const form = e.target;
+                const submitter = e.submitter;
+                const confirmMsg = (submitter && submitter.getAttribute('data-confirm')) || form.getAttribute('data-confirm');
+                
+                if (confirmMsg && form.getAttribute('data-confirmed') !== 'true') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const isDelete = confirmMsg.toLowerCase().includes('delete') || confirmMsg.toLowerCase().includes('remove');
+                    
+                    window.showCustomConfirm({
+                        title: isDelete ? 'Confirm Deletion' : 'Confirm Action',
+                        message: confirmMsg,
+                        confirmText: isDelete ? 'Delete' : 'Confirm',
+                        isDelete: isDelete,
+                        onConfirm: () => {
+                            form.setAttribute('data-confirmed', 'true');
+                            if (submitter && typeof form.requestSubmit === 'function') {
+                                form.requestSubmit(submitter);
+                            } else {
+                                const submitEvent = new Event('submit', { bubbles: true, cancelable: true });
+                                if (form.dispatchEvent(submitEvent)) {
+                                    form.submit();
+                                }
+                            }
+                        }
+                    });
+                }
+            });
+        })();
+        
+        // Let's also close confirm modal when clicking background overlay
+        document.getElementById('custom-confirm-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                const cancelBtn = document.getElementById('confirm-modal-cancel');
+                cancelBtn.click();
+            }
+        });
+        
     </script>
 </body>
 </html>

@@ -75,7 +75,7 @@
                     <td class="px-6 py-4">
                         <div class="flex items-center gap-3">
                             <a href="{{ route('admin.poojas.edit', $pooja) }}" class="text-saffron hover:text-ochre text-xs font-medium">Edit</a>
-                            <form action="{{ route('admin.poojas.destroy', $pooja) }}" method="POST" onsubmit="return confirm('Delete this Pooja?')">
+                            <form action="{{ route('admin.poojas.destroy', $pooja) }}" method="POST" data-confirm="Are you sure you want to delete this Pooja?">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="text-red-400 hover:text-red-600 text-xs font-medium">Delete</button>
                             </form>
