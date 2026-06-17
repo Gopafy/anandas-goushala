@@ -249,8 +249,66 @@
     </div>
 </section>
 
-<!-- Interactive Swiper Gallery -->
+<!-- Interactive Swiper Poojas & Sevas -->
 <section class="py-16 md:py-24 bg-white overflow-hidden">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mb-8 md:mb-12">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+            <div>
+                <h2 class="text-saffron font-bold tracking-widest uppercase text-sm mb-2">Sacred Rituals</h2>
+                <h3 class="text-4xl md:text-5xl font-heading font-bold text-charcoal">Poojas & Sevas</h3>
+            </div>
+            <a href="{{ route('poojas.index') }}" class="inline-flex items-center text-saffron hover:text-ochre font-bold text-sm sm:text-base group transition-colors">
+                View All Sevas
+                <svg class="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- Swiper Container — DB Driven -->
+    <div class="swiper poojas-swiper px-4 sm:px-6 lg:px-8 max-w-[1400px] mx-auto pb-12 cursor-grab">
+        <div class="swiper-wrapper">
+            @forelse($poojas as $index => $pooja)
+            <div class="swiper-slide {{ $index % 2 === 1 ? 'mt-6 sm:mt-12' : '' }}">
+                <div class="bg-white rounded-2xl sm:rounded-3xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-lg transition-all group flex flex-col h-full cursor-grab active:cursor-grabbing">
+                    <div class="relative h-28 sm:h-48 overflow-hidden bg-cream/10">
+                        @if($pooja->image_path)
+                            <img src="{{ asset('storage/' . $pooja->image_path) }}" alt="{{ $pooja->name }}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                        @else
+                            <img src="{{ asset('assets/images/pooja_default.png') }}" alt="{{ $pooja->name }}" class="w-full h-full object-contain p-4 transition-transform duration-700 group-hover:scale-105" />
+                        @endif
+                    </div>
+                    <div class="p-3 sm:p-5 flex flex-col flex-grow">
+                        <h4 class="text-sm sm:text-lg font-heading font-bold text-charcoal mb-1.5 group-hover:text-saffron transition-colors line-clamp-1">
+                            {{ $pooja->name }}
+                        </h4>
+                        <p class="text-charcoal/60 text-[10px] sm:text-xs mb-3 line-clamp-2 flex-grow">
+                            {{ $pooja->description }}
+                        </p>
+                        <div class="mb-3 text-center bg-green-50/50 py-1.5 px-3 rounded-xl border border-green-100/30">
+                            <span class="text-xs sm:text-base font-heading font-bold text-green-600">₹{{ number_format($pooja->price) }}</span>
+                        </div>
+                        <div class="pt-3 border-t border-gray-50 mt-auto">
+                            <a href="{{ route('poojas.show', $pooja->id) }}" class="w-full inline-flex justify-center items-center bg-saffron hover:bg-ochre text-white font-bold py-1.5 px-3 rounded-lg sm:rounded-xl transition-all shadow-md hover:shadow-lg text-[10px] sm:text-xs">
+                                Book Seva
+                                <svg class="w-3 h-3 ml-1 sm:ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @empty
+            <div class="swiper-slide">
+                <div class="bg-white rounded-2xl sm:rounded-3xl p-8 border border-gray-100 shadow-sm text-center min-h-[300px] flex flex-col items-center justify-center">
+                    <p class="text-charcoal/40 font-heading font-bold text-sm">No Poojas are currently active</p>
+                </div>
+            </div>
+            @endforelse
+        </div>
+    </div>
+</section>
+
+<!-- Interactive Swiper Gallery -->
+<section class="py-16 md:py-24 bg-cream/30 overflow-hidden">
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mb-8 md:mb-12">
         <div>
             <h2 class="text-saffron font-bold tracking-widest uppercase text-sm mb-2">Gallery</h2>
@@ -406,6 +464,17 @@ document.addEventListener("DOMContentLoaded", (event) => {
 
     // Initialize Swiper Carousels
     if(window.Swiper) {
+        new Swiper('.poojas-swiper', {
+            slidesPerView: 1.2,
+            spaceBetween: 16,
+            loop: false,
+            breakpoints: {
+                640: { slidesPerView: 2.2, spaceBetween: 20 },
+                1024: { slidesPerView: 3.8, spaceBetween: 24 },
+            },
+            grabCursor: true,
+        });
+
         new Swiper('.gallery-swiper', {
             slidesPerView: 2.2,
             spaceBetween: 10,

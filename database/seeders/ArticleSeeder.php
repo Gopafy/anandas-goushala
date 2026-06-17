@@ -129,7 +129,7 @@ HTML;
 HTML;
 
         $content7 = <<<HTML
-<p>We are overjoyed to announce a major milestone in our mission: the near-completion of our <strong>New Extended Cow Shed</strong> at Ananda's Seva Sadana Trust Goushala, Hallgur/Argur, Channapatna.</p>
+<p>We are overjoyed to announce a major milestone in our mission: the near-completion of our <strong>New Extended Cow Shed</strong> at Ananda's Seva Sadana Trust Goushala, Hallgur/Argur, Mandya.</p>
 <h2>About the New Facility</h2>
 <p>The new shed has been designed with the health and comfort of our cows as the primary priority. Key features include:</p>
 <ul>

@@ -18,7 +18,8 @@ use App\Models\GalleryItem;
 Route::get('/', function() {
     $galleryItems = GalleryItem::visible()->images()->take(6)->get();
     $recentDonations = \App\Models\Donation::paid()->latest()->take(10)->get();
-    return view('welcome', compact('galleryItems', 'recentDonations'));
+    $poojas = \App\Models\Pooja::active()->latest()->take(6)->get();
+    return view('welcome', compact('galleryItems', 'recentDonations', 'poojas'));
 })->name('home');
 Route::get('/about', fn() => view('about'))->name('about');
 Route::get('/gallery', [App\Http\Controllers\Public\GalleryController::class, 'index'])->name('gallery');
@@ -31,6 +32,7 @@ Route::post('/contact', [ContactController::class, 'store'])->name('contact.stor
 
 Route::get('/donate', [DonateController::class, 'index'])->name('donate');
 Route::post('/donate', [DonateController::class, 'store'])->name('donate.store');
+Route::post('/donate/manual-submit', [DonateController::class, 'submitManualPayment'])->name('donate.manual-submit');
 Route::post('/donate/callback', [DonateController::class, 'callback'])->name('donate.callback')->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class]);
 Route::get('/donate/success', [DonateController::class, 'success'])->name('donate.success');
 Route::get('/donate/failed', fn() => view('donate-failed'))->name('donate.failed');
@@ -38,6 +40,7 @@ Route::get('/donate/failed', fn() => view('donate-failed'))->name('donate.failed
 // Poojas Public Routes
 Route::get('/poojas', [App\Http\Controllers\Public\PoojaController::class, 'index'])->name('poojas.index');
 Route::get('/poojas/success', [App\Http\Controllers\Public\PoojaController::class, 'success'])->name('poojas.success');
+Route::post('/poojas/manual-submit', [App\Http\Controllers\Public\PoojaController::class, 'submitManualPayment'])->name('poojas.manual-submit');
 Route::get('/poojas/failed', [App\Http\Controllers\Public\PoojaController::class, 'failed'])->name('poojas.failed');
 Route::get('/poojas/{pooja}', [App\Http\Controllers\Public\PoojaController::class, 'show'])->name('poojas.show');
 Route::post('/poojas', [App\Http\Controllers\Public\PoojaController::class, 'store'])->name('poojas.store');
@@ -73,6 +76,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // Pooja bookings (accessible by both Admin and Super Admin)
         Route::get('/pooja-registrations', [\App\Http\Controllers\Admin\AdminPoojaController::class, 'registrations'])->name('poojas.registrations');
+        Route::post('/pooja-registrations/{registration}/approve', [\App\Http\Controllers\Admin\AdminPoojaController::class, 'approve'])->name('admin.poojas.approve');
+        Route::post('/pooja-registrations/{registration}/reject', [\App\Http\Controllers\Admin\AdminPoojaController::class, 'reject'])->name('admin.poojas.reject');
 
         // Donations
         Route::get('/donations', [AdminDonationController::class, 'index'])->name('donations.index');

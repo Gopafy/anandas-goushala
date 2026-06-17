@@ -29,6 +29,19 @@ class DonateController extends Controller
             'pan'    => 'nullable|string|regex:/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/',
         ]);
 
+        if (config('services.payment_flow') === 'manual') {
+            session()->put('pending_donation', $request->only(['name', 'email', 'phone', 'amount', 'pan']));
+            $donation = new Donation([
+                'donor_name' => $request->name,
+                'donor_email' => $request->email,
+                'donor_phone' => $request->phone,
+                'donor_pan' => $request->pan,
+                'amount' => $request->amount,
+                'gateway' => 'manual',
+            ]);
+            return view('donate-manual', compact('donation'));
+        }
+
         $donation = $this->donationService->createPending($request->all());
 
         // Create Razorpay Order
@@ -56,6 +69,33 @@ class DonateController extends Controller
             Log::error('Razorpay Order Creation Failed: ' . $e->getMessage());
             return redirect()->route('donate.failed')->with('error', 'Payment gateway error. Please try again.');
         }
+    }
+
+    public function submitManualPayment(Request $request)
+    {
+        $request->validate([
+            'payment_screenshot' => 'required|file|mimes:jpg,jpeg,png,pdf|max:5120',
+        ]);
+
+        $data = session()->get('pending_donation');
+        if (!$data) {
+            return redirect()->route('donate')->with('error', 'Session expired. Please fill in your donation details again.');
+        }
+
+        if ($request->hasFile('payment_screenshot')) {
+            $path = $request->file('payment_screenshot')->store('screenshots/donations', 'public');
+            $data['payment_screenshot'] = $path;
+            $data['payment_status'] = 'pending';
+            $data['gateway'] = 'manual';
+
+            // Save details to database now
+            $this->donationService->createPending($data);
+
+            // Clear session
+            session()->forget('pending_donation');
+        }
+
+        return redirect()->route('donate.success');
     }
 
     public function callback(Request $request)

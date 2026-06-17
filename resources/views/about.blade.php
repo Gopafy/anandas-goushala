@@ -34,7 +34,7 @@
                         Ananda’s Seva Sadana Trust is a compassionate initiative dedicated to protecting and caring for sacred cows while promoting spiritual values, environmental sustainability, and community welfare.
                     </p>
                     <p>
-                        Located in Hallgur / Argur, Channapatna, our Goushala is built on the principles of love, seva, protection, and preservation. We believe that serving Gomata is one of the highest forms of humanity and devotion.
+                        Located in Hallgur / Argur, Mandya, our Goushala is built on the principles of love, seva, protection, and preservation. We believe that serving Gomata is one of the highest forms of humanity and devotion.
                     </p>
                     <p>
                         Our mission is to create a peaceful and self-sustaining ecosystem where cows are treated with dignity, nature is nurtured responsibly, and society is inspired through compassion and service.

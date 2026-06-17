@@ -104,9 +104,9 @@ class AdminPoojaController extends Controller
         if ($request->filled('search')) {
             $search = $request->search;
             $query->where(function($q) use ($search) {
-                $q->where('name', 'like', "%$search%")
-                  ->orWhere('email', 'like', "%$search%")
-                  ->orWhere('phone', 'like', "%$search%")
+                $q->where('participant_name', 'like', "%$search%")
+                  ->orWhere('participant_email', 'like', "%$search%")
+                  ->orWhere('participant_phone', 'like', "%$search%")
                   ->orWhere('gotra', 'like', "%$search%");
             });
         }
@@ -114,5 +114,33 @@ class AdminPoojaController extends Controller
         $poojas = Pooja::all();
         
         return view('admin.poojas.registrations', compact('registrations', 'poojas'));
+    }
+
+    public function approve(PoojaRegistration $registration)
+    {
+        if ($registration->payment_status === 'paid') {
+            return back()->with('error', 'Booking is already paid.');
+        }
+
+        $poojaService = app(\App\Services\PoojaService::class);
+        $poojaService->markAsPaid($registration, [
+            'order_id'   => $registration->gateway_order_id ?? 'MANUAL',
+            'payment_id' => $registration->gateway_payment_id ?? 'MANUAL_' . now()->timestamp,
+            'signature'  => $registration->gateway_signature ?? 'MANUAL_APPROVED',
+        ]);
+
+        return back()->with('success', 'Booking approved. Confirmation email sent.');
+    }
+
+    public function reject(Request $request, PoojaRegistration $registration)
+    {
+        $request->validate(['reason' => 'nullable|string|max:500']);
+
+        $registration->update([
+            'payment_status'   => 'failed',
+            'rejection_reason' => $request->reason ?? '',
+        ]);
+
+        return back()->with('success', 'Booking payment rejected.');
     }
 }

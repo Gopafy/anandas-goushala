@@ -15,12 +15,13 @@ class DonationService
     public function createPending(array $data): Donation
     {
         return Donation::create([
-            'donor_name'  => $data['name'],
-            'donor_email' => $data['email'],
-            'donor_phone' => $data['phone'],
-            'donor_pan'   => $data['pan'] ?? null,
+            'donor_name'  => $data['name'] ?? $data['donor_name'],
+            'donor_email' => $data['email'] ?? $data['donor_email'],
+            'donor_phone' => $data['phone'] ?? $data['donor_phone'],
+            'donor_pan'   => $data['pan'] ?? $data['donor_pan'] ?? null,
             'amount'      => $data['amount'],
             'gateway'     => $data['gateway'] ?? 'razorpay',
+            'payment_screenshot' => $data['payment_screenshot'] ?? null,
             'payment_status'  => 'pending',
             'approval_status' => 'pending',
         ]);

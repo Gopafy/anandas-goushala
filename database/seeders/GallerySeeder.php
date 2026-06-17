@@ -136,7 +136,7 @@ class GallerySeeder extends Seeder
             ],
             [
                 'title'       => 'Rescued Cow – Healing Journey',
-                'description' => 'This cow was rescued from the streets of Channapatna, malnourished and injured. Three months later, she is healthy and thriving.',
+                'description' => 'This cow was rescued from the streets of Mandya, malnourished and injured. Three months later, she is healthy and thriving.',
                 'type'        => 'image',
                 'file_path'   => null,
                 'thumbnail'   => null,
@@ -182,7 +182,7 @@ class GallerySeeder extends Seeder
             ],
             [
                 'title'       => 'Rescue Operation – Saving a Cow from Traffic',
-                'description' => 'Our team responds to a community call and safely rescues a cow stranded on a highway near Channapatna, Karnataka.',
+                'description' => 'Our team responds to a community call and safely rescues a cow stranded on a highway near Mandya, Karnataka.',
                 'type'        => 'youtube',
                 'file_path'   => null,
                 'thumbnail'   => null,

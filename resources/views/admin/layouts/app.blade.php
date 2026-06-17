@@ -17,16 +17,23 @@
                 width: 4rem !important; /* w-16 */
             }
         }
+        @keyframes pageFadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-page-in {
+            animation: pageFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
     </style>
 </head>
-<body class="bg-cream font-sans text-charcoal min-h-screen" x-data="{ sidebarOpen: false }" x-init="sidebarOpen = window.innerWidth > 1024; window.addEventListener('resize', () => { if (window.innerWidth > 1024) sidebarOpen = true })">
+<body class="bg-cream font-sans text-charcoal min-h-screen" x-data="{ sidebarOpen: window.innerWidth > 1024 }" x-init="window.addEventListener('resize', () => { if (window.innerWidth > 1024) sidebarOpen = true })">
 
 
     <!-- Mobile Sidebar Overlay/Backdrop -->
     <div x-show="sidebarOpen" @click="sidebarOpen = false" class="fixed inset-0 z-40 bg-black/40 lg:hidden" x-transition style="display: none;"></div>
 
     <!-- Sidebar -->
-    <aside class="fixed inset-y-0 left-0 z-50 bg-charcoal text-cream flex flex-col transition-all duration-300 transform -translate-x-full lg:translate-x-0 sidebar-expanded"
+    <aside class="fixed inset-y-0 left-0 z-50 bg-charcoal text-cream flex flex-col transition-all duration-300 sidebar-expanded transform translate-x-0 lg:translate-x-0"
            :class="sidebarOpen ? 'sidebar-expanded translate-x-0' : 'sidebar-collapsed -translate-x-full lg:translate-x-0'">
         
         <!-- Brand -->
@@ -86,7 +93,7 @@
     </aside>
 
     <!-- Main content -->
-    <div class="transition-all duration-300 min-h-screen flex flex-col" :class="sidebarOpen ? 'lg:ml-64 ml-0' : 'lg:ml-16 ml-0'">
+    <div class="lg:ml-64 ml-0 transition-all duration-300 min-h-screen flex flex-col" :class="sidebarOpen ? 'lg:ml-64 ml-0' : 'lg:ml-16 ml-0'">
         
         <!-- Topbar -->
         <header class="sticky top-0 z-40 bg-white border-b border-gray-100 shadow-sm">
@@ -107,12 +114,7 @@
         </header>
 
         <!-- Page Content -->
-        <main class="p-6 min-h-screen relative">
-            <!-- Admin Loading Spinner Screen (2 seconds delay) -->
-            <div id="admin-preloader" class="absolute inset-0 bg-cream flex items-center justify-center flex-col transition-all duration-500 rounded-2xl" style="z-index: 30;">
-                <div class="w-10 h-10 border-4 border-saffron border-t-transparent rounded-full animate-spin mb-3"></div>
-                <p class="text-charcoal/50 text-xs font-semibold tracking-wider font-heading uppercase">Loading Content...</p>
-            </div>
+        <main class="p-6 min-h-screen relative opacity-0 animate-page-in">
             {{-- Flash Messages --}}
             @if(session('success'))
                 <div class="mb-6 bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-xl flex items-center gap-3">
@@ -131,18 +133,6 @@
     </div>
     <!-- Loader Script -->
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            var loader = document.getElementById('admin-preloader');
-            if (loader) {
-                setTimeout(function() {
-                    loader.style.opacity = '0';
-                    setTimeout(function() {
-                        loader.remove();
-                    }, 500);
-                }, 2000);
-            }
-        });
-
         // Global AJAX Filtering Helper
         window.initializeAjaxFilter = function(config) {
             const form = document.querySelector(config.formSelector);
@@ -166,6 +156,9 @@
                     const newContainer = doc.querySelector(config.containerSelector);
                     if (newContainer) {
                         container.innerHTML = newContainer.innerHTML;
+                        if (window.Alpine) {
+                            window.Alpine.initTree(container);
+                        }
                     }
                     window.history.pushState({}, '', url);
                     bindPagination();
@@ -221,6 +214,78 @@
 
             bindPagination();
         };
+
+        // Global Button Click Interceptor (Loading State & Delay)
+        document.addEventListener('click', function(e) {
+            const button = e.target.closest('button');
+            if (!button) return;
+
+            // Target buttons only inside <main> element
+            const main = document.querySelector('main');
+            if (!main || !main.contains(button)) return;
+
+            // Avoid intercepting close buttons (like 'x' icon buttons with short text content)
+            const textContent = button.textContent.trim();
+            const isSubmit = button.type === 'submit' || button.closest('form');
+            if (!isSubmit && textContent.length < 3) return;
+
+            if (e.isDelayedClick) return;
+
+            if (button.getAttribute('data-loading') === 'true') {
+                e.preventDefault();
+                e.stopPropagation();
+                return;
+            }
+
+            button.setAttribute('data-loading', 'true');
+            button.classList.add('pointer-events-none', 'opacity-75');
+
+            const originalHtml = button.innerHTML;
+            button.setAttribute('data-original-html', originalHtml);
+
+            // Prepend a nice spinning SVG loader
+            const spinner = `
+                <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-current inline-block align-middle" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+            `;
+            button.innerHTML = spinner + originalHtml;
+
+            const form = button.closest('form');
+            if (form && button.type !== 'button') {
+                // Submit Form after 1-second delay
+                e.preventDefault();
+                e.stopPropagation();
+                setTimeout(() => {
+                    if (typeof form.requestSubmit === 'function') {
+                        form.requestSubmit(button);
+                    } else {
+                        const submitEvent = new Event('submit', { bubbles: true, cancelable: true });
+                        if (form.dispatchEvent(submitEvent)) {
+                            form.submit();
+                        }
+                    }
+                }, 1000);
+            } else {
+                // Non-submit button (like modal triggers): delay the execution
+                e.preventDefault();
+                e.stopPropagation();
+                setTimeout(() => {
+                    button.removeAttribute('data-loading');
+                    button.classList.remove('pointer-events-none', 'opacity-75');
+                    button.innerHTML = originalHtml;
+
+                    const clickEvent = new MouseEvent('click', {
+                        bubbles: true,
+                        cancelable: true,
+                        view: window
+                    });
+                    clickEvent.isDelayedClick = true;
+                    button.dispatchEvent(clickEvent);
+                }, 1000);
+            }
+        }, true);
     </script>
 </body>
 </html>

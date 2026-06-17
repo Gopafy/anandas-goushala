@@ -118,7 +118,7 @@
 
     <!-- Details Modal Overlay -->
     <div x-show="showModal" class="fixed inset-0 z-50 overflow-y-auto bg-charcoal/50 backdrop-blur-sm flex items-center justify-center p-4" style="display: none;" @click="showModal = false">
-        <div class="bg-cream rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl relative" @click.stop>
+        <div class="bg-cream rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl relative" @click.stop data-lenis-prevent>
             <button @click="showModal = false" class="absolute top-4 right-4 text-charcoal/50 hover:text-charcoal cursor-pointer z-10 bg-white/80 rounded-full p-2 border border-gray-100 hover:shadow-sm">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>

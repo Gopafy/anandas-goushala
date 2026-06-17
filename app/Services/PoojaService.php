@@ -15,15 +15,16 @@ class PoojaService
     {
         return PoojaRegistration::create([
             'pooja_id'          => $pooja->id,
-            'participant_name'  => $data['name'],
-            'participant_email' => $data['email'],
-            'participant_phone' => $data['phone'],
+            'participant_name'  => $data['name'] ?? $data['participant_name'],
+            'participant_email' => $data['email'] ?? $data['participant_email'],
+            'participant_phone' => $data['phone'] ?? $data['participant_phone'],
             'gotra'             => $data['gotra'] ?? null,
             'nakshatra'         => $data['nakshatra'] ?? null,
             'rashi'             => $data['rashi'] ?? null,
             'pooja_date'        => $data['pooja_date'] ?? null,
             'amount'            => $pooja->price,
             'gateway'           => $data['gateway'] ?? 'razorpay',
+            'payment_screenshot' => $data['payment_screenshot'] ?? null,
             'payment_status'    => 'pending',
         ]);
     }

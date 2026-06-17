@@ -11,7 +11,7 @@
             </svg>
         </div>
         <h1 class="text-4xl font-heading font-bold text-charcoal mb-4">🙏 Pooja Registered!</h1>
-        <p class="text-xl text-charcoal/70 mb-8">Thank you for registering. The Pooja will be performed with the sankalpa details you provided. A confirmation email has been sent to your registered address.</p>
+        <p class="text-xl text-charcoal/70 mb-8">Thank you for registering. The Pooja will be performed with the sankalpa details you provided. A confirmation email is sent once the booking/payment is verified.</p>
         <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 mb-8 text-left">
             <p class="text-sm text-charcoal/60 font-medium mb-2">What happens next?</p>
             <ol class="text-sm text-charcoal/70 space-y-2 list-decimal list-inside">

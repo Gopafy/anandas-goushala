@@ -29,7 +29,7 @@
                             </div>
                             <div>
                                 <h4 class="text-lg font-bold text-white mb-1">Our Location</h4>
-                                <p class="text-cream/70">NANJAPURA POST-Halagur, GRAM PANCHAYAT, Byadarahalli,<br>Malavalli Taluk, Mandya Dist - 571421</p>
+                                <p class="text-cream/70">Nanjapura Post - Halagur,<br>Gram Panchayat - Byadarahalli,<br>Malavalli Taluk, Mandya Dist - 571421</p>
                             </div>
                         </div>
 

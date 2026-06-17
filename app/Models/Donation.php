@@ -9,7 +9,7 @@ class Donation extends Model
     protected $fillable = [
         'receipt_number', 'donor_name', 'donor_email', 'donor_phone', 'donor_pan',
         'amount', 'currency', 'gateway', 'gateway_order_id',
-        'gateway_payment_id', 'gateway_signature',
+        'gateway_payment_id', 'gateway_signature', 'payment_screenshot',
         'payment_status', 'approval_status', 'rejection_reason',
         'receipt_path', 'is_anonymous', 'donor_visibility', 'approved_at',
     ];
