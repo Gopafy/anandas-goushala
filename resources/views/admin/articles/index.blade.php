@@ -137,7 +137,7 @@
                                 @if($article->featured_image)
                                     <img src="{{ asset('storage/' . $article->featured_image) }}" alt="" class="w-full h-full object-cover">
                                 @else
-                                    <img src="https://loremflickr.com/150/150/cow,article" alt="" class="w-full h-full object-cover">
+                                    <img src="https://images.unsplash.com/photo-1570051008600-b34bc4d05900?auto=format&fit=crop&q=80&w=150" alt="" class="w-full h-full object-cover">
                                 @endif
                             </div>
                         </td>

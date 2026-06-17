@@ -6,7 +6,7 @@
 <!-- Hero Section -->
 <section class="relative min-h-[60vh] flex items-center justify-center overflow-hidden bg-charcoal clip-path-slant" id="about-hero">
     <div class="absolute inset-0 w-full h-full">
-        <img src="https://loremflickr.com/1200/800/cow,india" alt="About Us Hero" class="object-cover w-full h-full opacity-40 scale-105" />
+        <img src="https://images.unsplash.com/photo-1570051008600-b34bc4d05900?auto=format&fit=crop&q=80&w=1200" alt="About Us Hero" class="object-cover w-full h-full opacity-40 scale-105" />
         <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/50 to-transparent"></div>
     </div>
     <div class="relative z-10 max-w-[1200px] w-full mx-auto px-4 text-center mt-20">
@@ -42,7 +42,7 @@
                 </div>
             </div>
             <div class="relative rounded-3xl overflow-hidden shadow-2xl slide-up group">
-                <img src="https://loremflickr.com/800/600/cow,sanctuary" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Feeding Cows" />
+                <img src="https://images.unsplash.com/photo-1596733430284-f7437764b1a9?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Feeding Cows" />
                 <div class="absolute inset-0 bg-charcoal/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 <div class="absolute bottom-6 left-6 right-6 glass p-6 rounded-2xl">
                     <h4 class="font-heading font-bold text-xl text-charcoal mb-2">Our Vow</h4>

@@ -47,7 +47,7 @@
             @if($article->featured_image)
                 <img src="{{ asset('storage/' . $article->featured_image) }}" alt="{{ $article->title }}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
             @else
-                <img src="https://loremflickr.com/800/600/cow,article" alt="{{ $article->title }}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <img src="https://images.unsplash.com/photo-1570051008600-b34bc4d05900?auto=format&fit=crop&q=80&w=800" alt="{{ $article->title }}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
             @endif
             @if($article->category)
                 <div class="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 bg-white/95 backdrop-blur px-2.5 py-1 rounded-full text-[9px] sm:text-xs font-bold text-saffron uppercase tracking-wider shadow-sm">

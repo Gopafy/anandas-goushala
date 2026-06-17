@@ -26,7 +26,7 @@
 <section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-charcoal clip-path-slant" id="hero">
     <!-- Parallax Image Background -->
     <div class="absolute inset-0 w-full h-full" id="hero-bg">
-        <img src="https://loremflickr.com/800/600/cow,india" alt="Indian Cow at Goushala" class="object-cover w-full h-full opacity-60 scale-110" />
+        <img src="https://images.unsplash.com/photo-1570051008600-b34bc4d05900?auto=format&fit=crop&q=80&w=1200" alt="Indian Cow at Goushala" class="object-cover w-full h-full opacity-60 scale-110" />
         <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/40 to-transparent"></div>
     </div>
     
