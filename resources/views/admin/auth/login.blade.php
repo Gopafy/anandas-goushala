@@ -14,7 +14,7 @@
     <div class="relative z-10 w-full max-w-md px-4">
         <!-- Logo -->
         <div class="text-center mb-8 flex flex-col items-center">
-            <img src="{{ asset('assets/images/logo.png') }}" alt="Anandas Goushala" class="h-24 w-auto mb-2 bg-white/10 rounded-2xl p-2 backdrop-blur">
+            <img src="{{ asset('assets/images/logo.png') }}?v=2" alt="Anandas Goushala" class="h-24 w-auto mb-2 bg-white/10 rounded-2xl p-2 backdrop-blur">
             <p class="text-cream/50 text-sm mt-1">Admin Panel — Secure Access</p>
         </div>
 

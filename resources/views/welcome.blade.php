@@ -24,7 +24,7 @@
 </style>
 @php
     $heroImages = [
-        'https://images.unsplash.com/photo-1570051008600-b34bc4d05900?auto=format&fit=crop&q=80&w=1600',
+        'https://images.unsplash.com/photo-1599307848808-fb36c798ee87?q=80&w=1618&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
         'https://images.unsplash.com/photo-1589923188900-85dae440097e?auto=format&fit=crop&q=80&w=1600',
         'https://images.unsplash.com/photo-1596733430284-f7437764b1a9?auto=format&fit=crop&q=80&w=1600',
         'https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&q=80&w=1600'

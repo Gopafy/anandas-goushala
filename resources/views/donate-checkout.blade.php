@@ -26,7 +26,7 @@
         "currency": "INR",
         "name": "Ananda's Seva Sadana Trust",
         "description": "Donation for Gau Seva",
-        "image": "{{ asset('assets/images/logo.png') }}",
+        "image": "{{ asset('assets/images/logo.png') }}?v=2",
         "order_id": "{{ $order_id }}",
         "handler": function (response){
             document.getElementById('razorpay_payment_id').value = response.razorpay_payment_id;

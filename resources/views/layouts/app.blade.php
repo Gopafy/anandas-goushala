@@ -9,7 +9,7 @@
     @yield('meta')
     
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="{{ asset('assets/images/logo.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('assets/images/logo.png') }}?v=2">
 
     <!-- Google Fonts: Poppins (headings) & Inter (body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +31,7 @@
                 <!-- Logo -->
                 <div class="flex-shrink-0 flex items-center">
                     <a href="{{ url('/') }}" class="flex items-center gap-3">
-                        <img src="{{ asset('assets/images/logo.png') }}" alt="ANANDA’S SEVA SADANA TRUST GOUSHALA" class="h-20 w-auto object-contain">
+                        <img src="{{ asset('assets/images/logo.png') }}?v=2" alt="ANANDA’S SEVA SADANA TRUST GOUSHALA" class="h-20 w-auto object-contain">
                         <span class="font-heading uppercase block text-left leading-none">
                             <span class="block text-[10px] sm:text-xs font-bold tracking-widest text-charcoal-800">Ananda’s Seva Sadana Trust</span>
                             <span class="block text-base sm:text-lg md:text-xl lg:text-2xl font-extrabold tracking-tight text-green-600">Goushala</span>
@@ -91,7 +91,7 @@
                 <!-- Brand Info -->
                 <div style="flex: 1 1 280px; max-width: 320px;">
                     <div class="flex items-center gap-3 mb-6">
-                        <img src="{{ asset('assets/images/logo.png') }}" alt="ANANDA’S SEVA SADANA TRUST GOUSHALA" class="h-16 w-auto bg-white/10 rounded-xl p-1 shrink-0">
+                        <img src="{{ asset('assets/images/logo.png') }}?v=2" alt="ANANDA’S SEVA SADANA TRUST GOUSHALA" class="h-16 w-auto bg-white/10 rounded-xl p-1 shrink-0">
                         <span class="font-heading font-extrabold text-white text-sm md:text-base leading-tight tracking-tight uppercase">
                             ANANDA’S SEVA SADANA<br>TRUST GOUSHALA
                         </span>
