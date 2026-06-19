@@ -49,7 +49,7 @@
                             </div>
                             <div>
                                 <h4 class="text-lg font-bold text-white mb-1">Email Us</h4>
-                                <p class="text-cream/70">info@anandasevasadana.com</p>
+                                <p class="text-cream/70"><a href="mailto:anandasgoushala@gmail.com" class="hover:text-white transition-colors">anandasgoushala@gmail.com</a></p>
                             </div>
                         </div>
                     </div>
