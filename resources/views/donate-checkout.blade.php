@@ -24,7 +24,7 @@
         "key": "{{ $key_id }}",
         "amount": "{{ $donation->amount * 100 }}", 
         "currency": "INR",
-        "name": "Ananda's Seva Sadana Trust",
+        "name": "{{ config('services.payment_details.account_name') }}",
         "description": "Donation for Gau Seva",
         "image": "{{ asset('assets/images/logo.png') }}?v=2",
         "order_id": "{{ $order_id }}",
