@@ -35,10 +35,22 @@
 <section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-charcoal clip-path-slant" id="hero">
     <!-- Parallax Image Background -->
     <div class="absolute inset-0 w-full h-full" id="hero-bg">
-        <img src="{{ $randomHeroImage }}" alt="Indian Cow at Goushala" class="object-cover w-full h-full opacity-60 scale-110" />
+        <video id="hero-video" class="object-cover w-full h-full opacity-60 scale-110"
+               autoplay muted loop playsinline preload="metadata"
+               poster="{{ asset('assets/video/hero-poster.jpg') }}"
+               aria-label="Video of cows being cared for at the goushala">
+            <source src="{{ asset('assets/video/hero.mp4') }}" type="video/mp4">
+            {{-- Browsers without video support show this image instead --}}
+            <img src="{{ $randomHeroImage }}" alt="Indian Cow at Goushala" class="object-cover w-full h-full" />
+        </video>
         <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/40 to-transparent"></div>
     </div>
     
+    <button type="button" id="hero-sound" class="absolute bottom-8 right-4 sm:right-8 z-20 w-11 h-11 rounded-full glass-dark text-cream border border-white/20 flex items-center justify-center hover:text-saffron transition-colors" aria-pressed="false" aria-label="Turn video sound on">
+        <svg id="hero-sound-off" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707A1 1 0 0112 5.586v12.828a1 1 0 01-1.707.707L5.586 15zM17 14l4-4m0 4l-4-4"/></svg>
+        <svg id="hero-sound-on" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707A1 1 0 0112 5.586v12.828a1 1 0 01-1.707.707L5.586 15z"/></svg>
+    </button>
+
     <div class="relative z-10 max-w-[1200px] w-full mx-auto px-4 sm:px-6 lg:px-8 mt-12 sm:mt-16 lg:mt-20">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             
@@ -374,7 +386,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
     if(window.gsap && window.ScrollTrigger) {
         
         // Hero Parallax
-        gsap.to("#hero-bg img", {
+        gsap.to("#hero-bg video, #hero-bg img", {
             yPercent: 20,
             ease: "none",
             scrollTrigger: {
@@ -522,5 +534,27 @@ document.addEventListener("DOMContentLoaded", (event) => {
         });
     }
 });
+
+// Hero video: pause for reduced-motion users; sound is off until the visitor opts in.
+(function () {
+    const video = document.getElementById('hero-video');
+    const btn = document.getElementById('hero-sound');
+    if (!video || !btn) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        video.removeAttribute('autoplay');
+        video.pause();
+        btn.classList.add('hidden');
+    }
+
+    btn.addEventListener('click', () => {
+        video.muted = !video.muted;
+        if (!video.muted) video.play().catch(() => {});
+        btn.setAttribute('aria-pressed', String(!video.muted));
+        btn.setAttribute('aria-label', video.muted ? 'Turn video sound on' : 'Turn video sound off');
+        document.getElementById('hero-sound-on').classList.toggle('hidden', video.muted);
+        document.getElementById('hero-sound-off').classList.toggle('hidden', !video.muted);
+    });
+})();
 </script>
 @endsection

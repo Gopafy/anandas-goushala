@@ -54,10 +54,7 @@ class DonationController extends Controller
 
     public function approve(Donation $donation)
     {
-        $reviewable = $donation->payment_status === 'paid'
-            || ($donation->gateway === 'manual' && $donation->payment_screenshot);
-
-        if (! $reviewable) {
+        if (! $donation->isReviewable()) {
             return back()->with('error', 'Cannot approve a donation with no confirmed payment or proof.');
         }
 

@@ -27,7 +27,7 @@ use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    $galleryItems = GalleryItem::visible()->images()->take(6)->get();
+    $galleryItems = GalleryItem::visible()->images()->reorder('id', 'desc')->take(10)->get();
     $recentDonations = Donation::publiclyListed()->latest()->take(10)->get();
     $poojas = Pooja::active()->latest()->take(6)->get();
 

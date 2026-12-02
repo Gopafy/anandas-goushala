@@ -42,6 +42,13 @@ class Donation extends Model
         return $this->approval_status === 'approved';
     }
 
+    /** Paid via gateway, or manual payment with proof uploaded: an admin can approve it. */
+    public function isReviewable(): bool
+    {
+        return $this->payment_status === 'paid'
+            || ($this->gateway === 'manual' && ! empty($this->payment_screenshot));
+    }
+
     public function hasReceipt(): bool
     {
         return ! empty($this->receipt_path);

@@ -72,7 +72,7 @@
                 @endif
             </div>
 
-            @if($donation->payment_status === 'paid' && $donation->approval_status === 'pending')
+            @if($donation->isReviewable() && $donation->approval_status === 'pending')
             <div class="mt-6 space-y-2">
                 <form action="{{ route('admin.donations.approve', $donation) }}" method="POST">
                     @csrf

@@ -91,7 +91,7 @@
                         <td class="px-6 py-4">
                             <div class="flex items-center gap-2">
                                 <a href="#" @click.prevent="loadDonation('{{ route('admin.donations.show', $donation) }}')" class="text-saffron hover:text-ochre text-xs font-medium">View</a>
-                                @if($donation->payment_status === 'paid' && $donation->approval_status === 'pending')
+                                @if($donation->isReviewable() && $donation->approval_status === 'pending')
                                     <form action="{{ route('admin.donations.approve', $donation) }}" method="POST">
                                         @csrf
                                         <button type="submit" class="text-green-600 hover:text-green-800 text-xs font-medium">Approve</button>
