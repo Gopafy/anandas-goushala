@@ -3,6 +3,7 @@
 namespace App\Mail;
 
 use App\Models\Donation;
+use App\Services\ReceiptService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -20,7 +21,7 @@ class DonationReceiptMail extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Thank You for Your Donation to Anandas Goushala - Receipt #' . $this->donation->receipt_number,
+            subject: 'Thank You for Your Donation to Anandas Goushala - Receipt #'.$this->donation->receipt_number,
         );
     }
 
@@ -35,8 +36,8 @@ class DonationReceiptMail extends Mailable implements ShouldQueue
     {
         if ($this->donation->receipt_path) {
             return [
-                Attachment::fromStorageDisk(\App\Services\ReceiptService::DISK, $this->donation->receipt_path)
-                    ->as('Donation-Receipt-' . $this->donation->receipt_number . '.pdf')
+                Attachment::fromStorageDisk(ReceiptService::DISK, $this->donation->receipt_path)
+                    ->as('Donation-Receipt-'.$this->donation->receipt_number.'.pdf')
                     ->withMime('application/pdf'),
             ];
         }

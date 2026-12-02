@@ -19,7 +19,7 @@ class NewEnquiryMail extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'New Website Enquiry: ' . $this->enquiry->subject,
+            subject: 'New Website Enquiry: '.$this->enquiry->subject,
         );
     }
 

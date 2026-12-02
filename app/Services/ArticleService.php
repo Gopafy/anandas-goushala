@@ -20,7 +20,7 @@ class ArticleService
         $data['slug'] = $this->makeUniqueSlug($slug);
 
         // Auto-generate meta if not provided
-        $data['meta_title'] = $data['meta_title'] ?? $data['title'] . ' | Anandas Goushala';
+        $data['meta_title'] = $data['meta_title'] ?? $data['title'].' | Anandas Goushala';
         $data['meta_description'] = $data['meta_description'] ?? Str::limit(strip_tags($data['short_description']), 160);
 
         if (isset($data['status']) && $data['status'] === 'published' && empty($data['published_at'])) {
@@ -40,11 +40,12 @@ class ArticleService
             $data['featured_image'] = $image->store('articles', 'public');
         }
 
-        if (isset($data['status']) && $data['status'] === 'published' && !$article->published_at) {
+        if (isset($data['status']) && $data['status'] === 'published' && ! $article->published_at) {
             $data['published_at'] = now();
         }
 
         $article->update($data);
+
         return $article->fresh();
     }
 
@@ -58,8 +59,9 @@ class ArticleService
         $original = $slug;
         $i = 1;
         while (Article::where('slug', $slug)->exists()) {
-            $slug = $original . '-' . $i++;
+            $slug = $original.'-'.$i++;
         }
+
         return $slug;
     }
 }

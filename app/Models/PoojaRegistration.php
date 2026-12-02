@@ -11,7 +11,7 @@ class PoojaRegistration extends Model
         'pooja_id', 'participant_name', 'participant_email', 'participant_phone',
         'gotra', 'nakshatra', 'rashi', 'pooja_date', 'amount',
         'gateway', 'gateway_order_id', 'gateway_payment_id', 'gateway_signature',
-        'payment_status', 'payment_screenshot', 'rejection_reason'
+        'payment_status', 'payment_screenshot', 'rejection_reason',
     ];
 
     protected $casts = [

@@ -8,7 +8,7 @@
         <h1 class="text-2xl font-heading font-bold text-charcoal">Poojas</h1>
         <p class="text-charcoal/60 text-sm">Manage sacred poojas and seva offerings</p>
     </div>
-    @if(session('admin_user.role') === 'super_admin')
+    @if(auth()->user()?->role === 'super_admin')
     <a href="{{ route('admin.poojas.create') }}" class="bg-saffron hover:bg-ochre text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-colors shadow-sm">
         + New Pooja
     </a>
@@ -44,7 +44,7 @@
                     <th class="text-left px-6 py-3 text-xs font-semibold text-charcoal/60 uppercase tracking-wide">Name</th>
                     <th class="text-left px-6 py-3 text-xs font-semibold text-charcoal/60 uppercase tracking-wide">Price</th>
                     <th class="text-left px-6 py-3 text-xs font-semibold text-charcoal/60 uppercase tracking-wide">Status</th>
-                    @if(session('admin_user.role') === 'super_admin')
+                    @if(auth()->user()?->role === 'super_admin')
                     <th class="text-left px-6 py-3 text-xs font-semibold text-charcoal/60 uppercase tracking-wide">Actions</th>
                     @endif
                 </tr>
@@ -71,7 +71,7 @@
                             {{ ucfirst($pooja->status) }}
                         </span>
                     </td>
-                    @if(session('admin_user.role') === 'super_admin')
+                    @if(auth()->user()?->role === 'super_admin')
                     <td class="px-6 py-4">
                         <div class="flex items-center gap-3">
                             <a href="{{ route('admin.poojas.edit', $pooja) }}" class="text-saffron hover:text-ochre text-xs font-medium">Edit</a>
@@ -84,7 +84,7 @@
                     @endif
                 </tr>
                 @empty
-                <tr><td colspan="{{ session('admin_user.role') === 'super_admin' ? 5 : 4 }}" class="px-6 py-12 text-center text-charcoal/40">No Poojas found.</td></tr>
+                <tr><td colspan="{{ auth()->user()?->role === 'super_admin' ? 5 : 4 }}" class="px-6 py-12 text-center text-charcoal/40">No Poojas found.</td></tr>
                 @endforelse
             </tbody>
         </table>

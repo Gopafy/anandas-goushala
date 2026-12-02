@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Casts\SafeEncrypted;
 use Illuminate\Database\Eloquent\Model;
 
 class Donation extends Model
@@ -16,6 +17,7 @@ class Donation extends Model
 
     protected $casts = [
         'amount' => 'decimal:2',
+        'donor_pan' => SafeEncrypted::class,
         'is_anonymous' => 'boolean',
         'approved_at' => 'datetime',
     ];
@@ -42,7 +44,7 @@ class Donation extends Model
 
     public function hasReceipt(): bool
     {
-        return !empty($this->receipt_path);
+        return ! empty($this->receipt_path);
     }
 
     /** Paid gateway donations plus manual (screenshot) ones awaiting review. */
@@ -57,8 +59,8 @@ class Donation extends Model
     public function scopePubliclyListed($query)
     {
         return $query->where('payment_status', 'paid')
-                     ->where('donor_visibility', 'public')
-                     ->where('is_anonymous', false);
+            ->where('donor_visibility', 'public')
+            ->where('is_anonymous', false);
     }
 
     /**
@@ -68,15 +70,15 @@ class Donation extends Model
      */
     public static function generateReceiptNumber(): string
     {
-        $prefix = 'AG-' . now()->format('Y') . '-';
+        $prefix = 'AG-'.now()->format('Y').'-';
 
-        $last = static::where('receipt_number', 'like', $prefix . '%')
+        $last = static::where('receipt_number', 'like', $prefix.'%')
             ->lockForUpdate()
             ->orderByDesc('receipt_number')
             ->value('receipt_number');
 
         $next = $last ? ((int) substr($last, strlen($prefix))) + 1 : 1;
 
-        return $prefix . str_pad((string) $next, 5, '0', STR_PAD_LEFT);
+        return $prefix.str_pad((string) $next, 5, '0', STR_PAD_LEFT);
     }
 }

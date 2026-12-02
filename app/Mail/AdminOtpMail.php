@@ -18,7 +18,7 @@ class AdminOtpMail extends Mailable
     public function content(): Content
     {
         return new Content(htmlString: '<p>Your password reset code is:</p>'
-            . '<p style="font-size:24px;font-weight:bold;letter-spacing:4px">' . e($this->otp) . '</p>'
-            . '<p>It expires in 10 minutes. If you did not request this, ignore this email.</p>');
+            .'<p style="font-size:24px;font-weight:bold;letter-spacing:4px">'.e($this->otp).'</p>'
+            .'<p>It expires in 10 minutes. If you did not request this, ignore this email.</p>');
     }
 }

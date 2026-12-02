@@ -16,7 +16,7 @@ abstract class TestCase extends BaseTestCase
      */
     public function createApplication(): Application
     {
-        $app = require Application::inferBasePath() . '/bootstrap/app.php';
+        $app = require Application::inferBasePath().'/bootstrap/app.php';
 
         $app->make(Kernel::class)->bootstrap();
 

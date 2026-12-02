@@ -19,9 +19,9 @@ class HtmlSanitizer
     ];
 
     private const ATTRS = [
-        'a'   => ['href', 'title', 'target', 'rel'],
+        'a' => ['href', 'title', 'target', 'rel'],
         'img' => ['src', 'alt', 'title', 'width', 'height'],
-        '*'   => ['class'],
+        '*' => ['class'],
     ];
 
     public static function clean(?string $html): string
@@ -30,13 +30,13 @@ class HtmlSanitizer
             return '';
         }
 
-        $doc = new DOMDocument();
+        $doc = new DOMDocument;
         libxml_use_internal_errors(true);
-        $doc->loadHTML('<?xml encoding="utf-8"?><div id="__root">' . $html . '</div>', LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+        $doc->loadHTML('<?xml encoding="utf-8"?><div id="__root">'.$html.'</div>', LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
         libxml_clear_errors();
 
         $root = $doc->getElementById('__root');
-        if (!$root) {
+        if (! $root) {
             return e(strip_tags($html));
         }
 
@@ -53,13 +53,13 @@ class HtmlSanitizer
     private static function walk(DOMNode $node): void
     {
         foreach (iterator_to_array($node->childNodes) as $child) {
-            if (!$child instanceof DOMElement) {
+            if (! $child instanceof DOMElement) {
                 continue;
             }
 
             $tag = strtolower($child->tagName);
 
-            if (!in_array($tag, self::TAGS, true)) {
+            if (! in_array($tag, self::TAGS, true)) {
                 // Remove dangerous containers wholesale; unwrap harmless unknown tags.
                 if (in_array($tag, ['script', 'style', 'iframe', 'object', 'embed', 'svg', 'math', 'form', 'link', 'meta', 'base'], true)) {
                     $node->removeChild($child);
@@ -70,17 +70,19 @@ class HtmlSanitizer
                     }
                     $node->removeChild($child);
                 }
+
                 continue;
             }
 
             $allowed = array_merge(self::ATTRS['*'], self::ATTRS[$tag] ?? []);
             foreach (iterator_to_array($child->attributes) as $attr) {
                 $name = strtolower($attr->name);
-                if (!in_array($name, $allowed, true)) {
+                if (! in_array($name, $allowed, true)) {
                     $child->removeAttribute($attr->name);
+
                     continue;
                 }
-                if (in_array($name, ['href', 'src'], true) && !self::safeUrl($attr->value, $tag === 'img')) {
+                if (in_array($name, ['href', 'src'], true) && ! self::safeUrl($attr->value, $tag === 'img')) {
                     $child->removeAttribute($attr->name);
                 }
             }
@@ -102,6 +104,7 @@ class HtmlSanitizer
         if (preg_match('#^(https?:|mailto:|tel:)#i', $url)) {
             return true;
         }
+
         // Quill embeds pasted images as data URIs
         return $isImage && (bool) preg_match('#^data:image/(png|jpe?g|gif|webp);base64,#i', $url);
     }

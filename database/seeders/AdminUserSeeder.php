@@ -24,20 +24,21 @@ class AdminUserSeeder extends Seeder
     {
         if (DB::table('users')->where('email', $email)->exists()) {
             $this->command->info("• {$email} already exists — password left unchanged.");
+
             return;
         }
 
         $generated = false;
-        if (!$password) {
+        if (! $password) {
             $password = Str::password(20);
             $generated = true;
         }
 
         DB::table('users')->insert([
-            'name'       => $name,
-            'email'      => $email,
-            'password'   => Hash::make($password),
-            'role'       => $role,
+            'name' => $name,
+            'email' => $email,
+            'password' => Hash::make($password),
+            'role' => $role,
             'created_at' => now(),
             'updated_at' => now(),
         ]);

@@ -30,11 +30,11 @@
 
 
     <!-- Mobile Sidebar Overlay/Backdrop -->
-    <div x-show="sidebarOpen" @click="sidebarOpen = false" class="fixed inset-0 z-40 bg-black/40 lg:hidden" x-transition style="display: none;"></div>
+    <div x-show="sidebarOpen" @click="sidebarOpen = false" class="fixed inset-0 z-40 bg-black/40 lg:hidden" x-transition x-cloak style="display: none;"></div>
 
     <!-- Sidebar -->
-    <aside class="fixed inset-y-0 left-0 z-50 bg-charcoal text-cream flex flex-col transition-all duration-300 sidebar-expanded transform translate-x-0 lg:translate-x-0"
-           :class="sidebarOpen ? 'sidebar-expanded translate-x-0' : 'sidebar-collapsed -translate-x-full lg:translate-x-0'">
+    <aside class="fixed inset-y-0 left-0 z-50 bg-charcoal text-cream flex flex-col transition-all duration-300 transform -translate-x-full lg:translate-x-0"
+           :class="sidebarOpen ? 'sidebar-expanded translate-x-0' : 'sidebar-collapsed'">
         
         <!-- Brand -->
         <div class="flex items-center h-20 px-4 border-b border-white/10 shrink-0">
@@ -56,7 +56,7 @@
                 <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
                 <span x-show="sidebarOpen" class="ml-3 text-sm font-medium">Donations</span>
             </a>
-            @if(session('admin_user.role') === 'super_admin')
+            @if(auth()->user()?->role === 'super_admin')
             <a href="{{ route('admin.poojas.index') }}" class="flex items-center px-4 py-3 rounded-lg mx-2 transition-colors {{ (request()->routeIs('admin.poojas.index') || request()->routeIs('admin.poojas.create') || request()->routeIs('admin.poojas.edit')) ? 'bg-saffron text-white' : 'hover:bg-white/10 text-cream/80' }}">
                 <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
                 <span x-show="sidebarOpen" class="ml-3 text-sm font-medium">Poojas</span>
@@ -107,7 +107,7 @@
                         View Site
                     </a>
                     <div class="w-8 h-8 bg-saffron/10 rounded-full flex items-center justify-center text-saffron font-bold text-sm">
-                        {{ substr(session('admin_user.name', 'A'), 0, 1) }}
+                        {{ substr(auth()->user()->name, 0, 1) }}
                     </div>
                 </div>
             </div>

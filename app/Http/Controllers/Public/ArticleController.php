@@ -4,27 +4,30 @@ namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
 use App\Models\Article;
+use App\Models\Category;
+use Illuminate\Http\Request;
 
 class ArticleController extends Controller
 {
-    public function index(\Illuminate\Http\Request $request)
+    public function index(Request $request)
     {
         $query = Article::published();
-        
+
         if ($request->filled('category')) {
             $query->where('category', $request->category);
         }
-        
+
         if ($request->filled('search')) {
-            $search = addcslashes((string) $request->search, "%_\\");
-            $query->where(function($q) use ($search) {
+            $search = addcslashes((string) $request->search, '%_\\');
+            $query->where(function ($q) use ($search) {
                 $q->where('title', 'like', "%$search%")
-                  ->orWhere('short_description', 'like', "%$search%");
+                    ->orWhere('short_description', 'like', "%$search%");
             });
         }
-        
+
         $articles = $query->paginate(9);
-        $categories = \App\Models\Category::orderBy('name')->get();
+        $categories = Category::orderBy('name')->get();
+
         return view('articles', compact('articles', 'categories'));
     }
 

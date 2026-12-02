@@ -1,58 +1,70 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminPoojaController;
 use App\Http\Controllers\Admin\ArticleController as AdminArticleController;
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ContactController as AdminContactController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DonationController as AdminDonationController;
 use App\Http\Controllers\Admin\GalleryController as AdminGalleryController;
 use App\Http\Controllers\Public\ArticleController;
 use App\Http\Controllers\Public\ContactController;
-use App\Http\Controllers\Public\DonateController;
-use Illuminate\Support\Facades\Route;
-
 // ─── Public Routes ────────────────────────────────────────────────────────────
 
+use App\Http\Controllers\Public\DonateController;
+use App\Http\Controllers\Public\GalleryController;
+use App\Http\Controllers\Public\MediaController;
+use App\Http\Controllers\Public\PoojaController;
+use App\Http\Controllers\Public\RazorpayWebhookController;
+use App\Http\Controllers\Public\SeoController;
+use App\Http\Middleware\AdminAuthenticated;
+use App\Http\Middleware\SuperAdminAuthenticated;
+use App\Models\Donation;
 use App\Models\GalleryItem;
+use App\Models\Pooja;
+use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
+use Illuminate\Support\Facades\Route;
 
-Route::get('/', function() {
+Route::get('/', function () {
     $galleryItems = GalleryItem::visible()->images()->take(6)->get();
-    $recentDonations = \App\Models\Donation::publiclyListed()->latest()->take(10)->get();
-    $poojas = \App\Models\Pooja::active()->latest()->take(6)->get();
+    $recentDonations = Donation::publiclyListed()->latest()->take(10)->get();
+    $poojas = Pooja::active()->latest()->take(6)->get();
+
     return view('welcome', compact('galleryItems', 'recentDonations', 'poojas'));
 })->name('home');
-Route::get('/about', fn() => view('about'))->name('about');
-Route::get('/gallery', [App\Http\Controllers\Public\GalleryController::class, 'index'])->name('gallery');
+Route::get('/about', fn () => view('about'))->name('about');
+Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery');
 
 Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
 Route::get('/articles/{article:slug}', [ArticleController::class, 'show'])->name('articles.show');
 
-Route::get('/contact', fn() => view('contact'))->name('contact');
+Route::get('/contact', fn () => view('contact'))->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
 
 Route::get('/donate', [DonateController::class, 'index'])->name('donate');
 Route::post('/donate', [DonateController::class, 'store'])->middleware('throttle:10,1')->name('donate.store');
 Route::post('/donate/manual-submit', [DonateController::class, 'submitManualPayment'])->middleware('throttle:10,1')->name('donate.manual-submit');
-Route::post('/razorpay/webhook', \App\Http\Controllers\Public\RazorpayWebhookController::class)->name('razorpay.webhook')->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class]);
-Route::post('/donate/callback', [DonateController::class, 'callback'])->name('donate.callback')->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class]);
+Route::post('/razorpay/webhook', RazorpayWebhookController::class)->name('razorpay.webhook')->withoutMiddleware([ValidateCsrfToken::class]);
+Route::post('/donate/callback', [DonateController::class, 'callback'])->name('donate.callback')->withoutMiddleware([ValidateCsrfToken::class]);
 Route::get('/donate/success', [DonateController::class, 'success'])->name('donate.success');
-Route::get('/donate/failed', fn() => view('donate-failed'))->name('donate.failed');
+Route::get('/donate/failed', fn () => view('donate-failed'))->name('donate.failed');
 
 // Poojas Public Routes
-Route::get('/poojas', [App\Http\Controllers\Public\PoojaController::class, 'index'])->name('poojas.index');
-Route::get('/poojas/success', [App\Http\Controllers\Public\PoojaController::class, 'success'])->name('poojas.success');
-Route::post('/poojas/manual-submit', [App\Http\Controllers\Public\PoojaController::class, 'submitManualPayment'])->middleware('throttle:10,1')->name('poojas.manual-submit');
-Route::get('/poojas/failed', [App\Http\Controllers\Public\PoojaController::class, 'failed'])->name('poojas.failed');
-Route::get('/poojas/{pooja}', [App\Http\Controllers\Public\PoojaController::class, 'show'])->name('poojas.show');
-Route::post('/poojas', [App\Http\Controllers\Public\PoojaController::class, 'store'])->middleware('throttle:10,1')->name('poojas.store');
-Route::post('/poojas/callback', [App\Http\Controllers\Public\PoojaController::class, 'callback'])->name('poojas.callback')->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class]);
+Route::get('/poojas', [PoojaController::class, 'index'])->name('poojas.index');
+Route::get('/poojas/success', [PoojaController::class, 'success'])->name('poojas.success');
+Route::post('/poojas/manual-submit', [PoojaController::class, 'submitManualPayment'])->middleware('throttle:10,1')->name('poojas.manual-submit');
+Route::get('/poojas/failed', [PoojaController::class, 'failed'])->name('poojas.failed');
+Route::get('/poojas/{pooja}', [PoojaController::class, 'show'])->name('poojas.show');
+Route::post('/poojas', [PoojaController::class, 'store'])->middleware('throttle:10,1')->name('poojas.store');
+Route::post('/poojas/callback', [PoojaController::class, 'callback'])->name('poojas.callback')->withoutMiddleware([ValidateCsrfToken::class]);
 
 // Media fallback: serves admin uploads even if the public/storage link is missing
-Route::get('/storage/{path}', \App\Http\Controllers\Public\MediaController::class)->where('path', '.*')->name('media');
+Route::get('/storage/{path}', MediaController::class)->where('path', '.*')->name('media');
 
 // Sitemap & Robots
-Route::get('/sitemap.xml', [App\Http\Controllers\Public\SeoController::class, 'sitemap'])->name('sitemap');
-Route::get('/robots.txt', [App\Http\Controllers\Public\SeoController::class, 'robots'])->name('robots');
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
 
 // ─── Admin Auth Routes ─────────────────────────────────────────────────────────
 Route::prefix('admin')->name('admin.')->group(function () {
@@ -69,20 +81,20 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('reset-password.post');
 
     // ─── Admin Protected Routes ────────────────────────────────────────────────
-    Route::middleware(\App\Http\Middleware\AdminAuthenticated::class)->group(function () {
+    Route::middleware(AdminAuthenticated::class)->group(function () {
 
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
         // Poojas CRUD (restricted to Super Admin)
-        Route::middleware(\App\Http\Middleware\SuperAdminAuthenticated::class)->group(function () {
-            Route::resource('poojas', \App\Http\Controllers\Admin\AdminPoojaController::class)->except(['show']);
+        Route::middleware(SuperAdminAuthenticated::class)->group(function () {
+            Route::resource('poojas', AdminPoojaController::class)->except(['show']);
         });
 
         // Pooja bookings (accessible by both Admin and Super Admin)
-        Route::get('/pooja-registrations', [\App\Http\Controllers\Admin\AdminPoojaController::class, 'registrations'])->name('poojas.registrations');
-        Route::get('/pooja-registrations/{registration}/screenshot', [\App\Http\Controllers\Admin\AdminPoojaController::class, 'screenshot'])->name('poojas.screenshot');
-        Route::post('/pooja-registrations/{registration}/approve', [\App\Http\Controllers\Admin\AdminPoojaController::class, 'approve'])->name('admin.poojas.approve');
-        Route::post('/pooja-registrations/{registration}/reject', [\App\Http\Controllers\Admin\AdminPoojaController::class, 'reject'])->name('admin.poojas.reject');
+        Route::get('/pooja-registrations', [AdminPoojaController::class, 'registrations'])->name('poojas.registrations');
+        Route::get('/pooja-registrations/{registration}/screenshot', [AdminPoojaController::class, 'screenshot'])->name('poojas.screenshot');
+        Route::post('/pooja-registrations/{registration}/approve', [AdminPoojaController::class, 'approve'])->name('admin.poojas.approve');
+        Route::post('/pooja-registrations/{registration}/reject', [AdminPoojaController::class, 'reject'])->name('admin.poojas.reject');
 
         // Donations
         Route::get('/donations', [AdminDonationController::class, 'index'])->name('donations.index');
@@ -96,9 +108,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('articles', AdminArticleController::class)->except(['show']);
 
         // Categories
-        Route::get('/categories', [\App\Http\Controllers\Admin\CategoryController::class, 'index'])->name('categories.index');
-        Route::post('/categories', [\App\Http\Controllers\Admin\CategoryController::class, 'store'])->name('categories.store');
-        Route::delete('/categories/{category}', [\App\Http\Controllers\Admin\CategoryController::class, 'destroy'])->name('categories.destroy');
+        Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
+        Route::post('/categories', [CategoryController::class, 'store'])->name('categories.store');
+        Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
 
         // Gallery
         Route::get('/gallery', [AdminGalleryController::class, 'index'])->name('gallery.index');

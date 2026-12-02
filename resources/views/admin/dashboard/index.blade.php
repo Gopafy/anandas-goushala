@@ -5,7 +5,7 @@
 @section('content')
 <div class="mb-6">
     <h1 class="text-2xl font-heading font-bold text-charcoal">Dashboard</h1>
-    <p class="text-charcoal/60 text-sm">Welcome back, {{ session('admin_user.name', 'Admin') }}</p>
+    <p class="text-charcoal/60 text-sm">Welcome back, {{ auth()->user()->name }}</p>
 </div>
 
 {{-- Stats Grid --}}
@@ -167,7 +167,7 @@
 </div>
 
 {{-- ApexCharts Script CDN --}}
-<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script src="https://cdn.jsdelivr.net/npm/apexcharts@3.54.1/dist/apexcharts.min.js"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         // Financial Chart Config

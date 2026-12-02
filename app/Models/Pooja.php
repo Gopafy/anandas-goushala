@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Pooja extends Model
 {
     protected $fillable = [
-        'name', 'description', 'price', 'image_path', 'status'
+        'name', 'description', 'price', 'image_path', 'status',
     ];
 
     protected $casts = [

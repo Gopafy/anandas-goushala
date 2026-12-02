@@ -19,11 +19,11 @@ class AdminPoojaController extends Controller
     private function rules(): array
     {
         return [
-            'name'        => 'required|string|max:255',
+            'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:300',
-            'price'       => 'required|numeric|min:0|max:10000000',
-            'image'       => 'nullable|image|max:5120',
-            'status'      => 'required|in:active,inactive',
+            'price' => 'required|numeric|min:0|max:10000000',
+            'image' => 'nullable|image|max:5120',
+            'status' => 'required|in:active,inactive',
         ];
     }
 
@@ -37,10 +37,11 @@ class AdminPoojaController extends Controller
             $search = $this->escapeLike((string) $request->search);
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('description', 'like', "%{$search}%");
+                    ->orWhere('description', 'like', "%{$search}%");
             });
         }
         $poojas = $query->latest()->paginate(15)->withQueryString();
+
         return view('admin.poojas.index', compact('poojas'));
     }
 
@@ -110,9 +111,9 @@ class AdminPoojaController extends Controller
             $search = $this->escapeLike((string) $request->search);
             $query->where(function ($q) use ($search) {
                 $q->where('participant_name', 'like', "%{$search}%")
-                  ->orWhere('participant_email', 'like', "%{$search}%")
-                  ->orWhere('participant_phone', 'like', "%{$search}%")
-                  ->orWhere('gotra', 'like', "%{$search}%");
+                    ->orWhere('participant_email', 'like', "%{$search}%")
+                    ->orWhere('participant_phone', 'like', "%{$search}%")
+                    ->orWhere('gotra', 'like', "%{$search}%");
             });
         }
         $registrations = $query->latest()->paginate(15)->withQueryString();
@@ -128,9 +129,9 @@ class AdminPoojaController extends Controller
         }
 
         app(PoojaService::class)->markAsPaid($registration, [
-            'order_id'   => $registration->gateway_order_id ?? 'MANUAL',
-            'payment_id' => $registration->gateway_payment_id ?? 'MANUAL_' . now()->timestamp,
-            'signature'  => $registration->gateway_signature ?? 'MANUAL_APPROVED',
+            'order_id' => $registration->gateway_order_id ?? 'MANUAL',
+            'payment_id' => $registration->gateway_payment_id ?? 'MANUAL_'.now()->timestamp,
+            'signature' => $registration->gateway_signature ?? 'MANUAL_APPROVED',
         ]);
 
         return back()->with('success', 'Booking approved. Confirmation email sent.');
@@ -145,7 +146,7 @@ class AdminPoojaController extends Controller
         }
 
         $registration->update([
-            'payment_status'   => 'failed',
+            'payment_status' => 'failed',
             'rejection_reason' => $request->reason ?? '',
         ]);
 

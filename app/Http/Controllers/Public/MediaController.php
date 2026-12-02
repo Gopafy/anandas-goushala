@@ -29,7 +29,7 @@ class MediaController extends Controller
         abort_unless($disk->exists($path), 404);
 
         return $disk->response($path, null, [
-            'Cache-Control'          => 'public, max-age=86400',
+            'Cache-Control' => 'public, max-age=86400',
             'X-Content-Type-Options' => 'nosniff',
         ]);
     }

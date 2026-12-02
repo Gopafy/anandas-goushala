@@ -17,7 +17,8 @@ Swiper.use([Navigation, Pagination, Autoplay, FreeMode]);
 gsap.registerPlugin(ScrollTrigger);
 
 // Initialize Smooth Scrolling (Lenis)
-const lenis = new Lenis({
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lenis = reduceMotion ? null : new Lenis({
     duration: 1.2,
     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     direction: 'vertical',
@@ -29,10 +30,10 @@ const lenis = new Lenis({
     infinite: false,
 });
 
-lenis.on('scroll', ScrollTrigger.update);
+lenis?.on('scroll', ScrollTrigger.update);
 
 gsap.ticker.add((time) => {
-    lenis.raf(time * 1000);
+    lenis?.raf(time * 1000);
 });
 
 gsap.ticker.lagSmoothing(0);

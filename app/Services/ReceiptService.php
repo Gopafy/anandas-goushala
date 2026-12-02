@@ -17,7 +17,7 @@ class ReceiptService
             'donation' => $donation,
         ])->setPaper('a4', 'portrait');
 
-        $filename = 'receipts/' . $donation->receipt_number . '.pdf';
+        $filename = 'receipts/'.$donation->receipt_number.'.pdf';
         Storage::disk(self::DISK)->put($filename, $pdf->output());
 
         return $filename;
@@ -26,6 +26,7 @@ class ReceiptService
     public function download(Donation $donation)
     {
         $pdf = Pdf::loadView('pdf.donation-receipt', ['donation' => $donation]);
-        return $pdf->download($donation->receipt_number . '.pdf');
+
+        return $pdf->download($donation->receipt_number.'.pdf');
     }
 }

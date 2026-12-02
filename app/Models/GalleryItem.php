@@ -26,10 +26,10 @@ class GalleryItem extends Model
         // an uploaded file, or a YouTube embed. Rows with a missing file
         // would render as blank placeholder cards.
         return $query->where('is_visible', true)
-                     ->where(function ($q) {
-                         $q->whereNotNull('file_path')->orWhere('type', 'youtube');
-                     })
-                     ->orderBy('sort_order');
+            ->where(function ($q) {
+                $q->whereNotNull('file_path')->orWhere('type', 'youtube');
+            })
+            ->orderBy('sort_order');
     }
 
     public function scopeImages($query)
@@ -46,6 +46,7 @@ class GalleryItem extends Model
     public static function extractYouTubeId(string $url): ?string
     {
         preg_match('/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/', $url, $matches);
+
         return $matches[1] ?? null;
     }
 
@@ -55,6 +56,7 @@ class GalleryItem extends Model
         if ($this->type === 'youtube' && $this->youtube_id) {
             return "https://img.youtube.com/vi/{$this->youtube_id}/hqdefault.jpg";
         }
-        return $this->thumbnail ? asset('storage/' . $this->thumbnail) : asset('images/placeholder.jpg');
+
+        return $this->thumbnail ? asset('storage/'.$this->thumbnail) : asset('images/placeholder.jpg');
     }
 }

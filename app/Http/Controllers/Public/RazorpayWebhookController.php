@@ -21,33 +21,42 @@ class RazorpayWebhookController extends Controller
     public function __invoke(Request $request, DonationService $donations, PoojaService $poojas)
     {
         $secret = config('services.razorpay.webhook_secret');
-        if (!$secret) {
+        if (! $secret) {
             return response()->json(['error' => 'Webhook not configured'], 503);
         }
 
-        $payload   = $request->getContent();
+        $payload = $request->getContent();
         $signature = (string) $request->header('X-Razorpay-Signature', '');
-        $expected  = hash_hmac('sha256', $payload, $secret);
+        $expected = hash_hmac('sha256', $payload, $secret);
 
-        if (!hash_equals($expected, $signature)) {
+        if (! hash_equals($expected, $signature)) {
             Log::warning('Razorpay webhook: invalid signature');
+
             return response()->json(['error' => 'Invalid signature'], 400);
         }
 
         $event = $request->json('event');
-        if (!in_array($event, ['payment.captured', 'order.paid'], true)) {
+        if (! in_array($event, ['payment.captured', 'order.paid', 'payment.failed'], true)) {
             return response()->json(['status' => 'ignored']);
         }
 
-        $payment   = $request->json('payload.payment.entity', []);
-        $orderId   = $payment['order_id'] ?? $request->json('payload.order.entity.id');
+        $payment = $request->json('payload.payment.entity', []);
+        $orderId = $payment['order_id'] ?? $request->json('payload.order.entity.id');
         $paymentId = $payment['id'] ?? null;
 
-        if (!$orderId) {
+        if (! $orderId) {
             return response()->json(['status' => 'ignored']);
         }
 
         $gateway = ['order_id' => $orderId, 'payment_id' => $paymentId, 'signature' => 'webhook'];
+
+        if ($event === 'payment.failed') {
+            // Only a still-pending payment can fail; never downgrade a paid one.
+            Donation::where('gateway_order_id', $orderId)->where('payment_status', 'pending')->update(['payment_status' => 'failed']);
+            PoojaRegistration::where('gateway_order_id', $orderId)->where('payment_status', 'pending')->update(['payment_status' => 'failed']);
+
+            return response()->json(['status' => 'ok']);
+        }
 
         if ($donation = Donation::where('gateway_order_id', $orderId)->first()) {
             $donations->markAsPaid($donation, $gateway);

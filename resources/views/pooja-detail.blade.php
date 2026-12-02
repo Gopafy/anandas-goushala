@@ -68,17 +68,17 @@
                             <div class="space-y-4">
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div>
-                                        <label class="block text-sm font-medium text-charcoal/70 mb-1">Full Name *</label>
-                                        <input type="text" name="name" value="{{ old('name') }}" required class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron transition-colors">
+                                        <label for="f-name" class="block text-sm font-medium text-charcoal/70 mb-1">Full Name *</label>
+                                        <input id="f-name" type="text" name="name" autocomplete="name" value="{{ old('name') }}" required class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron transition-colors">
                                     </div>
                                     <div>
-                                        <label class="block text-sm font-medium text-charcoal/70 mb-1">Email Address *</label>
-                                        <input type="email" name="email" value="{{ old('email') }}" required class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron transition-colors">
+                                        <label for="f-email" class="block text-sm font-medium text-charcoal/70 mb-1">Email Address *</label>
+                                        <input id="f-email" type="email" name="email" autocomplete="email" value="{{ old('email') }}" required class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron transition-colors">
                                     </div>
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium text-charcoal/70 mb-1">Phone Number *</label>
-                                    <input type="tel" name="phone" value="{{ old('phone') }}" required class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron transition-colors">
+                                    <label for="f-phone" class="block text-sm font-medium text-charcoal/70 mb-1">Phone Number *</label>
+                                    <input id="f-phone" type="tel" name="phone" autocomplete="tel" value="{{ old('phone') }}" required class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron transition-colors">
                                 </div>
                             </div>
                         </div>
@@ -88,21 +88,21 @@
                             <h4 class="text-lg font-bold text-charcoal mb-4">Sankalpa / Ritual Details (Optional)</h4>
                             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                                 <div>
-                                    <label class="block text-sm font-medium text-charcoal/70 mb-1">Gotra</label>
-                                    <input type="text" name="gotra" value="{{ old('gotra') }}" placeholder="e.g. Kashyapa" class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron transition-colors">
+                                    <label for="f-gotra" class="block text-sm font-medium text-charcoal/70 mb-1">Gotra</label>
+                                    <input id="f-gotra" type="text" name="gotra" value="{{ old('gotra') }}" placeholder="e.g. Kashyapa" class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron transition-colors">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium text-charcoal/70 mb-1">Nakshatra</label>
-                                    <input type="text" name="nakshatra" value="{{ old('nakshatra') }}" placeholder="e.g. Rohini" class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron transition-colors">
+                                    <label for="f-nakshatra" class="block text-sm font-medium text-charcoal/70 mb-1">Nakshatra</label>
+                                    <input id="f-nakshatra" type="text" name="nakshatra" value="{{ old('nakshatra') }}" placeholder="e.g. Rohini" class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron transition-colors">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium text-charcoal/70 mb-1">Rashi</label>
-                                    <input type="text" name="rashi" value="{{ old('rashi') }}" placeholder="e.g. Vrishabha" class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron transition-colors">
+                                    <label for="f-rashi" class="block text-sm font-medium text-charcoal/70 mb-1">Rashi</label>
+                                    <input id="f-rashi" type="text" name="rashi" value="{{ old('rashi') }}" placeholder="e.g. Vrishabha" class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron transition-colors">
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-charcoal/70 mb-1">Preferred Pooja Date</label>
-                                <input type="date" name="pooja_date" value="{{ old('pooja_date') }}" class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron transition-colors">
+                                <label for="f-pooja_date" class="block text-sm font-medium text-charcoal/70 mb-1">Preferred Pooja Date</label>
+                                <input id="f-pooja_date" type="date" name="pooja_date" value="{{ old('pooja_date') }}" class="w-full bg-cream border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-saffron/50 focus:border-saffron transition-colors">
                             </div>
                         </div>
 

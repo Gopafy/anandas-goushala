@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\HtmlSanitizer;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
@@ -33,11 +34,11 @@ class Article extends Model
                 $original = $article->slug;
                 $i = 1;
                 while (static::where('slug', $article->slug)->where('id', '!=', $article->id)->exists()) {
-                    $article->slug = $original . '-' . $i++;
+                    $article->slug = $original.'-'.$i++;
                 }
             }
             if (empty($article->meta_title) || $article->isDirty('title')) {
-                $article->meta_title = $article->title . ' | Anandas Goushala';
+                $article->meta_title = $article->title.' | Anandas Goushala';
             }
             if (empty($article->meta_description) || $article->isDirty('short_description')) {
                 $article->meta_description = Str::limit(strip_tags($article->short_description), 160);
@@ -47,7 +48,7 @@ class Article extends Model
 
     public function setContentAttribute($value): void
     {
-        $this->attributes['content'] = \App\Support\HtmlSanitizer::clean($value);
+        $this->attributes['content'] = HtmlSanitizer::clean($value);
     }
 
     public function getRouteKeyName(): string
@@ -58,7 +59,7 @@ class Article extends Model
     public function scopePublished($query)
     {
         return $query->where('status', 'published')
-                     ->whereNotNull('published_at')
-                     ->orderByDesc('published_at');
+            ->whereNotNull('published_at')
+            ->orderByDesc('published_at');
     }
 }

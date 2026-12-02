@@ -13,7 +13,7 @@ class GalleryService
         $path = $file->store('gallery/images', 'public');
 
         return GalleryItem::create(array_merge($data, [
-            'type'      => 'image',
+            'type' => 'image',
             'file_path' => $path,
         ]));
     }
@@ -23,7 +23,7 @@ class GalleryService
         $path = $file->store('gallery/videos', 'public');
 
         return GalleryItem::create(array_merge($data, [
-            'type'      => 'video',
+            'type' => 'video',
             'file_path' => $path,
         ]));
     }
@@ -33,7 +33,7 @@ class GalleryService
         $youtubeId = GalleryItem::extractYouTubeId($data['youtube_url']);
 
         return GalleryItem::create(array_merge($data, [
-            'type'       => 'youtube',
+            'type' => 'youtube',
             'youtube_id' => $youtubeId,
         ]));
     }

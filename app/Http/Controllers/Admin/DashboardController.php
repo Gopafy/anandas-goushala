@@ -16,18 +16,18 @@ class DashboardController extends Controller
     {
         // ─── Core KPI Stats ──────────────────────────────────────────────────────────
         $stats = [
-            'total_donations'         => Donation::reviewable()->count(),
-            'total_donation_amount'   => Donation::paid()->approved()->sum('amount'),
-            'pending_donations'       => Donation::reviewable()->pending()->count(),
-            
-            'total_pooja_bookings'    => PoojaRegistration::paid()->count(),
-            'total_pooja_collections' => PoojaRegistration::paid()->sum('amount'),
-            'active_poojas'           => Pooja::active()->count(),
+            'total_donations' => Donation::reviewable()->count(),
+            'total_donation_amount' => Donation::paid()->approved()->sum('amount'),
+            'pending_donations' => Donation::reviewable()->pending()->count(),
 
-            'total_articles'          => Article::count(),
-            'published_articles'      => Article::where('status', 'published')->count(),
-            'gallery_items'           => GalleryItem::count(),
-            'unread_enquiries'        => ContactEnquiry::unresponded()->count(),
+            'total_pooja_bookings' => PoojaRegistration::paid()->count(),
+            'total_pooja_collections' => PoojaRegistration::paid()->sum('amount'),
+            'active_poojas' => Pooja::active()->count(),
+
+            'total_articles' => Article::count(),
+            'published_articles' => Article::where('status', 'published')->count(),
+            'gallery_items' => GalleryItem::count(),
+            'unread_enquiries' => ContactEnquiry::unresponded()->count(),
         ];
 
         // ─── Monthly Financial Analytics (Last 6 Months) ─────────────────────────────────
@@ -43,7 +43,7 @@ class DashboardController extends Controller
             ->groupBy(function ($d) {
                 return $d->created_at->format('M Y');
             })
-            ->map(fn($row) => (float) $row->sum('amount'));
+            ->map(fn ($row) => (float) $row->sum('amount'));
 
         $poojaTrend = PoojaRegistration::paid()
             ->where('created_at', '>=', now()->subMonths(5)->startOfMonth())
@@ -52,7 +52,7 @@ class DashboardController extends Controller
             ->groupBy(function ($p) {
                 return $p->created_at->format('M Y');
             })
-            ->map(fn($row) => (float) $row->sum('amount'));
+            ->map(fn ($row) => (float) $row->sum('amount'));
 
         $donationData = [];
         $poojaData = [];
@@ -62,9 +62,9 @@ class DashboardController extends Controller
         }
 
         $chartData = [
-            'months'    => $months,
+            'months' => $months,
             'donations' => $donationData,
-            'poojas'    => $poojaData,
+            'poojas' => $poojaData,
         ];
 
         // ─── Media Assets Breakdown ──────────────────────────────────────────────────
@@ -79,7 +79,7 @@ class DashboardController extends Controller
         ];
 
         $recentDonations = Donation::reviewable()->latest()->take(5)->get();
-        $recentArticles  = Article::latest()->take(5)->get();
+        $recentArticles = Article::latest()->take(5)->get();
 
         return view('admin.dashboard.index', compact(
             'stats',

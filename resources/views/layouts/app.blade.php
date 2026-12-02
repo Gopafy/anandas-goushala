@@ -6,7 +6,28 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>@yield('title', 'Anandas Goushala')</title>
-    @yield('meta')
+    @hasSection('meta')
+        @yield('meta')
+    @else
+        <meta name="description" content="Ananda's Seva Sadana Trust Goushala protects and cares for cows. Sponsor Gau Seva, book poojas and sevas, and support the goushala online.">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="@yield('title', 'Anandas Goushala')">
+        <meta property="og:description" content="Protecting Gau Mata with compassion. Donate, sponsor Gau Seva and book poojas online.">
+        <meta property="og:image" content="{{ asset('assets/images/logo.png') }}">
+        <meta name="twitter:card" content="summary">
+    @endif
+    <link rel="canonical" href="{{ url()->current() }}">
+    <meta name="theme-color" content="#3E2723">
+    <script type="application/ld+json">
+    {!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'NGO',
+        'name' => "Ananda's Seva Sadana Trust Goushala",
+        'url' => url('/'),
+        'logo' => asset('assets/images/logo.png'),
+        'email' => config('mail.from.address'),
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}
+    </script>
     
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="{{ asset('assets/images/logo.png') }}?v=2">
@@ -20,8 +41,9 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="font-sans text-charcoal bg-cream antialiased min-h-screen flex flex-col relative">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-charcoal focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg">Skip to main content</a>
     <!-- Global Noise Overlay -->
-    <div class="fixed inset-0 bg-noise z-50 mix-blend-overlay"></div>
+    <div class="fixed inset-0 bg-noise z-50 mix-blend-overlay pointer-events-none" aria-hidden="true"></div>
     <!-- Slim Top Progress Bar -->
     <div id="top-progress-bar"></div>
     <!-- Header -->
@@ -80,7 +102,7 @@
     </header>
 
     <!-- Main Content -->
-    <main class="flex-grow">
+    <main id="main-content" class="flex-grow" tabindex="-1">
         @yield('content')
     </main>
 

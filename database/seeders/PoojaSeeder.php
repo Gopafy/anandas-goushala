@@ -48,7 +48,7 @@ class PoojaSeeder extends Seeder
         foreach ($items as $i => [$name, $description, $price]) {
             $pooja = Pooja::firstOrNew(['name' => $name, 'description' => $description]);
 
-            if (!$pooja->exists) {
+            if (! $pooja->exists) {
                 $pooja->price = $price;
                 $pooja->status = 'active';
                 $pooja->created_at = now()->subMinutes(count($items) - $i);
@@ -56,6 +56,6 @@ class PoojaSeeder extends Seeder
             }
         }
 
-        $this->command?->info('✓ Poojas & Sevas seeded (' . count($items) . ' items).');
+        $this->command?->info('✓ Poojas & Sevas seeded ('.count($items).' items).');
     }
 }

@@ -6,6 +6,7 @@ use App\Mail\AdminOtpMail;
 use App\Models\AdminOtp;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
@@ -63,6 +64,7 @@ class AdminAuthTest extends TestCase
         $this->get('/admin/dashboard')->assertOk();
 
         $user->delete();
+        Auth::forgetGuards(); // simulate a fresh HTTP request
 
         $this->get('/admin/dashboard')->assertRedirect('/admin/login');
     }
@@ -74,6 +76,7 @@ class AdminAuthTest extends TestCase
         $this->get('/admin/poojas')->assertOk();
 
         $user->update(['role' => 'admin']);
+        Auth::forgetGuards(); // simulate a fresh HTTP request
 
         $this->get('/admin/poojas')->assertRedirect('/admin/dashboard');
     }
@@ -83,7 +86,7 @@ class AdminAuthTest extends TestCase
         Mail::fake();
         $user = $this->admin();
 
-        $known   = $this->post('/admin/forgot-password', ['email' => $user->email]);
+        $known = $this->post('/admin/forgot-password', ['email' => $user->email]);
         $unknown = $this->post('/admin/forgot-password', ['email' => 'nobody@example.test']);
 
         $known->assertSessionHasNoErrors();
@@ -113,9 +116,9 @@ class AdminAuthTest extends TestCase
 
         $this->post('/admin/verify-otp', ['email' => $user->email, 'otp' => $otp->otp])
             ->assertRedirect('/admin/reset-password');
-        $this->post('/admin/reset-password', ['password' => 'a-brand-new-pass', 'password_confirmation' => 'a-brand-new-pass'])
+        $this->post('/admin/reset-password', ['password' => 'Brand-New-Pass-2026', 'password_confirmation' => 'Brand-New-Pass-2026'])
             ->assertRedirect('/admin/login');
 
-        $this->assertTrue(Hash::check('a-brand-new-pass', $user->fresh()->password));
+        $this->assertTrue(Hash::check('Brand-New-Pass-2026', $user->fresh()->password));
     }
 }

@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
+use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-use Carbon\Carbon;
 
 class ArticleSeeder extends Seeder
 {
@@ -18,12 +18,12 @@ class ArticleSeeder extends Seeder
             DB::table('articles')->insert($article);
         }
 
-        $this->command->info('✓ ' . count($articles) . ' articles seeded.');
+        $this->command->info('✓ '.count($articles).' articles seeded.');
     }
 
     private function getArticles(): array
     {
-        $content1 = <<<HTML
+        $content1 = <<<'HTML'
 <p>In Sanatan Dharma, the cow — reverently called <strong>Gau Mata</strong> (Mother Cow) — holds a place of profound sanctity that transcends mere cultural symbolism. From the Vedic period to the present day, the cow has been a living embodiment of nurturing, abundance, and divinity.</p>
 <h2>Why the Cow is Sacred</h2>
 <p>Ancient scriptures describe the cow as a dwelling place for the 33 crore (330 million) deities of the Hindu pantheon. The <em>Atharva Veda</em> declares the cow as <em>Devi</em> (goddess), while the <em>Mahabharata</em> glorifies Gau Seva as one of the most meritorious acts a human being can perform. Lord Krishna himself was a <em>Govinda</em> — the protector of cows — spending his divine childhood in Vrindavan caring for calves and herds.</p>
@@ -35,7 +35,7 @@ class ArticleSeeder extends Seeder
 <blockquote><em>"Gavo vishwasya maatarah" — The cows are the mothers of the universe. — Mahabharata</em></blockquote>
 HTML;
 
-        $content2 = <<<HTML
+        $content2 = <<<'HTML'
 <p>At Ananda's Seva Sadana Trust, we believe that true sustainability means working in harmony with nature. Our <strong>150 Trees Green Mission</strong> is one of the most impactful programs we have launched — an initiative to plant 150 fruit-bearing trees within and around our Goushala premises.</p>
 <h2>Why Fruit Trees?</h2>
 <p>Fruit trees serve a dual purpose. First, they provide natural, nutritious supplementary food for our cows and other animals. Fallen mangoes, guavas, and bananas are a natural delight for cattle and provide essential vitamins. Second, the trees create natural shade, dramatically reducing heat stress on animals during Karnataka's intense summers.</p>
@@ -52,7 +52,7 @@ HTML;
 <p>This is not just an environmental act — it is an act of <em>dharma</em>, of giving life to nature so that nature may give back to all living beings.</p>
 HTML;
 
-        $content3 = <<<HTML
+        $content3 = <<<'HTML'
 <p><strong>Saswatha Pooja</strong> (also spelled Shaswata Puja) is a deeply significant annual ritual in the Vaishnava and Vedic traditions that invokes divine blessings for permanent (<em>shaswata</em> means "eternal" or "permanent") wellbeing upon the sponsoring family.</p>
 <h2>The Rituals Included</h2>
 <p>At Ananda's Seva Sadana Trust, our Saswatha Pooja package encompasses a full day of sacred activities performed by qualified Vedic priests (Purohits):</p>
@@ -69,7 +69,7 @@ HTML;
 <p>The annual Saswatha Pooja sponsorship is available at <strong>Rs 25,000 per year</strong>. This covers all ritual materials, priest fees, and includes sending you a detailed photo report of the pooja performed in your name.</p>
 HTML;
 
-        $content4 = <<<HTML
+        $content4 = <<<'HTML'
 <p>At Ananda's Seva Sadana Trust, financial transparency is a core principle. When you sponsor our <strong>Yearly Gau Seva</strong> programme, you deserve to know exactly how your contribution makes an impact. Here is a detailed, honest breakdown.</p>
 <h2>Monthly Cost of Caring for One Cow</h2>
 <table>
@@ -94,7 +94,7 @@ HTML;
 </ul>
 HTML;
 
-        $content5 = <<<HTML
+        $content5 = <<<'HTML'
 <p>Long before modern medicine, ancient India developed an extraordinary healing system based in large part on the five sacred products of the cow, collectively called <strong>Panchagavya</strong> (Pancha = five, Gavya = from cow). These products form the cornerstone of Ayurveda, organic farming, and Vedic rituals.</p>
 <h2>The Five Elements</h2>
 <h3>1. Cow Milk (Ksheera)</h3>
@@ -111,7 +111,7 @@ HTML;
 <p>At Ananda's Seva Sadana Trust, we are planning a dedicated Panchagavya production unit where these five sacred products will be processed and distributed to those in need, creating a closed-loop sustainable ecosystem.</p>
 HTML;
 
-        $content6 = <<<HTML
+        $content6 = <<<'HTML'
 <p>One of the proudest milestones in our journey at Ananda's Seva Sadana Trust is the planning and construction of our <strong>Biogas Digester</strong>. This single infrastructure investment transforms what most see as waste into an extraordinary resource.</p>
 <h2>The Problem We Are Solving</h2>
 <p>A single cow produces approximately 10 to 12 kg of dung per day. With our growing herd, that amounts to hundreds of kilograms of organic matter daily. Without proper management, this poses environmental and hygiene challenges. With the right infrastructure, it becomes an asset.</p>
@@ -128,7 +128,7 @@ HTML;
 <p>Our long-term vision is a perfectly circular system: the cows graze on grass grown from our compost, their dung powers our kitchen and fertilizes our fruit trees, whose fruits feed our cows, whose milk nourishes our community. This is the ancient Indian model of sustainable living — <em>Vasudhaiva Kutumbakam</em> — the Earth is one family.</p>
 HTML;
 
-        $content7 = <<<HTML
+        $content7 = <<<'HTML'
 <p>We are overjoyed to announce a major milestone in our mission: the near-completion of our <strong>New Extended Cow Shed</strong> at Ananda's Seva Sadana Trust Goushala, Hallgur/Argur, Mandya.</p>
 <h2>About the New Facility</h2>
 <p>The new shed has been designed with the health and comfort of our cows as the primary priority. Key features include:</p>
@@ -147,116 +147,116 @@ HTML;
 
         return [
             [
-                'title'            => 'The Sacred Significance of Gau Mata in Hindu Tradition',
-                'slug'             => 'sacred-significance-gau-mata-hindu-tradition',
-                'short_description'=> 'Discover why the cow holds the most revered place in Sanatan Dharma and why Gau Seva is considered one of the highest acts of devotion.',
-                'content'          => $content1,
-                'featured_image'   => null,
-                'category'         => 'Spirituality',
-                'tags'             => json_encode(['Gau Mata', 'Hinduism', 'Seva', 'Panchagavya', 'Dharma']),
-                'meta_title'       => 'Why the Cow is Sacred in Hinduism | Anandas Goushala',
+                'title' => 'The Sacred Significance of Gau Mata in Hindu Tradition',
+                'slug' => 'sacred-significance-gau-mata-hindu-tradition',
+                'short_description' => 'Discover why the cow holds the most revered place in Sanatan Dharma and why Gau Seva is considered one of the highest acts of devotion.',
+                'content' => $content1,
+                'featured_image' => null,
+                'category' => 'Spirituality',
+                'tags' => json_encode(['Gau Mata', 'Hinduism', 'Seva', 'Panchagavya', 'Dharma']),
+                'meta_title' => 'Why the Cow is Sacred in Hinduism | Anandas Goushala',
                 'meta_description' => 'Explore the deep spiritual and scriptural significance of Gau Mata in Hindu tradition.',
-                'og_image'         => null,
-                'status'           => 'published',
-                'published_at'     => Carbon::now()->subDays(30),
-                'created_at'       => Carbon::now()->subDays(30),
-                'updated_at'       => Carbon::now()->subDays(30),
+                'og_image' => null,
+                'status' => 'published',
+                'published_at' => Carbon::now()->subDays(30),
+                'created_at' => Carbon::now()->subDays(30),
+                'updated_at' => Carbon::now()->subDays(30),
             ],
             [
-                'title'            => 'Our 150 Trees Green Mission: Planting Hope One Tree at a Time',
-                'slug'             => '150-trees-green-mission-planting-hope',
-                'short_description'=> 'Learn about our ambitious fruit tree plantation initiative — how planting mango, guava, and banana trees creates a self-sustaining ecosystem for our cows and community.',
-                'content'          => $content2,
-                'featured_image'   => null,
-                'category'         => 'Sustainability',
-                'tags'             => json_encode(['Green Mission', 'Tree Plantation', 'Sustainability', 'Eco-Friendly', 'Fruit Trees']),
-                'meta_title'       => '150 Trees Green Mission | Plant a Tree at Anandas Goushala',
+                'title' => 'Our 150 Trees Green Mission: Planting Hope One Tree at a Time',
+                'slug' => '150-trees-green-mission-planting-hope',
+                'short_description' => 'Learn about our ambitious fruit tree plantation initiative — how planting mango, guava, and banana trees creates a self-sustaining ecosystem for our cows and community.',
+                'content' => $content2,
+                'featured_image' => null,
+                'category' => 'Sustainability',
+                'tags' => json_encode(['Green Mission', 'Tree Plantation', 'Sustainability', 'Eco-Friendly', 'Fruit Trees']),
+                'meta_title' => '150 Trees Green Mission | Plant a Tree at Anandas Goushala',
                 'meta_description' => 'Sponsor a fruit tree planting at our Goushala for Rs 1,001 and create a sustainable ecosystem.',
-                'og_image'         => null,
-                'status'           => 'published',
-                'published_at'     => Carbon::now()->subDays(22),
-                'created_at'       => Carbon::now()->subDays(22),
-                'updated_at'       => Carbon::now()->subDays(22),
+                'og_image' => null,
+                'status' => 'published',
+                'published_at' => Carbon::now()->subDays(22),
+                'created_at' => Carbon::now()->subDays(22),
+                'updated_at' => Carbon::now()->subDays(22),
             ],
             [
-                'title'            => 'What is Saswatha Pooja? A Complete Guide to This Annual Divine Seva',
-                'slug'             => 'what-is-saswatha-pooja-complete-guide',
-                'short_description'=> 'A detailed guide to Saswatha Pooja — the annual divine ritual performed at our Goushala for your family wellbeing, prosperity, and the blessings of Gomata.',
-                'content'          => $content3,
-                'featured_image'   => null,
-                'category'         => 'Spirituality',
-                'tags'             => json_encode(['Saswatha Pooja', 'Gow Pooja', 'Aarti', 'Annual Ritual', 'Sankalpa']),
-                'meta_title'       => 'What is Saswatha Pooja? | Anandas Goushala',
+                'title' => 'What is Saswatha Pooja? A Complete Guide to This Annual Divine Seva',
+                'slug' => 'what-is-saswatha-pooja-complete-guide',
+                'short_description' => 'A detailed guide to Saswatha Pooja — the annual divine ritual performed at our Goushala for your family wellbeing, prosperity, and the blessings of Gomata.',
+                'content' => $content3,
+                'featured_image' => null,
+                'category' => 'Spirituality',
+                'tags' => json_encode(['Saswatha Pooja', 'Gow Pooja', 'Aarti', 'Annual Ritual', 'Sankalpa']),
+                'meta_title' => 'What is Saswatha Pooja? | Anandas Goushala',
                 'meta_description' => 'Learn about Saswatha Pooja — an annual sacred ritual for your family wellbeing at our Goushala.',
-                'og_image'         => null,
-                'status'           => 'published',
-                'published_at'     => Carbon::now()->subDays(15),
-                'created_at'       => Carbon::now()->subDays(15),
-                'updated_at'       => Carbon::now()->subDays(15),
+                'og_image' => null,
+                'status' => 'published',
+                'published_at' => Carbon::now()->subDays(15),
+                'created_at' => Carbon::now()->subDays(15),
+                'updated_at' => Carbon::now()->subDays(15),
             ],
             [
-                'title'            => 'How Your Rs 25,000 Yearly Gau Seva Donation Transforms Lives',
-                'slug'             => 'how-yearly-gau-seva-donation-transforms-lives',
-                'short_description'=> 'A transparent breakdown of how your yearly sponsorship of Rs 25,000 is used to provide food, medical care, and shelter for a cow throughout the year.',
-                'content'          => $content4,
-                'featured_image'   => null,
-                'category'         => 'Donations',
-                'tags'             => json_encode(['Donation Impact', 'Yearly Sponsorship', 'Gau Seva', 'Transparency', 'Cow Care']),
-                'meta_title'       => 'How Your Yearly Gau Seva Donation Helps | Anandas Goushala',
+                'title' => 'How Your Rs 25,000 Yearly Gau Seva Donation Transforms Lives',
+                'slug' => 'how-yearly-gau-seva-donation-transforms-lives',
+                'short_description' => 'A transparent breakdown of how your yearly sponsorship of Rs 25,000 is used to provide food, medical care, and shelter for a cow throughout the year.',
+                'content' => $content4,
+                'featured_image' => null,
+                'category' => 'Donations',
+                'tags' => json_encode(['Donation Impact', 'Yearly Sponsorship', 'Gau Seva', 'Transparency', 'Cow Care']),
+                'meta_title' => 'How Your Yearly Gau Seva Donation Helps | Anandas Goushala',
                 'meta_description' => 'See the transparent breakdown of how your Rs 25,000 yearly Gau Seva donation is spent.',
-                'og_image'         => null,
-                'status'           => 'published',
-                'published_at'     => Carbon::now()->subDays(10),
-                'created_at'       => Carbon::now()->subDays(10),
-                'updated_at'       => Carbon::now()->subDays(10),
+                'og_image' => null,
+                'status' => 'published',
+                'published_at' => Carbon::now()->subDays(10),
+                'created_at' => Carbon::now()->subDays(10),
+                'updated_at' => Carbon::now()->subDays(10),
             ],
             [
-                'title'            => 'The Ayurvedic Power of Panchagavya: Ancient Healing from the Sacred Cow',
-                'slug'             => 'ayurvedic-power-panchagavya-ancient-healing',
-                'short_description'=> 'Explore the five sacred products of the cow — milk, curd, ghee, gomutra, and gobar — and their profound medicinal, spiritual, and agricultural applications.',
-                'content'          => $content5,
-                'featured_image'   => null,
-                'category'         => 'Ayurveda & Health',
-                'tags'             => json_encode(['Panchagavya', 'Ayurveda', 'Cow Ghee', 'Gomutra', 'Desi Cow', 'Health']),
-                'meta_title'       => 'Ayurvedic Power of Panchagavya | Anandas Goushala',
+                'title' => 'The Ayurvedic Power of Panchagavya: Ancient Healing from the Sacred Cow',
+                'slug' => 'ayurvedic-power-panchagavya-ancient-healing',
+                'short_description' => 'Explore the five sacred products of the cow — milk, curd, ghee, gomutra, and gobar — and their profound medicinal, spiritual, and agricultural applications.',
+                'content' => $content5,
+                'featured_image' => null,
+                'category' => 'Ayurveda & Health',
+                'tags' => json_encode(['Panchagavya', 'Ayurveda', 'Cow Ghee', 'Gomutra', 'Desi Cow', 'Health']),
+                'meta_title' => 'Ayurvedic Power of Panchagavya | Anandas Goushala',
                 'meta_description' => 'Discover the five sacred products of the cow and their healing and spiritual properties.',
-                'og_image'         => null,
-                'status'           => 'published',
-                'published_at'     => Carbon::now()->subDays(5),
-                'created_at'       => Carbon::now()->subDays(5),
-                'updated_at'       => Carbon::now()->subDays(5),
+                'og_image' => null,
+                'status' => 'published',
+                'published_at' => Carbon::now()->subDays(5),
+                'created_at' => Carbon::now()->subDays(5),
+                'updated_at' => Carbon::now()->subDays(5),
             ],
             [
-                'title'            => 'Building a Biogas Pit: Our Journey Towards a Zero-Waste Goushala',
-                'slug'             => 'building-biogas-pit-zero-waste-goushala-journey',
-                'short_description'=> 'How we are converting cow dung from our Goushala into clean, free cooking gas and organic compost — our zero-waste circular economy model.',
-                'content'          => $content6,
-                'featured_image'   => null,
-                'category'         => 'Sustainability',
-                'tags'             => json_encode(['Biogas', 'Zero Waste', 'Sustainability', 'Cow Dung', 'Green Energy']),
-                'meta_title'       => 'Building a Biogas Plant at Our Goushala | Anandas Goushala',
+                'title' => 'Building a Biogas Pit: Our Journey Towards a Zero-Waste Goushala',
+                'slug' => 'building-biogas-pit-zero-waste-goushala-journey',
+                'short_description' => 'How we are converting cow dung from our Goushala into clean, free cooking gas and organic compost — our zero-waste circular economy model.',
+                'content' => $content6,
+                'featured_image' => null,
+                'category' => 'Sustainability',
+                'tags' => json_encode(['Biogas', 'Zero Waste', 'Sustainability', 'Cow Dung', 'Green Energy']),
+                'meta_title' => 'Building a Biogas Plant at Our Goushala | Anandas Goushala',
                 'meta_description' => 'How we are converting cow dung into biogas and organic fertilizer for a zero-waste model.',
-                'og_image'         => null,
-                'status'           => 'published',
-                'published_at'     => Carbon::now()->subDays(2),
-                'created_at'       => Carbon::now()->subDays(2),
-                'updated_at'       => Carbon::now()->subDays(2),
+                'og_image' => null,
+                'status' => 'published',
+                'published_at' => Carbon::now()->subDays(2),
+                'created_at' => Carbon::now()->subDays(2),
+                'updated_at' => Carbon::now()->subDays(2),
             ],
             [
-                'title'            => 'Upcoming: Grand Inauguration of Our New Cow Shed',
-                'slug'             => 'upcoming-grand-inauguration-new-cow-shed',
-                'short_description'=> 'We are thrilled to announce the upcoming inauguration of our expanded, modern cow shed that can house 50 more rescued cows in comfort and dignity.',
-                'content'          => $content7,
-                'featured_image'   => null,
-                'category'         => 'News & Events',
-                'tags'             => json_encode(['New Facility', 'Cow Shed', 'Inauguration', 'Expansion', 'Goushala News']),
-                'meta_title'       => 'New Cow Shed Inauguration | Anandas Goushala',
+                'title' => 'Upcoming: Grand Inauguration of Our New Cow Shed',
+                'slug' => 'upcoming-grand-inauguration-new-cow-shed',
+                'short_description' => 'We are thrilled to announce the upcoming inauguration of our expanded, modern cow shed that can house 50 more rescued cows in comfort and dignity.',
+                'content' => $content7,
+                'featured_image' => null,
+                'category' => 'News & Events',
+                'tags' => json_encode(['New Facility', 'Cow Shed', 'Inauguration', 'Expansion', 'Goushala News']),
+                'meta_title' => 'New Cow Shed Inauguration | Anandas Goushala',
                 'meta_description' => 'Exciting news — we are inaugurating a new expanded cow shed that will house 50 more rescued cows.',
-                'og_image'         => null,
-                'status'           => 'draft',
-                'published_at'     => null,
-                'created_at'       => Carbon::now()->subDay(),
-                'updated_at'       => Carbon::now()->subDay(),
+                'og_image' => null,
+                'status' => 'draft',
+                'published_at' => null,
+                'created_at' => Carbon::now()->subDay(),
+                'updated_at' => Carbon::now()->subDay(),
             ],
         ];
     }

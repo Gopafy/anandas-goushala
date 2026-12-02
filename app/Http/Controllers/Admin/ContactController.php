@@ -20,6 +20,7 @@ class ContactController extends Controller
                 : $query->where('is_responded', true);
         }
         $enquiries = $query->latest()->paginate(20);
+
         return view('admin.contact.index', compact('enquiries'));
     }
 
@@ -31,12 +32,14 @@ class ContactController extends Controller
     public function markResponded(Request $request, ContactEnquiry $contactEnquiry)
     {
         $this->contactService->markAsResponded($contactEnquiry, $request->admin_notes ?? '');
+
         return back()->with('success', 'Marked as responded.');
     }
 
     public function destroy(ContactEnquiry $contactEnquiry)
     {
         $contactEnquiry->delete();
+
         return back()->with('success', 'Enquiry deleted.');
     }
 }

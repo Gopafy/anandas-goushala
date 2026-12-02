@@ -15,20 +15,20 @@ class DonationService
      */
     public function createPending(array $data): Donation
     {
-        $visibility = !empty($data['show_name']) ? 'public' : 'anonymous';
+        $visibility = ! empty($data['show_name']) ? 'public' : 'anonymous';
 
         return Donation::create([
-            'donor_name'  => $data['name'] ?? $data['donor_name'],
+            'donor_name' => $data['name'] ?? $data['donor_name'],
             'donor_email' => $data['email'] ?? $data['donor_email'],
             'donor_phone' => $data['phone'] ?? $data['donor_phone'],
-            'donor_pan'   => $data['pan'] ?? $data['donor_pan'] ?? null,
-            'amount'      => $data['amount'],
-            'gateway'     => $data['gateway'] ?? 'razorpay',
+            'donor_pan' => $data['pan'] ?? $data['donor_pan'] ?? null,
+            'amount' => $data['amount'],
+            'gateway' => $data['gateway'] ?? 'razorpay',
             'payment_screenshot' => $data['payment_screenshot'] ?? null,
-            'payment_status'  => 'pending',
+            'payment_status' => 'pending',
             'approval_status' => 'pending',
             'donor_visibility' => $visibility,
-            'is_anonymous'     => $visibility !== 'public',
+            'is_anonymous' => $visibility !== 'public',
         ]);
     }
 
@@ -43,10 +43,10 @@ class DonationService
         }
 
         $donation->update([
-            'gateway_order_id'   => $gatewayData['order_id'] ?? $donation->gateway_order_id,
+            'gateway_order_id' => $gatewayData['order_id'] ?? $donation->gateway_order_id,
             'gateway_payment_id' => $gatewayData['payment_id'] ?? null,
-            'gateway_signature'  => $gatewayData['signature'] ?? null,
-            'payment_status'     => 'paid',
+            'gateway_signature' => $gatewayData['signature'] ?? null,
+            'payment_status' => 'paid',
         ]);
 
         return $donation->fresh();
@@ -66,18 +66,18 @@ class DonationService
             }
 
             $locked->update([
-                'payment_status'   => 'paid',
-                'approval_status'  => 'approved',
-                'receipt_number'   => Donation::generateReceiptNumber(),
-                'approved_at'      => now(),
+                'payment_status' => 'paid',
+                'approval_status' => 'approved',
+                'receipt_number' => Donation::generateReceiptNumber(),
+                'approved_at' => now(),
                 'rejection_reason' => null,
             ]);
 
             return $locked->fresh();
         });
 
-        if (!$donation->receipt_path) {
-            $receiptPath = (new ReceiptService())->generate($donation);
+        if (! $donation->receipt_path) {
+            $receiptPath = (new ReceiptService)->generate($donation);
             $donation->update(['receipt_path' => $receiptPath]);
             $donation = $donation->fresh();
         }
@@ -85,7 +85,7 @@ class DonationService
         try {
             Mail::to($donation->donor_email)->queue(new DonationReceiptMail($donation));
         } catch (\Throwable $e) {
-            Log::error('Donation receipt email failed: ' . $e->getMessage());
+            Log::error('Donation receipt email failed: '.$e->getMessage());
         }
 
         return $donation;
@@ -101,7 +101,7 @@ class DonationService
         }
 
         $donation->update([
-            'approval_status'  => 'rejected',
+            'approval_status' => 'rejected',
             'rejection_reason' => $reason,
         ]);
 

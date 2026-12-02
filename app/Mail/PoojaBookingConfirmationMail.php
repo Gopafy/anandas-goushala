@@ -19,7 +19,7 @@ class PoojaBookingConfirmationMail extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Pooja Registration Confirmation - ' . $this->registration->pooja->name,
+            subject: 'Pooja Registration Confirmation - '.$this->registration->pooja->name,
         );
     }
 
