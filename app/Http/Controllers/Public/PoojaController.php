@@ -31,10 +31,10 @@ class PoojaController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        $data = $request->validate([
             'pooja_id'   => 'required|exists:poojas,id',
             'name'       => 'required|string|max:255',
-            'email'      => 'required|email',
+            'email'      => 'required|email|max:255',
             'phone'      => 'required|string|max:20',
             'gotra'      => 'nullable|string|max:255',
             'nakshatra'  => 'nullable|string|max:255',
@@ -42,19 +42,20 @@ class PoojaController extends Controller
             'pooja_date' => 'nullable|date|after_or_equal:today',
         ]);
 
-        $pooja = Pooja::findOrFail($request->pooja_id);
+        // Only active poojas can be booked.
+        $pooja = Pooja::active()->findOrFail($data['pooja_id']);
 
         if (config('services.payment_flow') === 'manual') {
-            session()->put('pending_pooja_booking', $request->only(['pooja_id', 'name', 'email', 'phone', 'gotra', 'nakshatra', 'rashi', 'pooja_date']));
+            session()->put('pending_pooja_booking', $data);
             $registration = new PoojaRegistration([
                 'pooja_id'          => $pooja->id,
-                'participant_name'  => $request->name,
-                'participant_email' => $request->email,
-                'participant_phone' => $request->phone,
-                'gotra'             => $request->gotra,
-                'nakshatra'         => $request->nakshatra,
-                'rashi'             => $request->rashi,
-                'pooja_date'        => $request->pooja_date,
+                'participant_name'  => $data['name'],
+                'participant_email' => $data['email'],
+                'participant_phone' => $data['phone'],
+                'gotra'             => $data['gotra'] ?? null,
+                'nakshatra'         => $data['nakshatra'] ?? null,
+                'rashi'             => $data['rashi'] ?? null,
+                'pooja_date'        => $data['pooja_date'] ?? null,
                 'amount'            => $pooja->price,
                 'gateway'           => 'manual',
             ]);
@@ -62,30 +63,26 @@ class PoojaController extends Controller
             return view('pooja-manual', compact('registration'));
         }
 
-        $registration = $this->poojaService->createPending($request->all(), $pooja);
+        $registration = $this->poojaService->createPending($data, $pooja);
 
-        // Create Razorpay Order
-        $api = new Api(config('services.razorpay.key_id'), config('services.razorpay.key_secret'));
-        
         try {
-            $orderData = [
+            $api = new Api(config('services.razorpay.key_id'), config('services.razorpay.key_secret'));
+
+            $razorpayOrder = $api->order->create([
                 'receipt'         => 'pooja_' . $registration->id,
-                'amount'          => $registration->amount * 100, // in paise
+                'amount'          => (int) round($registration->amount * 100), // paise
                 'currency'        => 'INR',
-                'payment_capture' => 1
-            ];
-            
-            $razorpayOrder = $api->order->create($orderData);
-            
+                'payment_capture' => 1,
+            ]);
+
             $registration->update(['gateway_order_id' => $razorpayOrder['id']]);
 
             return view('pooja-checkout', [
                 'registration' => $registration,
                 'order_id'     => $razorpayOrder['id'],
-                'key_id'       => config('services.razorpay.key_id')
+                'key_id'       => config('services.razorpay.key_id'),
             ]);
-            
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             Log::error('Razorpay Pooja Order Creation Failed: ' . $e->getMessage());
             return redirect()->route('poojas.failed')->with('error', 'Payment gateway error. Please try again.');
         }
@@ -102,56 +99,51 @@ class PoojaController extends Controller
             return redirect()->route('poojas.index')->with('error', 'Session expired. Please fill in your booking details again.');
         }
 
-        if ($request->hasFile('payment_screenshot')) {
-            $path = $request->file('payment_screenshot')->store('screenshots/poojas', 'public');
-            $data['payment_screenshot'] = $path;
-            $data['payment_status'] = 'pending';
-            $data['gateway'] = 'manual';
-
-            $pooja = Pooja::findOrFail($data['pooja_id']);
-            
-            // Save details to database now
-            $this->poojaService->createPending($data, $pooja);
-
-            // Clear session
+        $pooja = Pooja::active()->find($data['pooja_id']);
+        if (!$pooja) {
             session()->forget('pending_pooja_booking');
+            return redirect()->route('poojas.index')->with('error', 'This pooja is no longer available.');
         }
+
+        // Private disk: payment proofs are never web-accessible.
+        $data['payment_screenshot'] = $request->file('payment_screenshot')->store('screenshots/poojas', 'local');
+        $data['gateway'] = 'manual';
+
+        $this->poojaService->createPending($data, $pooja);
+        session()->forget('pending_pooja_booking');
 
         return redirect()->route('poojas.success');
     }
 
     public function callback(Request $request)
     {
-        $signatureStatus = false;
-        $api = new Api(config('services.razorpay.key_id'), config('services.razorpay.key_secret'));
-        
+        $attributes = $request->validate([
+            'razorpay_order_id'   => 'required|string|max:100',
+            'razorpay_payment_id' => 'required|string|max:100',
+            'razorpay_signature'  => 'required|string|max:255',
+        ]);
+
         try {
-            $attributes = [
-                'razorpay_order_id'   => $request->razorpay_order_id,
-                'razorpay_payment_id' => $request->razorpay_payment_id,
-                'razorpay_signature'  => $request->razorpay_signature
-            ];
-            
+            $api = new Api(config('services.razorpay.key_id'), config('services.razorpay.key_secret'));
             $api->utility->verifyPaymentSignature($attributes);
-            $signatureStatus = true;
         } catch (SignatureVerificationError $e) {
-            $signatureStatus = false;
             Log::error('Razorpay Pooja Signature Verification Failed: ' . $e->getMessage());
-        }
-
-        if ($signatureStatus === true) {
-            $registration = PoojaRegistration::where('gateway_order_id', $request->razorpay_order_id)->firstOrFail();
-            
-            $this->poojaService->markAsPaid($registration, [
-                'order_id'   => $request->razorpay_order_id,
-                'payment_id' => $request->razorpay_payment_id,
-                'signature'  => $request->razorpay_signature
-            ]);
-
-            return redirect()->route('poojas.success');
-        } else {
             return redirect()->route('poojas.failed')->with('error', 'Payment signature verification failed.');
         }
+
+        $registration = PoojaRegistration::where('gateway_order_id', $attributes['razorpay_order_id'])->first();
+        if (!$registration) {
+            Log::error('Razorpay pooja callback for unknown order ' . $attributes['razorpay_order_id']);
+            return redirect()->route('poojas.failed')->with('error', 'We could not match this payment. Please contact us.');
+        }
+
+        $this->poojaService->markAsPaid($registration, [
+            'order_id'   => $attributes['razorpay_order_id'],
+            'payment_id' => $attributes['razorpay_payment_id'],
+            'signature'  => $attributes['razorpay_signature'],
+        ]);
+
+        return redirect()->route('poojas.success');
     }
 
     public function success()

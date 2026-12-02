@@ -22,7 +22,14 @@ class GalleryItem extends Model
 
     public function scopeVisible($query)
     {
-        return $query->where('is_visible', true)->orderBy('sort_order');
+        // Public pages only show items that can actually be displayed:
+        // an uploaded file, or a YouTube embed. Rows with a missing file
+        // would render as blank placeholder cards.
+        return $query->where('is_visible', true)
+                     ->where(function ($q) {
+                         $q->whereNotNull('file_path')->orWhere('type', 'youtube');
+                     })
+                     ->orderBy('sort_order');
     }
 
     public function scopeImages($query)

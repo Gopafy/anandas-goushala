@@ -45,6 +45,11 @@ class Article extends Model
         });
     }
 
+    public function setContentAttribute($value): void
+    {
+        $this->attributes['content'] = \App\Support\HtmlSanitizer::clean($value);
+    }
+
     public function getRouteKeyName(): string
     {
         return 'slug';

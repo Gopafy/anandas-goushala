@@ -21,7 +21,7 @@ class ArticleController extends Controller
             $query->where('category', $request->category);
         }
         if ($request->filled('search')) {
-            $search = $request->search;
+            $search = addcslashes((string) $request->search, "%_\\");
             $query->where(function($q) use ($search) {
                 $q->where('title', 'like', "%$search%")
                   ->orWhere('short_description', 'like', "%$search%");
@@ -40,7 +40,7 @@ class ArticleController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        $data = $request->validate([
             'title'             => 'required|string|max:255',
             'short_description' => 'required|string|max:500',
             'content'           => 'required|string',
@@ -49,7 +49,7 @@ class ArticleController extends Controller
             'status'            => 'required|in:draft,published',
         ]);
 
-        $this->articleService->create($request->all(), $request->file('featured_image'));
+        $this->articleService->create(collect($data)->except("featured_image")->all(), $request->file('featured_image'));
         return redirect()->route('admin.articles.index')->with('success', 'Article created successfully.');
     }
 
@@ -61,7 +61,7 @@ class ArticleController extends Controller
 
     public function update(Request $request, Article $article)
     {
-        $request->validate([
+        $data = $request->validate([
             'title'             => 'required|string|max:255',
             'short_description' => 'required|string|max:500',
             'content'           => 'required|string',
@@ -70,7 +70,7 @@ class ArticleController extends Controller
             'status'            => 'required|in:draft,published',
         ]);
 
-        $this->articleService->update($article, $request->all(), $request->file('featured_image'));
+        $this->articleService->update($article, collect($data)->except("featured_image")->all(), $request->file('featured_image'));
         return redirect()->route('admin.articles.index')->with('success', 'Article updated successfully.');
     }
 

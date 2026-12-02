@@ -7,7 +7,10 @@ use App\Models\AdminOtp;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
@@ -28,11 +31,21 @@ class AuthController extends Controller
             'password' => 'required|string',
         ]);
 
+        $key = 'admin-login:' . Str::lower($request->email) . '|' . $request->ip();
+        if (RateLimiter::tooManyAttempts($key, 5)) {
+            $wait = RateLimiter::availableIn($key);
+            return back()->withErrors(['email' => "Too many attempts. Try again in {$wait} seconds."])->withInput();
+        }
+
         $user = User::where('email', $request->email)->first();
 
         if (!$user || !Hash::check($request->password, $user->password)) {
+            RateLimiter::hit($key, 300);
             return back()->withErrors(['email' => 'Invalid credentials.'])->withInput();
         }
+
+        RateLimiter::clear($key);
+        $request->session()->regenerate();
 
         session(['admin_logged_in' => true, 'admin_user' => $user->only('id', 'name', 'email', 'role')]);
 
@@ -42,6 +55,8 @@ class AuthController extends Controller
     public function logout(Request $request)
     {
         $request->session()->forget(['admin_logged_in', 'admin_user']);
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
         return redirect()->route('admin.login')->with('success', 'Logged out successfully.');
     }
 
@@ -54,18 +69,20 @@ class AuthController extends Controller
 
     public function sendOtp(Request $request)
     {
-        $request->validate(['email' => 'required|email|exists:users,email']);
+        $request->validate(['email' => 'required|email']);
 
-        $otp = AdminOtp::generateFor($request->email);
-
-        // TODO: Send OTP email
-        // Mail::to($request->email)->send(new OtpMail($otp->otp));
-
-        // For development — log OTP
-        logger("OTP for {$request->email}: {$otp->otp}");
+        // Same response whether or not the account exists (no user enumeration).
+        if (User::where('email', $request->email)->exists()) {
+            $otp = AdminOtp::generateFor($request->email);
+            try {
+                Mail::to($request->email)->send(new \App\Mail\AdminOtpMail($otp->otp));
+            } catch (\Throwable $e) {
+                Log::error('Admin OTP email failed: ' . $e->getMessage());
+            }
+        }
 
         return redirect()->route('admin.verify-otp', ['email' => $request->email])
-                         ->with('info', 'OTP sent to your email. Check logs in development.');
+                         ->with('info', 'If that account exists, a code has been emailed to it.');
     }
 
     public function showVerifyOtp(Request $request)
@@ -80,6 +97,11 @@ class AuthController extends Controller
             'otp'   => 'required|digits:6',
         ]);
 
+        $key = 'admin-otp:' . Str::lower($request->email) . '|' . $request->ip();
+        if (RateLimiter::tooManyAttempts($key, 5)) {
+            return back()->withErrors(['otp' => 'Too many attempts. Request a new code later.']);
+        }
+
         $record = AdminOtp::where('email', $request->email)
                           ->where('otp', $request->otp)
                           ->where('is_used', false)
@@ -88,9 +110,12 @@ class AuthController extends Controller
                           ->first();
 
         if (!$record) {
+            RateLimiter::hit($key, 600);
             return back()->withErrors(['otp' => 'Invalid or expired OTP.']);
         }
 
+        RateLimiter::clear($key);
+        $request->session()->regenerate();
         $record->update(['is_used' => true]);
         session(['otp_verified_email' => $request->email]);
 

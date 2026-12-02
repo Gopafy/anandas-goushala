@@ -16,7 +16,7 @@ class ArticleController extends Controller
         }
         
         if ($request->filled('search')) {
-            $search = $request->search;
+            $search = addcslashes((string) $request->search, "%_\\");
             $query->where(function($q) use ($search) {
                 $q->where('title', 'like', "%$search%")
                   ->orWhere('short_description', 'like', "%$search%");

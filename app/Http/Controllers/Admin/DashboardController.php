@@ -16,9 +16,9 @@ class DashboardController extends Controller
     {
         // ─── Core KPI Stats ──────────────────────────────────────────────────────────
         $stats = [
-            'total_donations'         => Donation::paid()->count(),
+            'total_donations'         => Donation::reviewable()->count(),
             'total_donation_amount'   => Donation::paid()->approved()->sum('amount'),
-            'pending_donations'       => Donation::paid()->pending()->count(),
+            'pending_donations'       => Donation::reviewable()->pending()->count(),
             
             'total_pooja_bookings'    => PoojaRegistration::paid()->count(),
             'total_pooja_collections' => PoojaRegistration::paid()->sum('amount'),
@@ -78,7 +78,7 @@ class DashboardController extends Controller
             ],
         ];
 
-        $recentDonations = Donation::paid()->latest()->take(5)->get();
+        $recentDonations = Donation::reviewable()->latest()->take(5)->get();
         $recentArticles  = Article::latest()->take(5)->get();
 
         return view('admin.dashboard.index', compact(

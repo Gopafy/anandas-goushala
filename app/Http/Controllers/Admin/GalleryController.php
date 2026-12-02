@@ -92,7 +92,7 @@ class GalleryController extends Controller
     {
         $request->validate([
             'title'        => 'nullable|string|max:255',
-            'youtube_url'  => 'required|url',
+            'youtube_url'  => ['required', 'url:http,https', 'regex:/(youtube\.com|youtu\.be)/i'],
             'album_select' => 'nullable|string',
             'new_album'    => 'nullable|required_if:album_select,new|string|max:100',
         ]);
@@ -134,7 +134,7 @@ class GalleryController extends Controller
         ];
 
         if ($galleryItem->type === 'youtube') {
-            $rules['youtube_url'] = 'required|url';
+            $rules['youtube_url'] = ['required', 'url:http,https', 'regex:/(youtube\.com|youtu\.be)/i'];
         }
 
         $request->validate($rules);

@@ -73,7 +73,7 @@
     <div class="max-w-[800px] mx-auto px-4 sm:px-6">
 
         <div class="article-content prose prose-lg max-w-none">
-            {!! $article->content !!}
+            {!! \App\Support\HtmlSanitizer::clean($article->content) !!}
         </div>
 
         {{-- CTA Box --}}

@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
             GallerySeeder::class,
             DonationSeeder::class,
             ContactEnquirySeeder::class,
+            PoojaSeeder::class,
         ]);
     }
 }

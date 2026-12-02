@@ -75,3 +75,5 @@ select,
     pointer-events: none;
 }
 
+
+[x-cloak] { display: none !important; }

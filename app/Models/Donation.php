@@ -45,10 +45,38 @@ class Donation extends Model
         return !empty($this->receipt_path);
     }
 
-    // Generate a sequential receipt number
+    /** Paid gateway donations plus manual (screenshot) ones awaiting review. */
+    public function scopeReviewable($query)
+    {
+        return $query->where(function ($q) {
+            $q->where('payment_status', 'paid')->orWhere('gateway', 'manual');
+        });
+    }
+
+    /** Donations whose donor agreed to be shown on the public website. */
+    public function scopePubliclyListed($query)
+    {
+        return $query->where('payment_status', 'paid')
+                     ->where('donor_visibility', 'public')
+                     ->where('is_anonymous', false);
+    }
+
+    /**
+     * Next sequential receipt number for the current year.
+     * Call inside a DB transaction (row lock); the unique index on
+     * receipt_number is the final guard against duplicates.
+     */
     public static function generateReceiptNumber(): string
     {
-        $count = static::whereNotNull('receipt_number')->count() + 1;
-        return 'AG-' . now()->format('Y') . '-' . str_pad($count, 5, '0', STR_PAD_LEFT);
+        $prefix = 'AG-' . now()->format('Y') . '-';
+
+        $last = static::where('receipt_number', 'like', $prefix . '%')
+            ->lockForUpdate()
+            ->orderByDesc('receipt_number')
+            ->value('receipt_number');
+
+        $next = $last ? ((int) substr($last, strlen($prefix))) + 1 : 1;
+
+        return $prefix . str_pad((string) $next, 5, '0', STR_PAD_LEFT);
     }
 }

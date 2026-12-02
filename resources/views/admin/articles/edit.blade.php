@@ -74,7 +74,7 @@
                             <!-- Quill Editor Container -->
                             <div class="rounded-xl overflow-hidden border border-gray-200 bg-cream">
                                 <div id="quill-editor" style="height: 350px; font-size: 15px;" class="font-sans">
-                                    {!! old('content', $article->content) !!}
+                                    {!! \App\Support\HtmlSanitizer::clean(old('content', $article->content)) !!}
                                 </div>
                             </div>
                             @error('content') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror

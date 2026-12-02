@@ -38,8 +38,8 @@
         <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
             <h2 class="font-heading font-bold text-charcoal mb-4">Payment Proof / Screenshot</h2>
             <div class="bg-cream/40 rounded-2xl p-4 text-center">
-                <a href="{{ asset('storage/' . $donation->payment_screenshot) }}" target="_blank" class="inline-block relative group">
-                    <img src="{{ asset('storage/' . $donation->payment_screenshot) }}" class="max-h-[400px] mx-auto rounded-lg shadow-sm border border-gray-100 transition-all hover:opacity-90" />
+                <a href="{{ route('admin.donations.screenshot', $donation) }}" target="_blank" class="inline-block relative group">
+                    <img src="{{ route('admin.donations.screenshot', $donation) }}" class="max-h-[400px] mx-auto rounded-lg shadow-sm border border-gray-100 transition-all hover:opacity-90" />
                     <span class="absolute inset-0 flex items-center justify-center bg-black/40 text-white font-semibold text-xs opacity-0 group-hover:opacity-100 transition-opacity rounded-lg">View Full Screen</span>
                 </a>
             </div>

@@ -163,14 +163,14 @@
                     <h4 class="text-xs uppercase tracking-wider text-charcoal/40 font-bold mb-2">Payment Screenshot / Receipt</h4>
                     <div class="bg-cream/40 rounded-2xl p-4 text-center">
                         <template x-if="selectedBooking && selectedBooking.payment_screenshot && selectedBooking.payment_screenshot.toLowerCase().endsWith('.pdf')">
-                            <a :href="'{{ asset('storage') }}/' + selectedBooking.payment_screenshot" target="_blank" class="inline-flex items-center gap-2 bg-red-50 text-red-600 px-4 py-2.5 rounded-xl border border-red-100 hover:bg-red-100 transition-colors">
+                            <a :href="'{{ url('admin/pooja-registrations') }}/' + selectedBooking.id + '/screenshot'" target="_blank" class="inline-flex items-center gap-2 bg-red-50 text-red-600 px-4 py-2.5 rounded-xl border border-red-100 hover:bg-red-100 transition-colors">
                                 <svg class="w-5 h-5 text-red-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586L7.707 10.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 11.586V8z" clip-rule="evenodd"></path></svg>
                                 <span class="text-sm font-semibold">View Receipt PDF</span>
                             </a>
                         </template>
                         <template x-if="selectedBooking && selectedBooking.payment_screenshot && !selectedBooking.payment_screenshot.toLowerCase().endsWith('.pdf')">
-                            <a :href="'{{ asset('storage') }}/' + selectedBooking.payment_screenshot" target="_blank" class="inline-block relative group">
-                                <img :src="'{{ asset('storage') }}/' + selectedBooking.payment_screenshot" class="max-h-64 mx-auto rounded-lg shadow-sm border border-gray-100 transition-all hover:opacity-90" />
+                            <a :href="'{{ url('admin/pooja-registrations') }}/' + selectedBooking.id + '/screenshot'" target="_blank" class="inline-block relative group">
+                                <img :src="'{{ url('admin/pooja-registrations') }}/' + selectedBooking.id + '/screenshot'" class="max-h-64 mx-auto rounded-lg shadow-sm border border-gray-100 transition-all hover:opacity-90" />
                                 <span class="absolute inset-0 flex items-center justify-center bg-black/40 text-white font-semibold text-xs opacity-0 group-hover:opacity-100 transition-opacity rounded-lg">View Full Screen</span>
                             </a>
                         </template>

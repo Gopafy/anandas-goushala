@@ -58,14 +58,14 @@
 
                 <!-- Mobile menu button -->
                 <div class="flex items-center md:hidden" x-data="{ open: false }">
-                    <button @click="open = !open" type="button" class="text-charcoal hover:text-ochre p-2 focus:outline-none" aria-controls="mobile-menu" aria-expanded="false">
+                    <button @click="open = !open" type="button" class="text-charcoal hover:text-ochre p-2 focus:outline-none" aria-controls="mobile-menu" :aria-expanded="open.toString()">
                         <span class="sr-only">Open main menu</span>
                         <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
                     </button>
                     <!-- Mobile Menu (Alpine.js) -->
-                    <div x-show="open" @click.away="open = false" x-transition class="absolute top-full left-0 w-full bg-white shadow-lg py-2 border-t border-gray-100">
+                    <div id="mobile-menu" x-show="open" x-cloak @click.away="open = false" x-transition class="absolute top-full left-0 w-full bg-white shadow-lg py-2 border-t border-gray-100">
                         <a href="{{ url('/') }}" class="block px-4 py-2 text-base font-medium text-charcoal hover:text-ochre hover:bg-cream/50">Home</a>
                         <a href="{{ url('/about') }}" class="block px-4 py-2 text-base font-medium text-charcoal hover:text-ochre hover:bg-cream/50">About</a>
                         <a href="{{ route('poojas.index') }}" class="block px-4 py-2 text-base font-medium text-charcoal hover:text-ochre hover:bg-cream/50">Poojas</a>

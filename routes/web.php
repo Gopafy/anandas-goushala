@@ -17,7 +17,7 @@ use App\Models\GalleryItem;
 
 Route::get('/', function() {
     $galleryItems = GalleryItem::visible()->images()->take(6)->get();
-    $recentDonations = \App\Models\Donation::paid()->latest()->take(10)->get();
+    $recentDonations = \App\Models\Donation::publiclyListed()->latest()->take(10)->get();
     $poojas = \App\Models\Pooja::active()->latest()->take(6)->get();
     return view('welcome', compact('galleryItems', 'recentDonations', 'poojas'));
 })->name('home');
@@ -28,11 +28,12 @@ Route::get('/articles', [ArticleController::class, 'index'])->name('articles.ind
 Route::get('/articles/{article:slug}', [ArticleController::class, 'show'])->name('articles.show');
 
 Route::get('/contact', fn() => view('contact'))->name('contact');
-Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
+Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
 
 Route::get('/donate', [DonateController::class, 'index'])->name('donate');
-Route::post('/donate', [DonateController::class, 'store'])->name('donate.store');
-Route::post('/donate/manual-submit', [DonateController::class, 'submitManualPayment'])->name('donate.manual-submit');
+Route::post('/donate', [DonateController::class, 'store'])->middleware('throttle:10,1')->name('donate.store');
+Route::post('/donate/manual-submit', [DonateController::class, 'submitManualPayment'])->middleware('throttle:10,1')->name('donate.manual-submit');
+Route::post('/razorpay/webhook', \App\Http\Controllers\Public\RazorpayWebhookController::class)->name('razorpay.webhook')->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class]);
 Route::post('/donate/callback', [DonateController::class, 'callback'])->name('donate.callback')->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class]);
 Route::get('/donate/success', [DonateController::class, 'success'])->name('donate.success');
 Route::get('/donate/failed', fn() => view('donate-failed'))->name('donate.failed');
@@ -40,11 +41,14 @@ Route::get('/donate/failed', fn() => view('donate-failed'))->name('donate.failed
 // Poojas Public Routes
 Route::get('/poojas', [App\Http\Controllers\Public\PoojaController::class, 'index'])->name('poojas.index');
 Route::get('/poojas/success', [App\Http\Controllers\Public\PoojaController::class, 'success'])->name('poojas.success');
-Route::post('/poojas/manual-submit', [App\Http\Controllers\Public\PoojaController::class, 'submitManualPayment'])->name('poojas.manual-submit');
+Route::post('/poojas/manual-submit', [App\Http\Controllers\Public\PoojaController::class, 'submitManualPayment'])->middleware('throttle:10,1')->name('poojas.manual-submit');
 Route::get('/poojas/failed', [App\Http\Controllers\Public\PoojaController::class, 'failed'])->name('poojas.failed');
 Route::get('/poojas/{pooja}', [App\Http\Controllers\Public\PoojaController::class, 'show'])->name('poojas.show');
-Route::post('/poojas', [App\Http\Controllers\Public\PoojaController::class, 'store'])->name('poojas.store');
+Route::post('/poojas', [App\Http\Controllers\Public\PoojaController::class, 'store'])->middleware('throttle:10,1')->name('poojas.store');
 Route::post('/poojas/callback', [App\Http\Controllers\Public\PoojaController::class, 'callback'])->name('poojas.callback')->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class]);
+
+// Media fallback: serves admin uploads even if the public/storage link is missing
+Route::get('/storage/{path}', \App\Http\Controllers\Public\MediaController::class)->where('path', '.*')->name('media');
 
 // Sitemap & Robots
 Route::get('/sitemap.xml', [App\Http\Controllers\Public\SeoController::class, 'sitemap'])->name('sitemap');
@@ -54,13 +58,13 @@ Route::get('/robots.txt', [App\Http\Controllers\Public\SeoController::class, 'ro
 Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1')->name('login.post');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::get('/forgot-password', [AuthController::class, 'showForgotPassword'])->name('forgot-password');
-    Route::post('/forgot-password', [AuthController::class, 'sendOtp'])->name('forgot-password.post');
+    Route::post('/forgot-password', [AuthController::class, 'sendOtp'])->middleware('throttle:5,1')->name('forgot-password.post');
     Route::get('/verify-otp', [AuthController::class, 'showVerifyOtp'])->name('verify-otp');
-    Route::post('/verify-otp', [AuthController::class, 'verifyOtp'])->name('verify-otp.post');
+    Route::post('/verify-otp', [AuthController::class, 'verifyOtp'])->middleware('throttle:10,1')->name('verify-otp.post');
     Route::get('/reset-password', [AuthController::class, 'showResetPassword'])->name('reset-password');
     Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('reset-password.post');
 
@@ -76,6 +80,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // Pooja bookings (accessible by both Admin and Super Admin)
         Route::get('/pooja-registrations', [\App\Http\Controllers\Admin\AdminPoojaController::class, 'registrations'])->name('poojas.registrations');
+        Route::get('/pooja-registrations/{registration}/screenshot', [\App\Http\Controllers\Admin\AdminPoojaController::class, 'screenshot'])->name('poojas.screenshot');
         Route::post('/pooja-registrations/{registration}/approve', [\App\Http\Controllers\Admin\AdminPoojaController::class, 'approve'])->name('admin.poojas.approve');
         Route::post('/pooja-registrations/{registration}/reject', [\App\Http\Controllers\Admin\AdminPoojaController::class, 'reject'])->name('admin.poojas.reject');
 
@@ -84,6 +89,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/donations/{donation}', [AdminDonationController::class, 'show'])->name('donations.show');
         Route::post('/donations/{donation}/approve', [AdminDonationController::class, 'approve'])->name('donations.approve');
         Route::post('/donations/{donation}/reject', [AdminDonationController::class, 'reject'])->name('donations.reject');
+        Route::get('/donations/{donation}/screenshot', [AdminDonationController::class, 'screenshot'])->name('donations.screenshot');
         Route::get('/donations/{donation}/receipt', [AdminDonationController::class, 'downloadReceipt'])->name('donations.receipt');
 
         // Articles

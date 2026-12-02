@@ -104,6 +104,11 @@
                             </div>
                         </div>
 
+                        <label class="flex items-start gap-3 text-sm text-charcoal/70 cursor-pointer">
+                            <input type="checkbox" name="show_name" value="1" class="mt-1 rounded border-gray-300 text-saffron focus:ring-saffron/50">
+                            <span>Show my name on the website's "Recent Contributions". Leave unticked to give anonymously.</span>
+                        </label>
+
                         <div class="pt-4 border-t border-gray-100">
                             <button type="submit" class="w-full bg-saffron hover:bg-ochre text-white font-bold py-4 rounded-xl transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5 flex justify-center items-center">
                                 Proceed to Pay ₹<span x-text="amount || 0" class="ml-1"></span>

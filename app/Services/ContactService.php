@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\ContactEnquiry;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
 class ContactService
@@ -11,9 +12,13 @@ class ContactService
     {
         $enquiry = ContactEnquiry::create($data);
 
-        // Queue notification email to admin
-        if(config('mail.from.address')) {
-            Mail::to(config('mail.from.address'))->queue(new \App\Mail\NewEnquiryMail($enquiry));
+        // Notify admin; a mail failure must never lose the enquiry or 500 the form.
+        if (config('mail.from.address')) {
+            try {
+                Mail::to(config('mail.from.address'))->queue(new \App\Mail\NewEnquiryMail($enquiry));
+            } catch (\Throwable $e) {
+                Log::error('Enquiry notification failed: ' . $e->getMessage());
+            }
         }
 
         return $enquiry;
@@ -22,9 +27,9 @@ class ContactService
     public function markAsResponded(ContactEnquiry $enquiry, string $notes = ''): ContactEnquiry
     {
         $enquiry->update([
-            'is_responded'  => true,
-            'responded_at'  => now(),
-            'admin_notes'   => $notes,
+            'is_responded' => true,
+            'responded_at' => now(),
+            'admin_notes'  => $notes,
         ]);
         return $enquiry->fresh();
     }

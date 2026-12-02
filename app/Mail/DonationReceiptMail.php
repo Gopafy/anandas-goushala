@@ -35,7 +35,7 @@ class DonationReceiptMail extends Mailable implements ShouldQueue
     {
         if ($this->donation->receipt_path) {
             return [
-                Attachment::fromStorageDisk('public', $this->donation->receipt_path)
+                Attachment::fromStorageDisk(\App\Services\ReceiptService::DISK, $this->donation->receipt_path)
                     ->as('Donation-Receipt-' . $this->donation->receipt_number . '.pdf')
                     ->withMime('application/pdf'),
             ];

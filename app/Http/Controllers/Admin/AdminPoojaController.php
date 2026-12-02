@@ -5,11 +5,28 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Pooja;
 use App\Models\PoojaRegistration;
+use App\Services\PoojaService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class AdminPoojaController extends Controller
 {
+    private function escapeLike(string $value): string
+    {
+        return addcslashes($value, '%_\\');
+    }
+
+    private function rules(): array
+    {
+        return [
+            'name'        => 'required|string|max:255',
+            'description' => 'nullable|string|max:300',
+            'price'       => 'required|numeric|min:0|max:10000000',
+            'image'       => 'nullable|image|max:5120',
+            'status'      => 'required|in:active,inactive',
+        ];
+    }
+
     public function index(Request $request)
     {
         $query = Pooja::query();
@@ -17,13 +34,13 @@ class AdminPoojaController extends Controller
             $query->where('status', $request->status);
         }
         if ($request->filled('search')) {
-            $search = $request->search;
-            $query->where(function($q) use ($search) {
-                $q->where('name', 'like', "%$search%")
-                  ->orWhere('description', 'like', "%$search%");
+            $search = $this->escapeLike((string) $request->search);
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('description', 'like', "%{$search}%");
             });
         }
-        $poojas = $query->latest()->paginate(15);
+        $poojas = $query->latest()->paginate(15)->withQueryString();
         return view('admin.poojas.index', compact('poojas'));
     }
 
@@ -34,15 +51,7 @@ class AdminPoojaController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
-            'name'        => 'required|string|max:255',
-            'description' => 'nullable|string|max:300',
-            'price'       => 'required|numeric|min:0',
-            'image'       => 'nullable|image|max:5120',
-            'status'      => 'required|in:active,inactive',
-        ]);
-
-        $data = $request->except('image');
+        $data = collect($request->validate($this->rules()))->except('image')->all();
 
         if ($request->hasFile('image')) {
             $data['image_path'] = $request->file('image')->store('poojas', 'public');
@@ -60,15 +69,7 @@ class AdminPoojaController extends Controller
 
     public function update(Request $request, Pooja $pooja)
     {
-        $request->validate([
-            'name'        => 'required|string|max:255',
-            'description' => 'nullable|string|max:300',
-            'price'       => 'required|numeric|min:0',
-            'image'       => 'nullable|image|max:5120',
-            'status'      => 'required|in:active,inactive',
-        ]);
-
-        $data = $request->except('image');
+        $data = collect($request->validate($this->rules()))->except('image')->all();
 
         if ($request->hasFile('image')) {
             if ($pooja->image_path) {
@@ -84,6 +85,10 @@ class AdminPoojaController extends Controller
 
     public function destroy(Pooja $pooja)
     {
+        if ($pooja->registrations()->exists()) {
+            return back()->with('error', 'This pooja has bookings. Mark it inactive instead of deleting it.');
+        }
+
         if ($pooja->image_path) {
             Storage::disk('public')->delete($pooja->image_path);
         }
@@ -102,17 +107,17 @@ class AdminPoojaController extends Controller
             $query->where('payment_status', $request->payment_status);
         }
         if ($request->filled('search')) {
-            $search = $request->search;
-            $query->where(function($q) use ($search) {
-                $q->where('participant_name', 'like', "%$search%")
-                  ->orWhere('participant_email', 'like', "%$search%")
-                  ->orWhere('participant_phone', 'like', "%$search%")
-                  ->orWhere('gotra', 'like', "%$search%");
+            $search = $this->escapeLike((string) $request->search);
+            $query->where(function ($q) use ($search) {
+                $q->where('participant_name', 'like', "%{$search}%")
+                  ->orWhere('participant_email', 'like', "%{$search}%")
+                  ->orWhere('participant_phone', 'like', "%{$search}%")
+                  ->orWhere('gotra', 'like', "%{$search}%");
             });
         }
-        $registrations = $query->latest()->paginate(15);
+        $registrations = $query->latest()->paginate(15)->withQueryString();
         $poojas = Pooja::all();
-        
+
         return view('admin.poojas.registrations', compact('registrations', 'poojas'));
     }
 
@@ -122,8 +127,7 @@ class AdminPoojaController extends Controller
             return back()->with('error', 'Booking is already paid.');
         }
 
-        $poojaService = app(\App\Services\PoojaService::class);
-        $poojaService->markAsPaid($registration, [
+        app(PoojaService::class)->markAsPaid($registration, [
             'order_id'   => $registration->gateway_order_id ?? 'MANUAL',
             'payment_id' => $registration->gateway_payment_id ?? 'MANUAL_' . now()->timestamp,
             'signature'  => $registration->gateway_signature ?? 'MANUAL_APPROVED',
@@ -136,11 +140,20 @@ class AdminPoojaController extends Controller
     {
         $request->validate(['reason' => 'nullable|string|max:500']);
 
+        if ($registration->payment_status === 'paid') {
+            return back()->with('error', 'A paid booking cannot be rejected.');
+        }
+
         $registration->update([
             'payment_status'   => 'failed',
             'rejection_reason' => $request->reason ?? '',
         ]);
 
         return back()->with('success', 'Booking payment rejected.');
+    }
+
+    public function screenshot(PoojaRegistration $registration)
+    {
+        return AdminFile::stream($registration->payment_screenshot);
     }
 }

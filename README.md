@@ -1,58 +1,41 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Ananda's Goushala
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Laravel 13 / PHP 8.3 website for a goushala (cow shelter): donations with 80G receipts, pooja bookings,
+gallery, articles, contact enquiries and an admin panel. Planning docs live in [`Docs/`](Docs).
 
-## About Laravel
+## Stack
+Laravel 13, Blade, Tailwind 4, Alpine, GSAP, Swiper, Lenis (Vite 8). PDFs via dompdf. Payments via Razorpay
+or a manual UPI/bank flow with screenshot proof (`PAYMENT_FLOW`).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
+## Local setup
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+cp .env.example .env && php artisan key:generate
+php artisan migrate --seed       # prints a generated admin password once (or set ADMIN_SEED_PASSWORD)
+php artisan storage:link
+npm install --ignore-scripts && npm run dev
+php artisan serve
+php artisan test
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Architecture
+- `app/Http/Controllers/Public` / `Admin` — thin controllers; business rules in `app/Services`.
+- Admin auth is session based (`AdminAuthenticated`, `SuperAdminAuthenticated`); the user is re-read from the
+  database on every request so removed or demoted admins lose access immediately.
+- Rich article HTML is sanitised by `App\Support\HtmlSanitizer` on save and on render.
+- `SecurityHeaders` middleware adds standard headers; login, OTP and public forms are rate limited.
 
-## Contributing
+## Files and privacy
+- Payment proofs and receipts (contain PAN) are on the **private** `local` disk and are only served to logged-in
+  admins (`/admin/donations/{id}/screenshot`). Public media (articles, gallery, poojas) use the `public` disk.
+- Only donors who tick "show my name" appear in the website's recent contributions.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Payments
+- Razorpay orders are created server-side; the redirect callback verifies the signature and is idempotent.
+- Configure a webhook (`POST /razorpay/webhook`, events `payment.captured`, `order.paid`) with
+  `RAZORPAY_WEBHOOK_SECRET` so payments are recorded even if the donor closes the browser.
+- Receipt numbers (`AG-YYYY-00001`) are allocated inside a locked transaction with a unique index.
 
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Production checklist
+`APP_ENV=production`, `APP_DEBUG=false`, `SESSION_SECURE_COOKIE=true`, working `MAIL_*`, `RAZORPAY_*` secrets,
+change/rotate any seeded admin password, `php artisan config:cache route:cache`.

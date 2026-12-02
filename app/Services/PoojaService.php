@@ -2,8 +2,9 @@
 
 namespace App\Services;
 
-use App\Models\PoojaRegistration;
 use App\Models\Pooja;
+use App\Models\PoojaRegistration;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
 class PoojaService
@@ -30,22 +31,26 @@ class PoojaService
     }
 
     /**
-     * Mark a registration as paid.
+     * Mark a registration as paid. Idempotent: repeated callbacks/webhooks for
+     * an already-paid registration do nothing (and send no duplicate email).
      */
     public function markAsPaid(PoojaRegistration $registration, array $gatewayData): PoojaRegistration
     {
+        if ($registration->payment_status === 'paid') {
+            return $registration;
+        }
+
         $registration->update([
-            'gateway_order_id'   => $gatewayData['order_id'] ?? null,
+            'gateway_order_id'   => $gatewayData['order_id'] ?? $registration->gateway_order_id,
             'gateway_payment_id' => $gatewayData['payment_id'] ?? null,
             'gateway_signature'  => $gatewayData['signature'] ?? null,
             'payment_status'     => 'paid',
         ]);
 
-        // Send confirmation email
         try {
             Mail::to($registration->participant_email)->queue(new \App\Mail\PoojaBookingConfirmationMail($registration));
-        } catch (\Exception $e) {
-            \Illuminate\Support\Facades\Log::error('Pooja confirmation email failed: ' . $e->getMessage());
+        } catch (\Throwable $e) {
+            Log::error('Pooja confirmation email failed: ' . $e->getMessage());
         }
 
         return $registration->fresh();

@@ -5,36 +5,46 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class AdminUserSeeder extends Seeder
 {
+    /**
+     * Passwords come from ADMIN_SEED_PASSWORD / SUPERADMIN_SEED_PASSWORD in .env.
+     * If unset, a random one is generated and shown once. Existing users keep
+     * their current password (never overwritten on re-seed).
+     */
     public function run(): void
     {
-        DB::table('users')->updateOrInsert(
-            ['email' => 'admin@anandasgoushala.org'],
-            [
-                'name'       => 'Anandas Admin',
-                'email'      => 'admin@anandasgoushala.org',
-                'password'   => Hash::make('Anandas@2025'),
-                'role'       => 'admin',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]
-        );
+        $this->seedUser('admin@anandasgoushala.org', 'Anandas Admin', 'admin', env('ADMIN_SEED_PASSWORD'));
+        $this->seedUser('superadmin@anandasgoushala.org', 'Anandas Super Admin', 'super_admin', env('SUPERADMIN_SEED_PASSWORD'));
+    }
 
-        DB::table('users')->updateOrInsert(
-            ['email' => 'superadmin@anandasgoushala.org'],
-            [
-                'name'       => 'Anandas Super Admin',
-                'email'      => 'superadmin@anandasgoushala.org',
-                'password'   => Hash::make('SuperAnandas@2025'),
-                'role'       => 'super_admin',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]
-        );
+    private function seedUser(string $email, string $name, string $role, ?string $password): void
+    {
+        if (DB::table('users')->where('email', $email)->exists()) {
+            $this->command->info("• {$email} already exists — password left unchanged.");
+            return;
+        }
 
-        $this->command->info('✓ Admin user created: admin@anandasgoushala.org / Anandas@2025');
-        $this->command->info('✓ Super Admin user created: superadmin@anandasgoushala.org / SuperAnandas@2025');
+        $generated = false;
+        if (!$password) {
+            $password = Str::password(20);
+            $generated = true;
+        }
+
+        DB::table('users')->insert([
+            'name'       => $name,
+            'email'      => $email,
+            'password'   => Hash::make($password),
+            'role'       => $role,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $this->command->info("✓ {$role} created: {$email}");
+        if ($generated) {
+            $this->command->warn("  Generated password (shown once): {$password}");
+        }
     }
 }
