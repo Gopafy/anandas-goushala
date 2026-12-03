@@ -125,6 +125,7 @@ class AdminCrudTest extends TestCase
 
     public function test_gallery_upload_visibility_toggle_and_delete_removes_file(): void
     {
+        GalleryItem::query()->delete(); // ignore the bundled photos added by migration
         Storage::fake('public');
         $this->loginAs('admin');
 

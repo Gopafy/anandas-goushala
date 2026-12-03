@@ -55,11 +55,11 @@
                 <div class="aspect-square rounded-xl overflow-hidden bg-cream mb-2 relative select-none cursor-pointer"
                      @click="
                         @if($item->type === 'video')
-                            activeMedia = '{{ asset('storage/' . $item->file_path) }}'; mediaType = 'video';
+                            activeMedia = '{{ $item->media_url }}'; mediaType = 'video';
                         @elseif($item->type === 'youtube')
                             activeMedia = 'https://www.youtube.com/embed/{{ $item->youtube_id }}?autoplay=1'; mediaType = 'youtube';
                         @elseif($item->type === 'image')
-                            activeMedia = '{{ asset('storage/' . $item->file_path) }}'; mediaType = 'image';
+                            activeMedia = '{{ $item->media_url }}'; mediaType = 'image';
                         @endif
                      ">
                     @if($item->type === 'youtube')
@@ -71,7 +71,7 @@
                         </div>
                     @elseif($item->type === 'video')
                         @if($item->file_path)
-                            <video src="{{ asset('storage/' . $item->file_path) }}" class="w-full h-full object-cover"></video>
+                            <video src="{{ $item->media_url }}" class="w-full h-full object-cover"></video>
                         @endif
                         <div class="absolute inset-0 flex items-center justify-center opacity-70 group-hover:opacity-100 transition-opacity bg-black/10">
                             <div class="w-10 h-10 bg-saffron rounded-full flex items-center justify-center shadow-md">
@@ -79,7 +79,7 @@
                             </div>
                         </div>
                     @elseif($item->file_path)
-                        <img src="{{ asset('storage/' . $item->file_path) }}" class="w-full h-full object-cover" alt="{{ $item->title }}">
+                        <img src="{{ $item->media_url }}" class="w-full h-full object-cover" alt="{{ $item->title }}">
                     @else
                         <div class="w-full h-full flex items-center justify-center text-charcoal/30">
                             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>

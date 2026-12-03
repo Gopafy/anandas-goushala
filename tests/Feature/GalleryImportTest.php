@@ -13,6 +13,7 @@ class GalleryImportTest extends TestCase
 
     public function test_import_resizes_photos_and_adds_visible_gallery_items(): void
     {
+        GalleryItem::query()->delete(); // ignore the bundled photos added by migration
         Storage::fake('public');
         $dir = sys_get_temp_dir().'/gal_'.uniqid();
         mkdir($dir);

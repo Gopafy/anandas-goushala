@@ -13,6 +13,7 @@ class RemoveDemoGalleryMediaTest extends TestCase
 
     public function test_migration_removes_placeholder_youtube_and_stock_photos_but_keeps_real_content(): void
     {
+        GalleryItem::query()->delete(); // ignore the bundled photos added by migration
         Storage::fake('public');
         $stock = 'gallery/images/mLzwJMJTHgNIKMpPkjpvnDGEUCtu7gODAmkUWqrY.webp';
         Storage::disk('public')->put($stock, 'x');

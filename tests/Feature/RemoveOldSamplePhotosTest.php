@@ -13,6 +13,7 @@ class RemoveOldSamplePhotosTest extends TestCase
 
     public function test_migration_removes_the_old_sample_photos_only(): void
     {
+        GalleryItem::query()->delete(); // ignore the bundled photos added by migration
         Storage::fake('public');
         $old = 'gallery/images/8zNi81oEocQLXiY2bWOYasxOUIDlzA6lF50eEEpx.jpg';
         Storage::disk('public')->put($old, 'x');

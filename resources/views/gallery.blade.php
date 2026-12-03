@@ -55,7 +55,7 @@
 
                 @elseif($item->file_path)
                     {{-- Local Image --}}
-                    <img src="{{ asset('storage/' . $item->file_path) }}"
+                    <img src="{{ $item->media_url }}"
                          class="w-full object-cover transition-transform duration-1000 group-hover:scale-110"
                          alt="{{ $item->title }}"
                          loading="lazy">

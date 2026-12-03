@@ -344,7 +344,7 @@
             <div class="swiper-slide {{ $index % 2 === 1 ? 'mt-6 sm:mt-12' : '' }}">
                 <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden aspect-[4/5] group shadow-sm hover:shadow-2xl transition-all duration-500 cursor-grab active:cursor-grabbing">
                     @if($item->file_path)
-                        <img src="{{ asset('storage/' . $item->file_path) }}" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" alt="{{ $item->title }}" loading="lazy" />
+                        <img src="{{ $item->media_url }}" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" alt="{{ $item->title }}" loading="lazy" />
                     @else
                         {{-- Placeholder when no image uploaded yet (seeded demo records) --}}
                         <div class="w-full h-full bg-gradient-to-br from-saffron/20 via-ochre/10 to-cream flex items-center justify-center min-h-[180px] sm:min-h-[300px]">

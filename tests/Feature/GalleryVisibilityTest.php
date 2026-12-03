@@ -12,6 +12,7 @@ class GalleryVisibilityTest extends TestCase
 
     public function test_public_gallery_hides_items_without_a_file_but_keeps_youtube(): void
     {
+        GalleryItem::query()->delete(); // ignore the bundled photos added by migration
         GalleryItem::create(['title' => 'HasFile', 'type' => 'image', 'file_path' => 'gallery/images/a.jpg', 'is_visible' => true]);
         GalleryItem::create(['title' => 'NoFileBlank', 'type' => 'image', 'file_path' => null, 'is_visible' => true]);
         GalleryItem::create(['title' => 'Tube', 'type' => 'youtube', 'youtube_id' => 'abcdefghijk', 'is_visible' => true]);

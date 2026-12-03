@@ -22,9 +22,9 @@
                     @if($item->type === 'youtube')
                         <img src="{{ $item->thumbnail_url }}" class="w-full h-full object-cover">
                     @elseif($item->type === 'video' && $item->file_path)
-                        <video src="{{ asset('storage/' . $item->file_path) }}" class="w-full h-full object-cover" muted></video>
+                        <video src="{{ $item->media_url }}" class="w-full h-full object-cover" muted></video>
                     @elseif($item->file_path)
-                        <img src="{{ asset('storage/' . $item->file_path) }}" class="w-full h-full object-cover">
+                        <img src="{{ $item->media_url }}" class="w-full h-full object-cover">
                     @endif
                 </div>
                 <div>

@@ -85,6 +85,7 @@ class AdminPublicWiringTest extends TestCase
 
     public function test_gallery_upload_toggle_album_and_delete_admin_to_public(): void
     {
+        GalleryItem::query()->delete(); // ignore the bundled photos added by migration
         Storage::fake('public');
         $this->admin('admin');
 

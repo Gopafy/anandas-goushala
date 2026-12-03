@@ -50,6 +50,21 @@ class GalleryItem extends Model
         return $matches[1] ?? null;
     }
 
+    /**
+     * Public URL of the uploaded file. Photos bundled with the code live under
+     * public/assets/; admin uploads live on the public storage disk.
+     */
+    public function getMediaUrlAttribute(): ?string
+    {
+        if (! $this->file_path) {
+            return null;
+        }
+
+        return str_starts_with($this->file_path, 'assets/')
+            ? asset($this->file_path)
+            : asset('storage/'.$this->file_path);
+    }
+
     // Get thumbnail URL (YouTube or local)
     public function getThumbnailUrlAttribute(): string
     {
