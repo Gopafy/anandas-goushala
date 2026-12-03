@@ -10,7 +10,11 @@ class ContactEnquirySeeder extends Seeder
 {
     public function run(): void
     {
-        DB::table('contact_enquiries')->delete();
+        if (DB::table('contact_enquiries')->exists()) {
+            $this->command?->warn('contact_enquiries already has data; sample data skipped (nothing was deleted).');
+
+            return;
+        }
 
         $enquiries = [
             [

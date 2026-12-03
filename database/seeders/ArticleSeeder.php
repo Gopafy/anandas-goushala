@@ -10,7 +10,11 @@ class ArticleSeeder extends Seeder
 {
     public function run(): void
     {
-        DB::table('articles')->delete();
+        if (DB::table('articles')->exists()) {
+            $this->command?->warn('articles already has data; sample data skipped (nothing was deleted).');
+
+            return;
+        }
 
         $articles = $this->getArticles();
 

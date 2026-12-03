@@ -10,7 +10,11 @@ class DonationSeeder extends Seeder
 {
     public function run(): void
     {
-        DB::table('donations')->delete();
+        if (DB::table('donations')->exists()) {
+            $this->command?->warn('donations already has data; sample data skipped (nothing was deleted).');
+
+            return;
+        }
 
         $donations = [
             [
