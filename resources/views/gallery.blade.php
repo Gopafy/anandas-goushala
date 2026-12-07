@@ -33,18 +33,18 @@
         </div>
 
         @if($items->count() > 0)
-        {{-- Masonry Grid --}}
-        <div class="columns-2 lg:columns-3 xl:columns-4 gap-3 sm:gap-6 space-y-3 sm:space-y-6" id="gallery-grid">
+        {{-- Uniform grid: items read left to right, row by row (20 per page) --}}
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6" id="gallery-grid">
 
             @foreach($items as $item)
-            <div class="gallery-card break-inside-avoid relative rounded-3xl overflow-hidden group slide-up shadow-sm hover:shadow-2xl transition-all duration-500 cursor-pointer"
+            <div class="gallery-card relative aspect-[4/3] rounded-3xl overflow-hidden group slide-up shadow-sm hover:shadow-2xl transition-all duration-500 cursor-pointer"
                  data-album="{{ Str::slug($item->album) }}"
                  data-type="{{ $item->type }}">
 
                 @if($item->type === 'youtube')
                     {{-- YouTube Video Card --}}
                     <img src="{{ $item->thumbnail_url }}"
-                         class="w-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                         class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
                          alt="{{ $item->title }}"
                          loading="lazy">
                     <div class="absolute inset-0 bg-charcoal/30 group-hover:bg-charcoal/50 transition-colors duration-500 flex items-center justify-center">
@@ -56,14 +56,14 @@
                 @elseif($item->file_path)
                     {{-- Local Image --}}
                     <img src="{{ $item->thumb_url }}" decoding="async"
-                         class="w-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                         class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
                          alt="{{ $item->title }}"
                          loading="lazy">
                     <div class="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
                 @else
                     {{-- Placeholder for image entries without file_path (seeded demo) --}}
-                    <div class="w-full h-56 bg-gradient-to-br from-saffron/20 via-ochre/10 to-cream flex items-center justify-center">
+                    <div class="w-full h-full bg-gradient-to-br from-saffron/20 via-ochre/10 to-cream flex items-center justify-center">
                         <svg class="w-16 h-16 text-saffron/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                         </svg>
