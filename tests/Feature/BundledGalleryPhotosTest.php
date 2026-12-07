@@ -14,7 +14,7 @@ class BundledGalleryPhotosTest extends TestCase
     {
         $items = GalleryItem::where('file_path', 'like', 'assets/gallery/%')->get();
 
-        $this->assertCount(24, $items);
+        $this->assertCount(30, $items);
         foreach ($items as $item) {
             $this->assertFileExists(public_path($item->file_path), "{$item->file_path} is not committed");
             $this->assertStringStartsWith(url('/assets/gallery/'), $item->media_url);
@@ -35,8 +35,9 @@ class BundledGalleryPhotosTest extends TestCase
     {
         (require database_path('migrations/2026_12_03_100000_add_bundled_goushala_gallery_photos.php'))->up();
         (require database_path('migrations/2026_12_08_100000_add_goushala_photo_24.php'))->up();
+        (require database_path('migrations/2026_12_09_100000_add_goushala_photos_25_to_30.php'))->up();
 
-        $this->assertSame(24, GalleryItem::where('file_path', 'like', 'assets/gallery/%')->count());
+        $this->assertSame(30, GalleryItem::where('file_path', 'like', 'assets/gallery/%')->count());
     }
 
     public function test_every_bundled_photo_has_a_small_thumbnail_used_by_grids(): void

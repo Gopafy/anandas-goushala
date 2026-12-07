@@ -46,4 +46,15 @@ class SeedersTest extends TestCase
         $this->assertSame(0, Donation::count());
         $this->assertGreaterThan(0, Pooja::count());
     }
+
+    public function test_gallery_seeder_registers_every_photo_in_the_bundled_folder(): void
+    {
+        GalleryItem::withTrashed()->forceDelete();
+
+        $this->seed(GallerySeeder::class);
+
+        $files = collect(glob(public_path('assets/gallery/*.jpg')))->map(fn ($f) => 'assets/gallery/'.basename($f))->sort()->values()->all();
+        $this->assertCount(30, $files);
+        $this->assertSame($files, GalleryItem::orderBy('file_path')->pluck('file_path')->all());
+    }
 }
