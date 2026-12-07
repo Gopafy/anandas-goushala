@@ -35,7 +35,7 @@
 <section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-charcoal clip-path-slant" id="hero">
     <!-- Parallax Image Background -->
     <div class="absolute inset-0 w-full h-full" id="hero-bg">
-        <video id="hero-video" class="object-cover w-full h-full opacity-60 scale-110"
+        <video id="hero-video" class="object-cover w-full h-full opacity-60"
                autoplay muted loop playsinline preload="metadata"
                poster="{{ asset('assets/video/hero-poster.jpg') }}"
                aria-label="Video of cows being cared for at the goushala">
@@ -188,8 +188,8 @@
 <!-- Impact / Dark Scroll Trigger Section -->
 <section class="py-32 bg-charcoal text-cream relative overflow-hidden" id="impact-section">
     <!-- Glowing Orbs -->
-    <div class="absolute top-0 left-1/4 w-96 h-96 bg-saffron rounded-full mix-blend-screen filter blur-[150px] opacity-20 animate-pulse"></div>
-    <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-ochre rounded-full mix-blend-screen filter blur-[150px] opacity-20"></div>
+    <div class="absolute top-0 left-1/4 w-[28rem] h-[28rem] rounded-full opacity-25" style="background: radial-gradient(circle, rgba(250,129,40,.55) 0%, transparent 65%)"></div>
+    <div class="absolute bottom-0 right-1/4 w-[28rem] h-[28rem] rounded-full opacity-25" style="background: radial-gradient(circle, rgba(230,110,21,.55) 0%, transparent 65%)"></div>
 
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
@@ -344,7 +344,7 @@
             <div class="swiper-slide {{ $index % 2 === 1 ? 'mt-6 sm:mt-12' : '' }}">
                 <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden aspect-[4/5] group shadow-sm hover:shadow-2xl transition-all duration-500 cursor-grab active:cursor-grabbing">
                     @if($item->file_path)
-                        <img src="{{ $item->media_url }}" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" alt="{{ $item->title }}" loading="lazy" />
+                        <img src="{{ $item->thumb_url }}" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" alt="{{ $item->title }}" loading="lazy" decoding="async" />
                     @else
                         {{-- Placeholder when no image uploaded yet (seeded demo records) --}}
                         <div class="w-full h-full bg-gradient-to-br from-saffron/20 via-ochre/10 to-cream flex items-center justify-center min-h-[180px] sm:min-h-[300px]">
@@ -384,18 +384,6 @@
 document.addEventListener("DOMContentLoaded", (event) => {
     // Make sure gsap and ScrollTrigger are available from app.js
     if(window.gsap && window.ScrollTrigger) {
-        
-        // Hero Parallax
-        gsap.to("#hero-bg video, #hero-bg img", {
-            yPercent: 20,
-            ease: "none",
-            scrollTrigger: {
-                trigger: "#hero",
-                start: "top top",
-                end: "bottom top",
-                scrub: true
-            }
-        });
 
         // Hero Text Reveal
         const tl = gsap.timeline();
@@ -496,7 +484,10 @@ document.addEventListener("DOMContentLoaded", (event) => {
             grabCursor: true,
         });
 
-        new Swiper('.gallery-swiper', {
+        const marquees = [];
+        const track = (swiper) => marquees.push(swiper);
+
+        track(new Swiper('.gallery-swiper', {
             slidesPerView: 2.2,
             spaceBetween: 10,
             loop: true,
@@ -512,9 +503,9 @@ document.addEventListener("DOMContentLoaded", (event) => {
                 1024: { slidesPerView: 3.8, spaceBetween: 24 },
             },
             grabCursor: true,
-        });
+        }));
 
-        new Swiper('.donations-swiper', {
+        track(new Swiper('.donations-swiper', {
             slidesPerView: 1.6,
             spaceBetween: 10,
             loop: true,
@@ -531,7 +522,19 @@ document.addEventListener("DOMContentLoaded", (event) => {
                 1024: { slidesPerView: 3.2, spaceBetween: 24 },
             },
             grabCursor: true,
-        });
+        }));
+
+        // Continuous marquees burn CPU/GPU even when scrolled out of view: run them only while visible.
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    const swiper = entry.target.swiper;
+                    if (!swiper || !swiper.autoplay) return;
+                    entry.isIntersecting ? swiper.autoplay.start() : swiper.autoplay.stop();
+                });
+            }, { rootMargin: '100px' });
+            marquees.forEach((swiper) => io.observe(swiper.el));
+        }
     }
 });
 
@@ -541,10 +544,18 @@ document.addEventListener("DOMContentLoaded", (event) => {
     const btn = document.getElementById('hero-sound');
     if (!video || !btn) return;
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const saveData = navigator.connection && navigator.connection.saveData;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || saveData) {
         video.removeAttribute('autoplay');
         video.pause();
         btn.classList.add('hidden');
+    } else if ('IntersectionObserver' in window) {
+        // Do not decode video frames while the hero is scrolled out of view.
+        new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) { video.play().catch(() => {}); } else { video.pause(); }
+            });
+        }, { threshold: 0.05 }).observe(video);
     }
 
     btn.addEventListener('click', () => {

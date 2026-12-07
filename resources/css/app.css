@@ -24,29 +24,38 @@
     }
     
     .glass {
-        @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-xl;
+        @apply bg-white/85 border border-white/30 shadow-xl;
     }
 
     .glass-dark {
-        @apply bg-charcoal/80 backdrop-blur-md border border-white/10 shadow-xl;
+        @apply bg-charcoal/85 border border-white/10 shadow-xl;
     }
 
     .text-balance {
         text-wrap: balance;
     }
     
+    /* Slanted bottom edge drawn by a small overlay: much cheaper than clip-path on a section holding a video */
     .clip-path-slant {
-        clip-path: polygon(0 0, 100% 0, 100% 97%, 0 100%);
+        position: relative;
+    }
+    .clip-path-slant::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 3%;
+        background: var(--color-cream);
+        clip-path: polygon(0 100%, 100% 0, 100% 100%);
+        pointer-events: none;
+        z-index: 15;
     }
     @media (min-width: 768px) {
-        .clip-path-slant {
-            clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%);
-        }
+        .clip-path-slant::after { height: 6%; }
     }
     @media (min-width: 1024px) {
-        .clip-path-slant {
-            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
-        }
+        .clip-path-slant::after { height: 10%; }
     }
 }
 

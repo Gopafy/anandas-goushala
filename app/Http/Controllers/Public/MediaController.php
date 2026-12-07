@@ -26,6 +26,13 @@ class MediaController extends Controller
         }
 
         $disk = Storage::disk('public');
+
+        // Older uploads may still sit in storage/app/public (before the public
+        // disk was pointed at public/storage), so look there as a fallback.
+        if (! $disk->exists($path)) {
+            $disk = Storage::build(['driver' => 'local', 'root' => storage_path('app/public')]);
+        }
+
         abort_unless($disk->exists($path), 404);
 
         return $disk->response($path, null, [

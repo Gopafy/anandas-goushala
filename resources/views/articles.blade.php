@@ -44,11 +44,7 @@
 @foreach($articles as $article)
     <article class="bg-white rounded-2xl sm:rounded-3xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all group slide-up flex flex-col h-full">
         <div class="relative h-28 sm:h-48 md:h-64 overflow-hidden bg-gray-50">
-            @if($article->featured_image)
-                <img src="{{ asset('storage/' . $article->featured_image) }}" alt="{{ $article->title }}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            @else
-                <img src="https://images.unsplash.com/photo-1570051008600-b34bc4d05900?auto=format&fit=crop&q=80&w=800" alt="{{ $article->title }}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            @endif
+            <img src="{{ $article->image_url }}" alt="{{ $article->title }}" onerror="this.onerror=null;this.src='{{ asset('assets/images/article-placeholder.svg') }}';" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
             @if($article->category)
                 <div class="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 bg-white/95 backdrop-blur px-2.5 py-1 rounded-full text-[9px] sm:text-xs font-bold text-saffron uppercase tracking-wider shadow-sm">
                     {{ $article->category }}

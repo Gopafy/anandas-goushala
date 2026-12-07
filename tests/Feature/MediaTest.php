@@ -26,4 +26,19 @@ class MediaTest extends TestCase
 
         $this->get('/storage/screenshots/donations/p.png')->assertNotFound();
     }
+
+    public function test_legacy_uploads_in_storage_app_public_are_still_served(): void
+    {
+        Storage::fake('public');
+        $dir = storage_path('app/public/articles');
+        @mkdir($dir, 0777, true);
+        $file = $dir.'/legacy-test.jpg';
+        file_put_contents($file, 'x');
+
+        try {
+            $this->get('/storage/articles/legacy-test.jpg')->assertOk();
+        } finally {
+            @unlink($file);
+        }
+    }
 }

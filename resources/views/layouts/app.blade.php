@@ -42,12 +42,10 @@
 </head>
 <body class="font-sans text-charcoal bg-cream antialiased min-h-screen flex flex-col relative">
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-charcoal focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg">Skip to main content</a>
-    <!-- Global Noise Overlay -->
-    <div class="fixed inset-0 bg-noise z-50 mix-blend-overlay pointer-events-none" aria-hidden="true"></div>
     <!-- Slim Top Progress Bar -->
     <div id="top-progress-bar"></div>
     <!-- Header -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm">
+    <header class="sticky top-0 z-50 bg-white shadow-sm">
         <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-24 items-center">
                 <!-- Logo -->

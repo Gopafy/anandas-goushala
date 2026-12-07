@@ -65,6 +65,24 @@ class GalleryItem extends Model
             : asset('storage/'.$this->file_path);
     }
 
+    /**
+     * Small (720px) version for grids and carousels so the browser does not
+     * download and decode full-size photos for 350px cards. Falls back to the
+     * full image when no thumbnail exists (e.g. admin uploads).
+     */
+    public function getThumbUrlAttribute(): ?string
+    {
+        if ($this->file_path && str_starts_with($this->file_path, 'assets/gallery/')) {
+            $thumb = 'assets/gallery/thumbs/'.basename($this->file_path);
+
+            if (is_file(public_path($thumb))) {
+                return asset($thumb);
+            }
+        }
+
+        return $this->media_url;
+    }
+
     // Get thumbnail URL (YouTube or local)
     public function getThumbnailUrlAttribute(): string
     {

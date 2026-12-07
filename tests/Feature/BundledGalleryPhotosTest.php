@@ -20,8 +20,8 @@ class BundledGalleryPhotosTest extends TestCase
             $this->assertStringStartsWith(url('/assets/gallery/'), $item->media_url);
         }
 
-        $this->get('/gallery')->assertOk()->assertSee('assets/gallery/goushala-', false);
-        $this->get('/')->assertOk()->assertSee('assets/gallery/goushala-', false);
+        $this->get('/gallery')->assertOk()->assertSee('assets/gallery/thumbs/goushala-', false);
+        $this->get('/')->assertOk()->assertSee('assets/gallery/thumbs/goushala-', false);
     }
 
     public function test_uploaded_files_still_resolve_through_storage(): void
@@ -36,5 +36,19 @@ class BundledGalleryPhotosTest extends TestCase
         (require database_path('migrations/2026_12_03_100000_add_bundled_goushala_gallery_photos.php'))->up();
 
         $this->assertSame(23, GalleryItem::where('file_path', 'like', 'assets/gallery/%')->count());
+    }
+
+    public function test_every_bundled_photo_has_a_small_thumbnail_used_by_grids(): void
+    {
+        foreach (GalleryItem::where('file_path', 'like', 'assets/gallery/%')->get() as $item) {
+            $thumb = public_path('assets/gallery/thumbs/'.basename($item->file_path));
+
+            $this->assertFileExists($thumb);
+            $this->assertLessThan(filesize(public_path($item->file_path)), filesize($thumb));
+            $this->assertStringContainsString('/thumbs/', $item->thumb_url);
+        }
+
+        $this->get('/gallery')->assertSee('assets/gallery/thumbs/', false);
+        $this->get('/')->assertSee('assets/gallery/thumbs/', false);
     }
 }

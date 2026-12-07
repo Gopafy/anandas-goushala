@@ -57,7 +57,7 @@
 @if($article->featured_image)
 <div class="max-w-[1000px] mx-auto px-4 sm:px-6 -mt-2 mb-12">
     <div class="rounded-3xl overflow-hidden shadow-2xl aspect-video">
-        <img src="{{ asset('storage/' . $article->featured_image) }}" alt="{{ $article->title }}" class="w-full h-full object-cover">
+        <img src="{{ $article->image_url }}" onerror="this.onerror=null;this.src='{{ asset('assets/images/article-placeholder.svg') }}';" alt="{{ $article->title }}" class="w-full h-full object-cover">
     </div>
 </div>
 @else
@@ -99,7 +99,7 @@
                 <a href="{{ route('articles.show', $rel->slug) }}" class="group bg-cream rounded-2xl overflow-hidden border border-gray-100 hover:shadow-xl transition-all duration-300">
                     @if($rel->featured_image)
                     <div class="h-40 overflow-hidden">
-                        <img src="{{ asset('storage/' . $rel->featured_image) }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="{{ $rel->title }}">
+                        <img src="{{ $rel->image_url }}" onerror="this.onerror=null;this.src='{{ asset('assets/images/article-placeholder.svg') }}';" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="{{ $rel->title }}">
                     </div>
                     @else
                     <div class="h-40 bg-gradient-to-br from-saffron/10 to-ochre/10 flex items-center justify-center">

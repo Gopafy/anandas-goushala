@@ -51,6 +51,14 @@ class Article extends Model
         $this->attributes['content'] = HtmlSanitizer::clean($value);
     }
 
+    /** Public URL of the featured image, or the local placeholder when there is none. */
+    public function getImageUrlAttribute(): string
+    {
+        return $this->featured_image
+            ? asset('storage/'.$this->featured_image)
+            : asset('assets/images/article-placeholder.svg');
+    }
+
     public function getRouteKeyName(): string
     {
         return 'slug';

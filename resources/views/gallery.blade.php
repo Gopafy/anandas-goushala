@@ -55,7 +55,7 @@
 
                 @elseif($item->file_path)
                     {{-- Local Image --}}
-                    <img src="{{ $item->media_url }}"
+                    <img src="{{ $item->thumb_url }}" decoding="async"
                          class="w-full object-cover transition-transform duration-1000 group-hover:scale-110"
                          alt="{{ $item->title }}"
                          loading="lazy">
