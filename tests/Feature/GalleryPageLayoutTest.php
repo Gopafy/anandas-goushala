@@ -26,4 +26,15 @@ class GalleryPageLayoutTest extends TestCase
         $this->get('/gallery?page=2')->assertSee('Photo 21')->assertSee('Photo 40')->assertDontSee('Photo 41');
         $this->get('/gallery?page=3')->assertSee('Photo 41')->assertSee('Photo 45');
     }
+
+    public function test_short_gallery_pages_do_not_force_a_full_screen_empty_section(): void
+    {
+        GalleryItem::query()->delete();
+        foreach (range(1, 22) as $i) {
+            GalleryItem::create(['title' => "P{$i}", 'type' => 'image', 'file_path' => "gallery/images/p{$i}.jpg", 'is_visible' => true, 'sort_order' => $i]);
+        }
+
+        // Page 2 only has 2 photos; the section must size to its content.
+        $this->get('/gallery?page=2')->assertOk()->assertDontSee('bg-cream min-h-screen', false)->assertSee('py-16 md:py-24 bg-cream relative overflow-hidden', false);
+    }
 }

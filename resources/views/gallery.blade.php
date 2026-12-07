@@ -14,7 +14,7 @@
 </section>
 
 {{-- Gallery --}}
-<section class="py-16 md:py-24 bg-cream min-h-screen relative overflow-hidden">
+<section class="py-16 md:py-24 bg-cream relative overflow-hidden">
     <div class="absolute top-20 left-0 w-96 h-96 bg-saffron/5 rounded-full blur-3xl"></div>
     <div class="absolute bottom-20 right-0 w-96 h-96 bg-ochre/5 rounded-full blur-3xl"></div>
 
