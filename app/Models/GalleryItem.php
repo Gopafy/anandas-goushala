@@ -61,26 +61,45 @@ class GalleryItem extends Model
         }
 
         return str_starts_with($this->file_path, 'assets/')
-            ? asset($this->file_path)
+            ? asset(self::existingBundledPath($this->file_path))
             : asset('storage/'.$this->file_path);
     }
 
     /**
      * Small (720px) version for grids and carousels so the browser does not
      * download and decode full-size photos for 350px cards. Falls back to the
-     * full image when no thumbnail exists (e.g. admin uploads).
+     * full image when no thumbnail exists.
      */
     public function getThumbUrlAttribute(): ?string
     {
         if ($this->file_path && str_starts_with($this->file_path, 'assets/gallery/')) {
-            $thumb = 'assets/gallery/thumbs/'.basename($this->file_path);
+            $thumb = self::existingBundledPath('assets/gallery/thumbs/'.basename($this->file_path), true);
 
             if (is_file(public_path($thumb))) {
                 return asset($thumb);
             }
         }
 
+        if ($this->type === 'image' && $this->thumbnail) {
+            return asset('storage/'.$this->thumbnail);
+        }
+
         return $this->media_url;
+    }
+
+    /**
+     * Bundled photos are WebP. A row that still says .jpg/.png (before the
+     * migration renames it) resolves to its .webp twin when that is what ships.
+     */
+    private static function existingBundledPath(string $path, bool $preferWebp = false): string
+    {
+        $webp = preg_replace('/\.(jpe?g|png)$/i', '.webp', $path);
+
+        if ($webp !== $path && is_file(public_path($webp)) && ($preferWebp || ! is_file(public_path($path)))) {
+            return $webp;
+        }
+
+        return $path;
     }
 
     // Get thumbnail URL (YouTube or local)

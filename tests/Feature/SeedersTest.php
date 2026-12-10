@@ -53,8 +53,8 @@ class SeedersTest extends TestCase
 
         $this->seed(GallerySeeder::class);
 
-        $files = collect(glob(public_path('assets/gallery/*.jpg')))->map(fn ($f) => 'assets/gallery/'.basename($f))->sort()->values()->all();
-        $this->assertCount(30, $files);
+        $files = collect(glob(public_path('assets/gallery/*.webp')))->map(fn ($f) => 'assets/gallery/'.basename($f))->sort()->values()->all();
+        $this->assertCount(69, $files);
         $this->assertSame($files, GalleryItem::orderBy('file_path')->pluck('file_path')->all());
     }
 }

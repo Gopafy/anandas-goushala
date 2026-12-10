@@ -32,6 +32,7 @@ php artisan test                 # always runs on an in-memory DB, never your re
   (`/admin/donations/{id}/screenshot`). Public media (articles, gallery, poojas) use the `public` disk and are also
   served by a `/storage/*` fallback route when the storage link is missing.
 - PAN numbers are encrypted at rest (`App\Casts\SafeEncrypted`; the migration encrypts existing rows).
+- Gallery photos are always compressed **WebP** (max 1920 px, quality 78, plus 720 px thumbnails): bundled ones live in `public/assets/gallery`, admin uploads are converted automatically (`App\Support\ImageWebp`), and `php artisan gallery:import <folder>` converts a folder of photos.
 - Only donors who tick "show my name" appear in the website's recent contributions.
 
 ## Payments

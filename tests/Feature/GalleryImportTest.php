@@ -27,7 +27,10 @@ class GalleryImportTest extends TestCase
         $this->assertSame('Goushala', $item->album);
         $this->assertTrue($item->is_visible);
         Storage::disk('public')->assertExists($item->file_path);
-        [$w, $h] = getimagesizefromstring(Storage::disk('public')->get($item->file_path));
+        $this->assertStringEndsWith('.webp', $item->file_path);
+        Storage::disk('public')->assertExists($item->thumbnail);
+        [$w, $h, $type] = getimagesizefromstring(Storage::disk('public')->get($item->file_path));
+        $this->assertSame(IMAGETYPE_WEBP, $type);
         $this->assertSame(1000, max($w, $h));
         $this->get('/gallery')->assertOk();
 

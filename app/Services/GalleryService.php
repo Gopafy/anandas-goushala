@@ -3,18 +3,27 @@
 namespace App\Services;
 
 use App\Models\GalleryItem;
+use App\Support\ImageWebp;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class GalleryService
 {
     public function uploadImage(array $data, UploadedFile $file): GalleryItem
     {
-        $path = $file->store('gallery/images', 'public');
+        // Every gallery photo is stored as compressed WebP (plus a small thumbnail).
+        $name = Str::random(40).'.webp';
+        $path = 'gallery/images/'.$name;
+        $thumb = 'gallery/thumbs/'.$name;
+
+        Storage::disk('public')->put($path, ImageWebp::encode($file->getRealPath()));
+        Storage::disk('public')->put($thumb, ImageWebp::thumbnail($file->getRealPath()));
 
         return GalleryItem::create(array_merge($data, [
             'type' => 'image',
             'file_path' => $path,
+            'thumbnail' => $thumb,
         ]));
     }
 

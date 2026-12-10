@@ -93,19 +93,19 @@ class AdminPublicWiringTest extends TestCase
             ->assertRedirect('/admin/gallery');
         $item = GalleryItem::firstOrFail();
 
-        $this->get('/gallery')->assertSee('storage/'.$item->file_path, false)->assertSee('Daily Seva');
-        $this->get('/')->assertSee('storage/'.$item->file_path, false);
+        $this->get('/gallery')->assertSee('storage/'.$item->thumbnail, false)->assertSee('Daily Seva');
+        $this->get('/')->assertSee('storage/'.$item->thumbnail, false);
         $this->get('/storage/'.$item->file_path)->assertOk();
 
         $this->patch("/admin/gallery/{$item->id}/toggle");
-        $this->get('/gallery')->assertDontSee('storage/'.$item->file_path, false);
-        $this->get('/')->assertDontSee('storage/'.$item->file_path, false);
+        $this->get('/gallery')->assertDontSee('storage/'.$item->thumbnail, false);
+        $this->get('/')->assertDontSee('storage/'.$item->thumbnail, false);
 
         $this->patch("/admin/gallery/{$item->id}/toggle");
-        $this->get('/gallery')->assertSee('storage/'.$item->file_path, false);
+        $this->get('/gallery')->assertSee('storage/'.$item->thumbnail, false);
 
         $this->delete("/admin/gallery/{$item->id}");
-        $this->get('/gallery')->assertDontSee('storage/'.$item->file_path, false);
+        $this->get('/gallery')->assertDontSee('storage/'.$item->thumbnail, false);
         $this->get('/storage/'.$item->file_path)->assertNotFound();
     }
 
