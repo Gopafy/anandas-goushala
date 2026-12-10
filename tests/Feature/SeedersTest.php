@@ -57,4 +57,15 @@ class SeedersTest extends TestCase
         $this->assertCount(69, $files);
         $this->assertSame($files, GalleryItem::orderBy('file_path')->pluck('file_path')->all());
     }
+
+    public function test_gallery_seeder_does_not_duplicate_a_photo_still_registered_as_jpg(): void
+    {
+        GalleryItem::withTrashed()->forceDelete();
+        GalleryItem::create(['type' => 'image', 'file_path' => 'assets/gallery/goushala-01.jpg', 'is_visible' => true]);
+
+        $this->seed(GallerySeeder::class);
+
+        $this->assertSame(1, GalleryItem::where('file_path', 'like', 'assets/gallery/goushala-01.%')->count());
+        $this->assertSame(69, GalleryItem::where('file_path', 'like', 'assets/gallery/%')->count());
+    }
 }

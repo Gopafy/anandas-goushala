@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\DB;
 class GallerySeeder extends Seeder
 {
     /**
-     * Registers the photos that ship with the code (public/assets/gallery).
+     * Registers the (WebP) photos that ship with the code (public/assets/gallery).
      *
      * Idempotent and non-destructive: existing gallery items are never deleted,
      * and a photo that is already registered is skipped. There is no fake demo
@@ -27,7 +27,13 @@ class GallerySeeder extends Seeder
         foreach ($files as $file) {
             $path = 'assets/gallery/'.$file;
 
-            if (DB::table('gallery_items')->where('file_path', $path)->exists()) {
+            // Match on the file name without its extension: a row that still says
+            // goushala-01.jpg (before the WebP migration) already counts as registered.
+            $stem = 'assets/gallery/'.pathinfo($file, PATHINFO_FILENAME);
+
+            if (DB::table('gallery_items')->where(function ($q) use ($path, $stem) {
+                $q->where('file_path', $path)->orWhere('file_path', 'like', $stem.'.%');
+            })->exists()) {
                 continue;
             }
 
